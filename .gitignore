@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Raw sprite sources (processed PNGs are in assets/sprites/)
+game/assets/sprites/sheets/
+
+# Large source/raw images not needed at runtime
+game/assets/sprites/roster.png
+game/assets/sprites/roster_clean.png
+game/assets/props/*_raw.png
+game/assets/props/props_sheet.png
+game/assets/props/props_clean.png
+game/assets/props/character_items_raw.png
+
+# Claude Code
+.claude/

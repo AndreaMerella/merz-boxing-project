@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERZ FIGHTERS — A Tribute to Marta "Merz" Masini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="menuScreen" class="overlay-screen active menu-landing">
+    <div class="menu-bg-anim"></div>
+    <div class="menu-content">
+      <h1 class="game-title">MERZ</h1>
+      <p class="game-subtitle-name">MARTA MASINI</p>
+      <div class="menu-buttons">
+        <button class="menu-btn" id="btnVsAI">FIGHT</button>
+        <button class="menu-btn secondary" id="btnSite">BOXER PROFILE</button>
+      </div>
+      <div class="menu-controls-hint">
+        <span>WASD move · J/K/L punch · U/I special · ESC pause</span>
+      </div>
+    </div>
+    <div class="menu-vignette"></div>
+  </div>
+
+  <div id="difficultyScreen" class="overlay-screen">
+    <div class="menu-content">
+      <h2 class="screen-title">SELECT DIFFICULTY</h2>
+      <div class="menu-buttons">
+        <button class="menu-btn" data-diff="easy">EASY</button>
+        <button class="menu-btn" data-diff="medium">MEDIUM</button>
+        <button class="menu-btn" data-diff="hard">HARD</button>
+      </div>
+      <button class="menu-btn secondary back-btn" id="btnBackFromDiff">BACK</button>
+    </div>
+  </div>
+
+  <div id="charSelectScreen" class="overlay-screen">
+    <div class="menu-content wide">
+      <h2 class="screen-title">CHARACTER SELECT</h2>
+      <div class="char-select-container">
+        <div class="char-select-side" id="p1Select">
+          <div class="side-label">PLAYER 1</div>
+          <div class="char-preview" id="p1Preview"></div>
+          <div class="char-name" id="p1CharName">—</div>
+        </div>
+        <div class="char-grid" id="charGrid"></div>
+        <div class="char-select-side" id="p2Select">
+          <div class="side-label" id="p2SideLabel">PLAYER 2</div>
+          <div class="char-preview" id="p2Preview"></div>
+          <div class="char-name" id="p2CharName">—</div>
+        </div>
+      </div>
+      <div class="char-info-bar" id="charInfoBar"></div>
+      <button class="menu-btn secondary back-btn" id="btnBackFromChar">BACK</button>
+    </div>
+  </div>
+
+  <div id="vsScreen" class="overlay-screen">
+    <div class="vs-content">
+      <div class="vs-fighter vs-left">
+        <canvas id="vsP1Canvas" width="400" height="600"></canvas>
+        <div class="vs-fighter-name" id="vsP1Name"></div>
+      </div>
+      <div class="vs-center">VS</div>
+      <div class="vs-fighter vs-right">
+        <canvas id="vsP2Canvas" width="400" height="600"></canvas>
+        <div class="vs-fighter-name" id="vsP2Name"></div>
+      </div>
+      <div class="vs-stage-name" id="vsStageName"></div>
+    </div>
+  </div>
+
+  <div id="roundAnnounce" class="overlay-screen announce">
+    <div class="announce-text" id="announceText">ROUND 1</div>
+  </div>
+
+  <div id="matchEndScreen" class="overlay-screen">
+    <div class="menu-content">
+      <h2 class="screen-title" id="matchEndTitle">K.O.</h2>
+      <p class="match-end-sub" id="matchEndSub">MERZ WINS</p>
+      <div class="menu-buttons">
+        <button class="menu-btn" id="btnRematch">REMATCH</button>
+        <button class="menu-btn" id="btnCharSelect">CHARACTER SELECT</button>
+        <button class="menu-btn secondary" id="btnMainMenu">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pauseScreen" class="overlay-screen">
+    <div class="menu-content">
+      <h2 class="screen-title">PAUSED</h2>
+      <div class="menu-buttons">
+        <button class="menu-btn" id="btnResume">RESUME</button>
+        <button class="menu-btn secondary" id="btnQuitMenu">QUIT TO MENU</button>
+      </div>
+      <div class="menu-controls-hint">
+        <span>Press ESC to resume</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="audioToggle" class="audio-toggle" title="Toggle Music/SFX">
+    <button id="btnToggleMusic" class="audio-btn on">&#9835; MUSIC</button>
+    <button id="btnToggleSfx" class="audio-btn on">&#9834; SFX</button>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <script src="js/input.js?v=9"></script>
+  <script src="js/audio.js?v=9"></script>
+  <script src="js/characters.js?v=9"></script>
+  <script src="js/particles.js?v=9"></script>
+  <script src="js/fighter.js?v=9"></script>
+  <script src="js/ai.js?v=9"></script>
+  <script src="js/stage.js?v=9"></script>
+  <script src="js/stageprops.js?v=9"></script>
+  <script src="js/hud.js?v=9"></script>
+  <script src="js/sprites.js?v=9"></script>
+  <script src="js/renderer.js?v=9"></script>
+  <script src="js/engine.js?v=9"></script>
+  <script src="js/main.js?v=9"></script>
+</body>
+</html>
