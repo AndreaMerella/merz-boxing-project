@@ -27,7 +27,7 @@ const InputManager = (() => {
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
       keys[e.code] = true;
-      if (e.code === 'Backquote') debugToggle = !debugToggle;
+      if (e.code === 'Backquote' || e.code === 'F2') debugToggle = !debugToggle;
       e.preventDefault();
     });
     window.addEventListener('keyup', (e) => {

@@ -67,8 +67,8 @@ const SpriteSystem = (() => {
 
     const col = frameIndex % SHEET_COLS;
     const row = Math.floor(frameIndex / SHEET_COLS);
-    // Padding to avoid picking up adjacent frame edges (generous to prevent ghosting)
-    const pad = Math.max(8, Math.floor(sheet.frameW * 0.04));
+    // Padding matches gutter baked into sheets by process_sheets.py
+    const pad = 10;
     return {
       sx: col * sheet.frameW + pad,
       sy: row * sheet.frameH + pad,
@@ -81,6 +81,10 @@ const SpriteSystem = (() => {
     const st = fighter.state;
     switch (st) {
       case FighterStates.IDLE:
+        if (fighter.introWalking) {
+          return (Math.floor(fighter.animTimer / 8) % 2 === 0) ? FRAME.WALK : FRAME.IDLE;
+        }
+        if (fighter.introPosing) return FRAME.BLOCK;
         return FRAME.IDLE;
       case FighterStates.WALK_FORWARD:
       case FighterStates.WALK_BACK:

@@ -30,13 +30,11 @@ const HUD = (() => {
     const t1 = p1.health / p1.maxHealth;
     const t2 = p2.health / p2.maxHealth;
 
-    // Detect new damage for white flash on trail
     if (t1 < prevHealth.p1 - 0.001) damageFlash.p1 = 1;
     if (t2 < prevHealth.p2 - 0.001) damageFlash.p2 = 1;
     prevHealth.p1 = t1;
     prevHealth.p2 = t2;
 
-    // Fade flash: bright white -> dark red over ~30 frames
     if (damageFlash.p1 > 0) damageFlash.p1 = Math.max(0, damageFlash.p1 - 0.033);
     if (damageFlash.p2 > 0) damageFlash.p2 = Math.max(0, damageFlash.p2 - 0.033);
 
@@ -59,136 +57,163 @@ const HUD = (() => {
   }
 
   function render(ctx, w, h, p1, p2, timer, round) {
-    // ===== SF6/TEKKEN-STYLE TOP BAR =====
-    const barW = w * 0.40;
-    const barH = 28;
-    const barY = 30;
+    const barW = w * 0.38;
+    const barH = 32;
+    const barY = 32;
     const cx = w / 2;
+    const skew = 6; // px slant for angled bars
 
-    // Top chrome backing
-    const chromeGrad = ctx.createLinearGradient(0, 0, 0, 100);
-    chromeGrad.addColorStop(0, 'rgba(5,7,12,0.92)');
-    chromeGrad.addColorStop(0.6, 'rgba(5,7,12,0.78)');
-    chromeGrad.addColorStop(1, 'rgba(5,7,12,0)');
-    ctx.fillStyle = chromeGrad;
-    ctx.fillRect(0, 0, w, 100);
+    // ===== TOP CHROME =====
+    ctx.save();
+    ctx.fillStyle = '#07090c';
+    ctx.globalAlpha = 0.92;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(w, 0);
+    ctx.lineTo(w, 90);
+    ctx.lineTo(cx + 55, 90);
+    ctx.lineTo(cx + 45, 108);
+    ctx.lineTo(cx - 45, 108);
+    ctx.lineTo(cx - 55, 90);
+    ctx.lineTo(0, 90);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
 
-    // Thin decorative line
-    ctx.strokeStyle = 'rgba(250,204,21,0.25)';
+    // Chrome accent lines
+    ctx.strokeStyle = 'rgba(250,204,21,0.3)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(cx - barW - 60, 78);
-    ctx.lineTo(cx + barW + 60, 78);
+    ctx.moveTo(0, 90);
+    ctx.lineTo(cx - 55, 90);
+    ctx.lineTo(cx - 45, 108);
     ctx.stroke();
-
-    // ===== CHARACTER PORTRAITS (sprite-based, square frame) =====
-    drawPortrait(ctx, cx - barW - 40, barY + barH / 2, p1.char, '#dc2626');
-    drawPortrait(ctx, cx + barW + 40, barY + barH / 2, p2.char, '#2563eb');
-
-    // Character names
-    ctx.font = '700 16px Oswald, sans-serif';
-    ctx.letterSpacing = '1px';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#facc15';
-    ctx.fillText(p1.char.name, cx - barW - 15, barY - 6);
-    ctx.textAlign = 'right';
-    ctx.fillText(p2.char.name, cx + barW + 15, barY - 6);
-
-    // ===== HEALTH BARS =====
-    // P1 bar (fills from right to left)
-    drawHealthBar(ctx, cx - barW - 8, barY, barW, barH, healthSmooth.p1, p1.health / p1.maxHealth, damageFlash.p1, true);
-    // P2 bar (fills from left to right)
-    drawHealthBar(ctx, cx + 8, barY, barW, barH, healthSmooth.p2, p2.health / p2.maxHealth, damageFlash.p2, false);
-
-    // ===== TIMER (center, big, SF6-style) =====
-    // Timer backing
-    ctx.fillStyle = '#0a0d14';
-    ctx.strokeStyle = 'rgba(250,204,21,0.4)';
-    ctx.lineWidth = 2;
-    const timerSize = 32;
     ctx.beginPath();
-    ctx.moveTo(cx - timerSize, barY - 8);
-    ctx.lineTo(cx + timerSize, barY - 8);
-    ctx.lineTo(cx + timerSize - 5, barY + barH + 10);
-    ctx.lineTo(cx - timerSize + 5, barY + barH + 10);
+    ctx.moveTo(w, 90);
+    ctx.lineTo(cx + 55, 90);
+    ctx.lineTo(cx + 45, 108);
+    ctx.stroke();
+    ctx.restore();
+
+    // ===== PORTRAITS (larger, 52px) =====
+    drawPortrait(ctx, cx - barW - 48, barY + barH / 2, p1.char, '#dc2626', 52);
+    drawPortrait(ctx, cx + barW + 48, barY + barH / 2, p2.char, '#2563eb', 52);
+
+    // Character names with backing
+    ctx.font = '700 18px Oswald, sans-serif';
+    ctx.letterSpacing = '2px';
+
+    // P1 name
+    ctx.textAlign = 'left';
+    const p1Name = p1.char.name.toUpperCase();
+    const p1nw = ctx.measureText(p1Name).width;
+    ctx.fillStyle = 'rgba(220,38,38,0.2)';
+    ctx.fillRect(cx - barW - 18, barY - 18, p1nw + 12, 16);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(p1Name, cx - barW - 12, barY - 6);
+
+    // P2 name
+    ctx.textAlign = 'right';
+    const p2Name = p2.char.name.toUpperCase();
+    const p2nw = ctx.measureText(p2Name).width;
+    ctx.fillStyle = 'rgba(37,99,235,0.2)';
+    ctx.fillRect(cx + barW + 18 - p2nw - 12, barY - 18, p2nw + 12, 16);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(p2Name, cx + barW + 12, barY - 6);
+
+    ctx.letterSpacing = '0px';
+
+    // ===== HEALTH BARS (angled/slanted) =====
+    drawAngledHealthBar(ctx, cx - barW - 8, barY, barW, barH, skew,
+      healthSmooth.p1, p1.health / p1.maxHealth, damageFlash.p1, true, '#dc2626');
+    drawAngledHealthBar(ctx, cx + 8, barY, barW, barH, skew,
+      healthSmooth.p2, p2.health / p2.maxHealth, damageFlash.p2, false, '#2563eb');
+
+    // ===== TIMER =====
+    // Hexagonal timer frame
+    const ts = 36;
+    ctx.fillStyle = '#0a0d14';
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx, barY - 14);
+    ctx.lineTo(cx + ts, barY + 6);
+    ctx.lineTo(cx + ts, barY + barH + 4);
+    ctx.lineTo(cx, barY + barH + 18);
+    ctx.lineTo(cx - ts, barY + barH + 4);
+    ctx.lineTo(cx - ts, barY + 6);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
     // Timer text
-    ctx.font = '700 36px Oswald, sans-serif';
+    ctx.font = '700 40px Oswald, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    const timerVal = String(Math.ceil(timer)).padStart(2, '0');
     if (timer <= 10) {
       ctx.fillStyle = '#dc2626';
       ctx.shadowColor = '#dc2626';
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = 12;
     } else {
       ctx.fillStyle = '#facc15';
-      ctx.shadowColor = 'rgba(250,204,21,0.3)';
-      ctx.shadowBlur = 4;
+      ctx.shadowColor = 'rgba(250,204,21,0.4)';
+      ctx.shadowBlur = 6;
     }
-    ctx.fillText(String(Math.ceil(timer)).padStart(2, '0'), cx, barY + barH / 2 + 2);
+    ctx.fillText(timerVal, cx, barY + barH / 2 + 4);
     ctx.shadowBlur = 0;
     ctx.textBaseline = 'alphabetic';
 
-    // "K.O." label above timer
-    ctx.font = '700 8px "JetBrains Mono", monospace';
+    // ===== ROUND INDICATOR =====
+    ctx.font = '700 10px "JetBrains Mono", monospace';
     ctx.fillStyle = '#64748b';
-    ctx.fillText('K.O.', cx, barY - 12);
-
-    // ===== ROUND DOTS =====
-    ctx.font = '500 9px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#475569';
     ctx.textAlign = 'center';
-    ctx.fillText(`ROUND ${round}`, cx, barY + barH + 22);
+    ctx.fillText(`ROUND ${round}`, cx, barY + barH + 30);
 
-    // P1 round dots
+    // Round wins — P1 (red dots left of center)
     for (let i = 0; i < 2; i++) {
-      const dx = cx - 25 + i * 14;
-      const dy = barY + barH + 32;
+      const dx = cx - 28 + i * 16;
+      const dy = barY + barH + 42;
       ctx.beginPath();
-      ctx.arc(dx, dy, 4, 0, Math.PI * 2);
+      ctx.arc(dx, dy, 5, 0, Math.PI * 2);
       if (i < p1.roundsWon) {
         ctx.fillStyle = '#dc2626';
-        ctx.fill();
         ctx.shadowColor = '#dc2626';
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 8;
         ctx.fill();
         ctx.shadowBlur = 0;
       } else {
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2;
         ctx.stroke();
       }
     }
-    // P2 round dots
+    // P2 (blue dots right of center)
     for (let i = 0; i < 2; i++) {
-      const dx = cx + 12 + i * 14;
-      const dy = barY + barH + 32;
+      const dx = cx + 13 + i * 16;
+      const dy = barY + barH + 42;
       ctx.beginPath();
-      ctx.arc(dx, dy, 4, 0, Math.PI * 2);
+      ctx.arc(dx, dy, 5, 0, Math.PI * 2);
       if (i < p2.roundsWon) {
         ctx.fillStyle = '#2563eb';
-        ctx.fill();
         ctx.shadowColor = '#2563eb';
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 8;
         ctx.fill();
         ctx.shadowBlur = 0;
       } else {
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2;
         ctx.stroke();
       }
     }
 
-    // ===== SUPER METER BARS (SF6-style, 12px height) =====
-    const meterW = barW * 0.55;
-    const meterH = 12;
-    const meterY = barY + barH + 6;
+    // ===== SUPER METER (wider, bolder) =====
+    const meterW = barW * 0.6;
+    const meterH = 14;
+    const meterY = barY + barH + 8;
 
-    drawMeterBar(ctx, cx - barW - 8, meterY, meterW, meterH, p1.meter / METER_MAX, p1.char.colors.gloves, true);
-    drawMeterBar(ctx, cx + 8 + barW - meterW, meterY, meterW, meterH, p2.meter / METER_MAX, p2.char.colors.gloves, false);
+    drawSuperMeter(ctx, cx - barW - 8, meterY, meterW, meterH, p1.meter / METER_MAX, p1.char.colors.gloves, true);
+    drawSuperMeter(ctx, cx + 8 + barW - meterW, meterY, meterW, meterH, p2.meter / METER_MAX, p2.char.colors.gloves, false);
 
     // ===== COMBO COUNTERS =====
     renderCombo(ctx, 100, h * 0.42, comboDisplay.p1, '#dc2626');
@@ -197,7 +222,7 @@ const HUD = (() => {
     // ===== PROP PICKUP HINTS =====
     renderPropHints(ctx, w, h, p1, p2);
 
-    // ===== ANNOUNCEMENT OVERLAY =====
+    // ===== ANNOUNCEMENT =====
     if (announceTimer > 0) {
       const a = Math.min(1, announceTimer / 12);
       const scale = 1 + (1 - Math.min(1, announceTimer / 8)) * 0.05;
@@ -206,21 +231,29 @@ const HUD = (() => {
       ctx.translate(cx, h * 0.38);
       ctx.scale(scale, scale);
 
-      // Text shadow
-      ctx.font = '700 82px Oswald, sans-serif';
+      ctx.font = '700 86px Oswald, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(220,38,38,0.6)';
-      ctx.fillText(announceText, 3, 3);
 
-      // Main text
+      // Deep shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.7)';
+      ctx.fillText(announceText, 4, 4);
+
+      // Red glow behind
+      ctx.shadowColor = 'rgba(220,38,38,0.6)';
+      ctx.shadowBlur = 30;
+      ctx.fillStyle = '#dc2626';
+      ctx.fillText(announceText, 2, 2);
+      ctx.shadowBlur = 0;
+
+      // Main gold text
       ctx.fillStyle = '#facc15';
       ctx.shadowColor = 'rgba(250,204,21,0.5)';
-      ctx.shadowBlur = 25;
+      ctx.shadowBlur = 20;
       ctx.fillText(announceText, 0, 0);
       ctx.shadowBlur = 0;
 
-      // Outline
-      ctx.strokeStyle = '#fff';
+      // White edge
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
       ctx.lineWidth = 1.5;
       ctx.strokeText(announceText, 0, 0);
 
@@ -228,44 +261,40 @@ const HUD = (() => {
     }
   }
 
-  function drawPortrait(ctx, x, y, charData, borderColor) {
-    const boxSize = 40;
-    const half = boxSize / 2;
+  function drawPortrait(ctx, x, y, charData, borderColor, size) {
+    const half = size / 2;
     const charType = charData.colors.type;
     const src = SpriteSystem.getSource(charType);
-    const frame = SpriteSystem.getFrameRect(charType, 0); // idle frame
+    const frame = SpriteSystem.getFrameRect(charType, 0);
 
-    // Colored border (3px thick)
+    // Outer glow
+    ctx.shadowColor = borderColor;
+    ctx.shadowBlur = 10;
     ctx.fillStyle = borderColor;
-    ctx.fillRect(x - half - 3, y - half - 3, boxSize + 6, boxSize + 6);
+    ctx.fillRect(x - half - 3, y - half - 3, size + 6, size + 6);
+    ctx.shadowBlur = 0;
 
-    // Dark inner background
+    // Dark inner
     ctx.fillStyle = '#0a0e18';
-    ctx.fillRect(x - half, y - half, boxSize, boxSize);
+    ctx.fillRect(x - half, y - half, size, size);
 
     if (src) {
-      // Draw just the top 40% of the frame (head/upper body) into the 40x40 box
       ctx.save();
       ctx.beginPath();
-      ctx.rect(x - half, y - half, boxSize, boxSize);
+      ctx.rect(x - half, y - half, size, size);
       ctx.clip();
       const cropH = frame.sh * 0.4;
-      ctx.drawImage(
-        src,
-        frame.sx, frame.sy, frame.sw, cropH,
-        x - half, y - half, boxSize, boxSize
-      );
+      ctx.drawImage(src, frame.sx, frame.sy, frame.sw, cropH, x - half, y - half, size, size);
       ctx.restore();
     } else {
-      // Fallback: radial gradient with initial letter
       const c = charData.colors;
       const pg = ctx.createRadialGradient(x - 3, y - 3, 0, x, y, half);
       pg.addColorStop(0, c.skin);
       pg.addColorStop(0.6, c.top);
       pg.addColorStop(1, c.shorts);
       ctx.fillStyle = pg;
-      ctx.fillRect(x - half, y - half, boxSize, boxSize);
-      ctx.font = '700 16px Oswald, sans-serif';
+      ctx.fillRect(x - half, y - half, size, size);
+      ctx.font = `700 ${size * 0.4}px Oswald, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#fff';
@@ -273,145 +302,195 @@ const HUD = (() => {
       ctx.textBaseline = 'alphabetic';
     }
 
-    // Subtle inner shadow overlay at bottom of portrait
-    const innerShadow = ctx.createLinearGradient(0, y - half, 0, y + half);
-    innerShadow.addColorStop(0, 'rgba(0,0,0,0)');
-    innerShadow.addColorStop(0.7, 'rgba(0,0,0,0)');
-    innerShadow.addColorStop(1, 'rgba(0,0,0,0.5)');
-    ctx.fillStyle = innerShadow;
-    ctx.fillRect(x - half, y - half, boxSize, boxSize);
+    // Inner vignette
+    const iv = ctx.createLinearGradient(0, y - half, 0, y + half);
+    iv.addColorStop(0, 'rgba(0,0,0,0)');
+    iv.addColorStop(0.65, 'rgba(0,0,0,0)');
+    iv.addColorStop(1, 'rgba(0,0,0,0.6)');
+    ctx.fillStyle = iv;
+    ctx.fillRect(x - half, y - half, size, size);
   }
 
-  function drawHealthBar(ctx, x, y, w, h, smoothPct, actualPct, flash, leftAligned) {
-    // Bar background
-    ctx.fillStyle = '#0f1520';
+  function drawAngledHealthBar(ctx, x, y, w, h, skew, smoothPct, actualPct, flash, leftAligned, teamColor) {
+    ctx.save();
+
+    // Create clipping path for the angled bar shape
+    ctx.beginPath();
+    if (leftAligned) {
+      ctx.moveTo(x + skew, y);
+      ctx.lineTo(x + w, y);
+      ctx.lineTo(x + w - skew, y + h);
+      ctx.lineTo(x, y + h);
+    } else {
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + w - skew, y);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x + skew, y + h);
+    }
+    ctx.closePath();
+    ctx.clip();
+
+    // Bar background — dark with subtle texture
+    const bgGrad = ctx.createLinearGradient(0, y, 0, y + h);
+    bgGrad.addColorStop(0, '#0d1118');
+    bgGrad.addColorStop(1, '#080b10');
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(x, y, w, h);
 
-    // Damage trail: white/bright when fresh damage, fading to dark red
+    // Damage trail
     const trailW = w * Math.max(0, smoothPct);
     if (trailW > 0) {
       const r = Math.round(255 * flash + 139 * (1 - flash));
       const g = Math.round(255 * flash + 20 * (1 - flash));
       const b = Math.round(255 * flash + 20 * (1 - flash));
-      const a = 0.9 * flash + 0.45 * (1 - flash);
+      const a = 0.9 * flash + 0.4 * (1 - flash);
       ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
       if (leftAligned) ctx.fillRect(x + w - trailW, y, trailW, h);
       else ctx.fillRect(x, y, trailW, h);
     }
 
-    // Current health with gradient: green -> yellow -> red based on pct
+    // Current health with gradient
     const curW = w * Math.max(0, actualPct);
     if (curW > 0) {
       const hGrad = ctx.createLinearGradient(0, y, 0, y + h);
       if (actualPct > 0.5) {
-        hGrad.addColorStop(0, '#2ecc40');
-        hGrad.addColorStop(0.3, '#22c55e');
+        hGrad.addColorStop(0, '#34d058');
+        hGrad.addColorStop(0.4, '#22c55e');
         hGrad.addColorStop(1, '#15803d');
       } else if (actualPct > 0.25) {
-        hGrad.addColorStop(0, '#eab308');
-        hGrad.addColorStop(0.3, '#facc15');
+        hGrad.addColorStop(0, '#fbbf24');
+        hGrad.addColorStop(0.4, '#facc15');
         hGrad.addColorStop(1, '#a16207');
       } else {
-        hGrad.addColorStop(0, '#dc2626');
-        hGrad.addColorStop(0.3, '#ef4444');
+        hGrad.addColorStop(0, '#ef4444');
+        hGrad.addColorStop(0.4, '#dc2626');
         hGrad.addColorStop(1, '#7f1d1d');
       }
       ctx.fillStyle = hGrad;
       if (leftAligned) ctx.fillRect(x + w - curW, y, curW, h);
       else ctx.fillRect(x, y, curW, h);
 
-      // Thin bright highlight line at top (1px)
-      ctx.fillStyle = 'rgba(255,255,255,0.45)';
-      if (leftAligned) ctx.fillRect(x + w - curW, y, curW, 1);
-      else ctx.fillRect(x, y, curW, 1);
+      // Bright top highlight (2px)
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      if (leftAligned) ctx.fillRect(x + w - curW, y, curW, 2);
+      else ctx.fillRect(x, y, curW, 2);
 
-      // Softer highlight band below the line
-      ctx.fillStyle = 'rgba(255,255,255,0.1)';
-      if (leftAligned) ctx.fillRect(x + w - curW, y + 1, curW, h * 0.25);
-      else ctx.fillRect(x, y + 1, curW, h * 0.25);
+      // Soft shine band
+      const shine = ctx.createLinearGradient(0, y, 0, y + h * 0.4);
+      shine.addColorStop(0, 'rgba(255,255,255,0.18)');
+      shine.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = shine;
+      if (leftAligned) ctx.fillRect(x + w - curW, y, curW, h * 0.4);
+      else ctx.fillRect(x, y, curW, h * 0.4);
+
+      // Health percentage text inside bar
+      const pctText = Math.ceil(actualPct * 100) + '%';
+      ctx.font = '700 13px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      if (leftAligned) {
+        ctx.textAlign = 'left';
+        ctx.fillText(pctText, x + w - curW + 6, y + h - 7);
+      } else {
+        ctx.textAlign = 'right';
+        ctx.fillText(pctText, x + curW - 6, y + h - 7);
+      }
     }
 
-    // Bar border
-    ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(x, y, w, h);
-
-    // Segments
-    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+    // Segment lines
+    ctx.strokeStyle = 'rgba(0,0,0,0.3)';
     ctx.lineWidth = 1;
     for (let i = 1; i < 10; i++) {
       const sx = x + (w / 10) * i;
       ctx.beginPath();
-      ctx.moveTo(sx, y + 1);
-      ctx.lineTo(sx, y + h - 1);
+      ctx.moveTo(sx, y);
+      ctx.lineTo(sx, y + h);
       ctx.stroke();
     }
 
-    // Health flash on low
+    // Low health pulse
     if (actualPct > 0 && actualPct < 0.2) {
-      const pulse = Math.sin(Date.now() * 0.008) * 0.15 + 0.1;
+      const pulse = Math.sin(Date.now() * 0.008) * 0.2 + 0.1;
       ctx.fillStyle = `rgba(255,0,0,${pulse})`;
-      if (leftAligned) ctx.fillRect(x + w - curW, y, curW, h);
-      else ctx.fillRect(x, y, curW, h);
+      ctx.fillRect(x, y, w, h);
     }
+
+    ctx.restore();
+
+    // Bar border (outside clip, drawn as path)
+    ctx.strokeStyle = teamColor;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    if (leftAligned) {
+      ctx.moveTo(x + skew, y);
+      ctx.lineTo(x + w, y);
+      ctx.lineTo(x + w - skew, y + h);
+      ctx.lineTo(x, y + h);
+    } else {
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + w - skew, y);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x + skew, y + h);
+    }
+    ctx.closePath();
+    ctx.stroke();
   }
 
-  function drawMeterBar(ctx, x, y, w, h, pct, color, leftAligned) {
+  function drawSuperMeter(ctx, x, y, w, h, pct, color, leftAligned) {
     // Background
-    ctx.fillStyle = '#0a0e18';
+    ctx.fillStyle = '#080b10';
     ctx.fillRect(x, y, w, h);
 
     if (pct > 0) {
-      const mGrad = ctx.createLinearGradient(0, y, 0, y + h);
+      const fillW = w * pct;
+      // Animated gradient when filling
+      const t = Date.now() * 0.003;
+      const mGrad = ctx.createLinearGradient(x, y, x + w, y);
       mGrad.addColorStop(0, color);
       mGrad.addColorStop(0.5, '#facc15');
       mGrad.addColorStop(1, color);
       ctx.fillStyle = mGrad;
-      const fillW = w * pct;
       if (leftAligned) ctx.fillRect(x, y, fillW, h);
       else ctx.fillRect(x + w - fillW, y, fillW, h);
 
-      // Top highlight on meter fill
-      ctx.fillStyle = 'rgba(255,255,255,0.15)';
+      // Top highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
       if (leftAligned) ctx.fillRect(x, y, fillW, 1);
       else ctx.fillRect(x + w - fillW, y, fillW, 1);
     }
 
-    ctx.strokeStyle = '#334155';
+    ctx.strokeStyle = '#1d232f';
     ctx.lineWidth = 1;
     ctx.strokeRect(x, y, w, h);
 
-    // Label: "SUPER" normally, glowing "MAX" when full
+    // Label
     if (pct >= 1) {
       const pulse = Math.sin(Date.now() * 0.006) * 0.3 + 0.7;
-      // Glowing MAX label replaces SUPER
-      ctx.font = '700 9px "JetBrains Mono", monospace';
+      ctx.font = '700 10px "JetBrains Mono", monospace';
       ctx.fillStyle = `rgba(250,204,21,${pulse})`;
       ctx.shadowColor = '#facc15';
-      ctx.shadowBlur = 6;
+      ctx.shadowBlur = 8;
       if (leftAligned) {
         ctx.textAlign = 'left';
-        ctx.fillText('MAX', x, y - 2);
+        ctx.fillText('SUPER READY', x, y - 3);
       } else {
         ctx.textAlign = 'right';
-        ctx.fillText('MAX', x + w, y - 2);
+        ctx.fillText('SUPER READY', x + w, y - 3);
       }
       ctx.shadowBlur = 0;
 
-      // Pulsing border glow
-      ctx.strokeStyle = `rgba(250,204,21,${pulse * 0.6})`;
+      // Pulsing glow border
+      ctx.strokeStyle = `rgba(250,204,21,${pulse * 0.5})`;
       ctx.lineWidth = 2;
       ctx.strokeRect(x - 1, y - 1, w + 2, h + 2);
     } else {
-      // Normal "SUPER" label
-      ctx.font = '700 8px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#64748b';
+      ctx.font = '700 9px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#475569';
       if (leftAligned) {
         ctx.textAlign = 'left';
-        ctx.fillText('SUPER', x, y - 2);
+        ctx.fillText('SUPER', x, y - 3);
       } else {
         ctx.textAlign = 'right';
-        ctx.fillText('SUPER', x + w, y - 2);
+        ctx.fillText('SUPER', x + w, y - 3);
       }
     }
   }
@@ -422,16 +501,18 @@ const HUD = (() => {
     ctx.save();
     ctx.globalAlpha = a;
 
-    // Combo count — big number
-    ctx.font = '700 56px Oswald, sans-serif';
-    ctx.textAlign = 'center';
-    // Shadow
+    // Backing panel
     ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillText(combo.count, x + 2, y + 2);
-    // Main
+    ctx.beginPath();
+    ctx.roundRect(x - 50, y - 38, 100, 80, 6);
+    ctx.fill();
+
+    // Combo count
+    ctx.font = '700 60px Oswald, sans-serif';
+    ctx.textAlign = 'center';
     ctx.fillStyle = '#facc15';
-    ctx.shadowColor = 'rgba(250,204,21,0.4)';
-    ctx.shadowBlur = 10;
+    ctx.shadowColor = 'rgba(250,204,21,0.5)';
+    ctx.shadowBlur = 12;
     ctx.fillText(combo.count, x, y);
     ctx.shadowBlur = 0;
 
@@ -441,8 +522,8 @@ const HUD = (() => {
     ctx.fillText('HIT COMBO', x, y + 22);
 
     // Damage
-    ctx.font = '700 11px "JetBrains Mono", monospace';
-    ctx.fillStyle = color || '#dc2626';
+    ctx.font = '700 12px "JetBrains Mono", monospace';
+    ctx.fillStyle = color;
     ctx.fillText(`${combo.damage} DMG`, x, y + 38);
 
     ctx.restore();
@@ -463,7 +544,6 @@ const HUD = (() => {
       const zone = prop.getPickupZone();
 
       for (const fighter of fighters) {
-        // Skip if fighter already holds something
         if (fighter.heldProp) continue;
         if (!fighter.isActionable() || !fighter.isGrounded()) continue;
 
@@ -471,7 +551,6 @@ const HUD = (() => {
         const fy = fighter.y;
         if (fx > zone.x && fx < zone.x + zone.w &&
             fy > zone.y && fy < zone.y + zone.h) {
-          // Draw hint above the prop
           const screenX = prop.x - camX;
           const screenY = prop.y - prop.height * 2 - 20;
           const pulse = 0.7 + Math.sin(Date.now() * 0.005) * 0.3;
@@ -481,7 +560,6 @@ const HUD = (() => {
           ctx.font = '700 13px "JetBrains Mono", monospace';
           ctx.textAlign = 'center';
 
-          // Background pill
           const text = '\u2193+J PICK UP';
           const tw = ctx.measureText(text).width + 16;
           ctx.fillStyle = 'rgba(0,0,0,0.6)';
@@ -489,11 +567,10 @@ const HUD = (() => {
           ctx.roundRect(screenX - tw / 2, screenY - 12, tw, 20, 4);
           ctx.fill();
 
-          // Text
           ctx.fillStyle = '#facc15';
           ctx.fillText(text, screenX, screenY + 3);
           ctx.restore();
-          break; // Only show one hint per prop
+          break;
         }
       }
     }

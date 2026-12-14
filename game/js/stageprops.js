@@ -254,7 +254,7 @@ class StageProp {
 
   // ---- Interaction zone (wider, for pick-up proximity) ----
   getPickupZone() {
-    const pad = 24;
+    const pad = 50;
     return {
       x: this.x - this.width / 2 - pad,
       y: this.y - this.height - pad,

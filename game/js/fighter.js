@@ -96,8 +96,11 @@ class Fighter {
     this.superFlashTimer = 0;
     this.lastAttackHitId = 0;
     this.hitId = 0;
+    this.multiHitCount = 0;
     this.inputBuffer = [];
     this.heldProp = null;
+    this.introWalking = false;
+    this.introPosing = false;
   }
 
   reset(startX) {
@@ -126,7 +129,10 @@ class Fighter {
     this.getupTimer = 0;
     this.superFlashTimer = 0;
     this.hitId = 0;
+    this.multiHitCount = 0;
     this.heldProp = null;
+    this.introWalking = false;
+    this.introPosing = false;
   }
 
   isGrounded() {
@@ -164,6 +170,9 @@ class Fighter {
     if (this.isInAir()) {
       boxes = hb.air;
     } else if (this.state === FighterStates.CROUCH || this.state === FighterStates.BLOCK_LOW) {
+      boxes = hb.crouch;
+    } else if (this.state === FighterStates.ATTACK && this.currentAttack &&
+               this.currentAttack.lowProfile && this.attackFrame < this.currentAttack.startup) {
       boxes = hb.crouch;
     } else {
       boxes = hb.stand;
@@ -224,6 +233,7 @@ class Fighter {
     this.attackFrame = 0;
     this.attackHit = false;
     this.cancelWindow = false;
+    this.multiHitCount = 0;
     this.hitId++;
     if (atk.invincible) this.invincibleFrames = atk.invincible;
     if (atk.armor) this.armorHits = atk.armor;

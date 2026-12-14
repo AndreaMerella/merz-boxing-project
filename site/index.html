@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MERZ | Marta Masini — Pugilato 60 kg · Genova</title>
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#dc2626" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
@@ -2148,6 +2153,13 @@
       renderEventThumbs();
       renderDaznShows();
       if (document.getElementById('focusLightbox').classList.contains('open')) updateLightbox();
+    }
+
+    // PWA Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('../sw.js', { scope: '/' })
+        .then(() => console.log('SW registered'))
+        .catch(e => console.log('SW registration failed:', e));
     }
   </script>
 </body>

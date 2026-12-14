@@ -2,9 +2,9 @@
 
 const AIController = (() => {
   const DIFFICULTY = {
-    easy: { reactionFrames: 24, blockChance: 0.15, comboChance: 0.1, specialChance: 0.05, aggressiveness: 0.3 },
-    medium: { reactionFrames: 12, blockChance: 0.45, comboChance: 0.4, specialChance: 0.2, aggressiveness: 0.55 },
-    hard: { reactionFrames: 4, blockChance: 0.8, comboChance: 0.75, specialChance: 0.4, aggressiveness: 0.7 }
+    easy: { reactionFrames: 24, blockChance: 0.15, comboChance: 0.1, specialChance: 0.03, aggressiveness: 0.3 },
+    medium: { reactionFrames: 12, blockChance: 0.45, comboChance: 0.4, specialChance: 0.10, aggressiveness: 0.55 },
+    hard: { reactionFrames: 4, blockChance: 0.8, comboChance: 0.75, specialChance: 0.18, aggressiveness: 0.7 }
   };
 
   let difficulty = 'medium';

@@ -12,10 +12,8 @@ const Stage = (() => {
     marassi:    'assets/stages/marassi.jpg',
     piazza:     'assets/stages/piazza.jpg',
     vicoli:     'assets/stages/vicoli.jpg',
-    harbour:    'assets/stages/harbour.jpg'
-  };
-  const STAGE_FALLBACK = {
-    righi: 'piazza'
+    harbour:    'assets/stages/harbour.jpg',
+    righi:      'assets/stages/righi.jpg'
   };
 
   // Character type → home stage
@@ -34,7 +32,8 @@ const Stage = (() => {
     marassi:    { top: '#888070', mid: '#686058', bot: '#484040' },
     piazza:     { top: '#b0a898', mid: '#908880', bot: '#686060' },
     harbour:    { top: '#907860', mid: '#706050', bot: '#504840' },
-    righi:      { top: '#a09070', mid: '#807058', bot: '#605040' }
+    vicoli:     { top: '#a09070', mid: '#807058', bot: '#605040' },
+    righi:      { top: '#c4b090', mid: '#a09070', bot: '#786850' }
   };
 
   let bgLoaded = false;
@@ -65,11 +64,11 @@ const Stage = (() => {
   // Display names for stages
   const STAGE_NAMES = {
     boccadasse: 'Boccadasse Beach',
-    marassi:    'Stadio Ferraris — Marassi',
-    piazza:     'Piazza Corvetto — Prefettura',
-    harbour:    'Porto di Genova — Docks',
-    vicoli:     'Vicoli — Centro Storico',
-    righi:      'Righi — Spianata Castelletto'
+    marassi:    'Bisagno Riverbed — Marassi',
+    piazza:     'Piazza Corvetto',
+    harbour:    'Genova Harbour Docks',
+    vicoli:     'Genova Vicoli Alleys',
+    righi:      'Righi Overlook'
   };
 
   function pickStageForMatch(char1Type, char2Type) {
@@ -86,6 +85,7 @@ const Stage = (() => {
   }
 
   function getCurrentKey() { return currentKey; }
+  function getStageBgKey() { return currentKey; }
 
   function triggerShake(intensity, duration) { shakeInt = intensity; shakeDur = duration; }
   function triggerFlash() { flashAlpha = 0.7; }
@@ -106,7 +106,7 @@ const Stage = (() => {
     ctx.translate(shakeX, shakeY);
 
     const gy = GROUND_Y;
-    const bgKey = STAGE_FALLBACK[currentKey] || currentKey;
+    const bgKey = currentKey;
     const img = bgImages[bgKey];
 
     if (img) {
@@ -180,7 +180,7 @@ const Stage = (() => {
   function getShake() { return { x: shakeX, y: shakeY }; }
 
   return {
-    loadBackgrounds, setStage, pickStageForMatch, getCurrentKey, getStageName,
+    loadBackgrounds, setStage, pickStageForMatch, getCurrentKey, getStageName, getStageBgKey,
     update, render, triggerShake, triggerFlash, getShake
   };
 })();

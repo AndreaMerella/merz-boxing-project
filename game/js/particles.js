@@ -137,7 +137,83 @@ const ParticleSystem = (() => {
     ctx.globalAlpha = 1;
   }
 
+  function flourBurst(cx, cy) {
+    for (let i = 0; i < 18; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.5 + Math.random() * 4;
+      const cr = 240 + Math.floor(Math.random() * 15);
+      const cg = 230 + Math.floor(Math.random() * 20);
+      const cb = 200 + Math.floor(Math.random() * 30);
+      spawn(
+        cx + (Math.random() - 0.5) * 20,
+        cy + (Math.random() - 0.5) * 10,
+        Math.cos(angle) * speed,
+        Math.sin(angle) * speed - 1.5,
+        15 + Math.random() * 20,
+        3 + Math.random() * 5,
+        cr, cg, cb, 1
+      );
+    }
+  }
+
+  function paperBurst(cx, cy) {
+    for (let i = 0; i < 14; i++) {
+      const angle = -Math.PI * 0.75 + Math.random() * Math.PI * 0.5;
+      const speed = 2 + Math.random() * 5;
+      const shade = Math.random() > 0.5;
+      spawn(
+        cx + (Math.random() - 0.5) * 15,
+        cy + (Math.random() - 0.5) * 10,
+        Math.cos(angle) * speed + (Math.random() - 0.5) * 2,
+        Math.sin(angle) * speed,
+        18 + Math.random() * 15,
+        4 + Math.random() * 5,
+        shade ? 245 : 220, shade ? 240 : 210, shade ? 230 : 190, 1
+      );
+    }
+  }
+
+  function flareBurst(cx, cy) {
+    for (let i = 0; i < 22; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 3 + Math.random() * 7;
+      const hot = Math.random();
+      const cr = 255;
+      const cg = Math.floor(hot < 0.3 ? 60 + Math.random() * 40 : 120 + Math.random() * 80);
+      const cb = Math.floor(hot < 0.5 ? 0 : Math.random() * 30);
+      spawn(
+        cx + (Math.random() - 0.5) * 12,
+        cy + (Math.random() - 0.5) * 12,
+        Math.cos(angle) * speed,
+        Math.sin(angle) * speed - 2,
+        10 + Math.random() * 12,
+        2 + Math.random() * 4,
+        cr, cg, cb, 0
+      );
+    }
+  }
+
+  function steelSparks(cx, cy) {
+    for (let i = 0; i < 20; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 4 + Math.random() * 8;
+      const bright = Math.random();
+      const cr = bright > 0.4 ? 255 : 180 + Math.floor(Math.random() * 50);
+      const cg = bright > 0.4 ? 255 : 200 + Math.floor(Math.random() * 40);
+      const cb = 255;
+      spawn(
+        cx + (Math.random() - 0.5) * 8,
+        cy + (Math.random() - 0.5) * 8,
+        Math.cos(angle) * speed,
+        Math.sin(angle) * speed - 1,
+        6 + Math.random() * 10,
+        1.5 + Math.random() * 3,
+        cr, cg, cb, 0
+      );
+    }
+  }
+
   function clear() { count = 0; }
 
-  return { spawn, burstHit, burstBlock, dust, superAura, koExplosion, update, render, clear };
+  return { spawn, burstHit, burstBlock, dust, superAura, koExplosion, flourBurst, paperBurst, flareBurst, steelSparks, update, render, clear };
 })();

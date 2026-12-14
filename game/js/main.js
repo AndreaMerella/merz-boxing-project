@@ -1,27 +1,53 @@
 'use strict';
 
 const Game = (() => {
-  let selectedMode = 'ai'; // 'ai' or '2p'
+  let selectedMode = 'ai';
   let p1Char = null;
   let p2Char = null;
   let selectingPlayer = 1;
+  let p1Locked = false;
+  let p2Locked = false;
+
+  // Arcade ladder state
+  let arcadeOpponents = [];
+  let arcadeIndex = 0;
+  let arcadeWins = 0;
+
+  // Timers for staged selection flow
+  let aiPickTimeout = null;
+  let matchStartTimeout = null;
+  let countdownInterval = null;
+  let countdownValue = 99;
 
   function init() {
     Engine.init();
     Engine.start();
     setupMenuListeners();
     buildCharGrid();
+
+    // Skip landing — go straight to difficulty select
+    selectedMode = 'ai';
+    showScreen('difficultyScreen');
+  }
+
+  function buildArcadeLadder() {
+    // Shuffle roster opponents (excluding player's character), then add boss
+    const opponents = Characters.roster.filter(c => c.name !== p1Char.name);
+    // Fisher-Yates shuffle
+    for (let i = opponents.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [opponents[i], opponents[j]] = [opponents[j], opponents[i]];
+    }
+    // Add final boss
+    opponents.push(Characters.KATY_TAILOR);
+    arcadeOpponents = opponents;
+    arcadeIndex = 0;
+    arcadeWins = 0;
   }
 
   function setupMenuListeners() {
-    // Main menu
-    document.getElementById('btnVsAI').addEventListener('click', () => {
-      GameAudio.menuConfirm();
-      selectedMode = 'ai';
-      showScreen('difficultyScreen');
-    });
-
-    document.getElementById('btnSite').addEventListener('click', () => {
+    // Back to site buttons
+    document.getElementById('btnBackToSite').addEventListener('click', () => {
       window.location.href = '../site/index.html';
     });
 
@@ -30,23 +56,19 @@ const Game = (() => {
       btn.addEventListener('click', () => {
         GameAudio.menuConfirm();
         AIController.setDifficulty(btn.dataset.diff);
-        p1Char = null;
-        p2Char = null;
-        selectingPlayer = 1;
-        document.getElementById('p2SideLabel').textContent = 'CPU';
-        showScreen('charSelectScreen');
-        updateCharSelectUI();
+        enterCharSelect();
       });
     });
 
     // Back buttons
     document.getElementById('btnBackFromDiff').addEventListener('click', () => {
       GameAudio.menuSelect();
-      showScreen('menuScreen');
+      window.location.href = '../site/index.html';
     });
 
     document.getElementById('btnBackFromChar').addEventListener('click', () => {
       GameAudio.menuSelect();
+      cleanupCharSelect();
       showScreen('difficultyScreen');
     });
 
@@ -58,22 +80,21 @@ const Game = (() => {
       Engine.setupMatch(p1Char, p2Char, selectedMode === 'ai');
     });
 
+    document.getElementById('btnNextFight').addEventListener('click', () => {
+      GameAudio.menuConfirm();
+      document.getElementById('matchEndScreen').classList.remove('active');
+      advanceArcade();
+    });
+
     document.getElementById('btnCharSelect').addEventListener('click', () => {
       GameAudio.menuSelect();
       document.getElementById('matchEndScreen').classList.remove('active');
-      p1Char = null;
-      p2Char = null;
-      selectingPlayer = 1;
-      Engine.setState(Engine.GameState.CHAR_SELECT);
-      showScreen('charSelectScreen');
-      updateCharSelectUI();
+      enterCharSelect();
     });
 
     document.getElementById('btnMainMenu').addEventListener('click', () => {
       GameAudio.menuSelect();
-      document.getElementById('matchEndScreen').classList.remove('active');
-      Engine.setState(Engine.GameState.MENU);
-      showScreen('menuScreen');
+      window.location.href = '../site/index.html';
     });
 
     // Audio toggle buttons
@@ -97,8 +118,148 @@ const Game = (() => {
     document.getElementById('btnQuitMenu').addEventListener('click', () => {
       GameAudio.menuSelect();
       Engine.quitToMenu();
-      showScreen('menuScreen');
+      window.location.href = '../site/index.html';
     });
+  }
+
+  // ===== Arcade Ladder =====
+
+  function advanceArcade() {
+    arcadeIndex++;
+    if (arcadeIndex >= arcadeOpponents.length) {
+      // Player beat everyone including the boss — CHAMPION!
+      showChampionScreen();
+      return;
+    }
+    p2Char = arcadeOpponents[arcadeIndex];
+    AIController.reset();
+    startMatch();
+  }
+
+  function showChampionScreen() {
+    const endScreen = document.getElementById('matchEndScreen');
+    const title = document.getElementById('matchEndTitle');
+    const sub = document.getElementById('matchEndSub');
+    const ladder = document.getElementById('matchLadderInfo');
+    title.textContent = 'CHAMPION!';
+    sub.textContent = `${p1Char.name} IS THE UNDISPUTED P4P QUEEN!`;
+    if (ladder) ladder.textContent = `${arcadeWins} WINS — ALL OPPONENTS DEFEATED`;
+    document.getElementById('btnNextFight').style.display = 'none';
+    document.getElementById('btnRematch').style.display = 'none';
+    endScreen.classList.add('active');
+  }
+
+  function handleMatchEnd(winnerIsP1) {
+    const endScreen = document.getElementById('matchEndScreen');
+    const title = document.getElementById('matchEndTitle');
+    const sub = document.getElementById('matchEndSub');
+    const ladder = document.getElementById('matchLadderInfo');
+    const nextBtn = document.getElementById('btnNextFight');
+    const rematchBtn = document.getElementById('btnRematch');
+
+    if (winnerIsP1) {
+      arcadeWins++;
+      const isBossFight = p2Char.isBoss;
+      const isLastRegular = arcadeIndex >= arcadeOpponents.length - 1;
+
+      if (isBossFight) {
+        // Beat the boss!
+        showChampionScreen();
+        return;
+      }
+
+      title.textContent = 'K.O.!';
+      sub.textContent = `${p1Char.name} WINS!`;
+      if (ladder) {
+        const remaining = arcadeOpponents.length - arcadeIndex - 1;
+        const nextName = arcadeOpponents[arcadeIndex + 1]
+          ? arcadeOpponents[arcadeIndex + 1].name : '???';
+        if (remaining === 1 && arcadeOpponents[arcadeIndex + 1].isBoss) {
+          ladder.textContent = `${arcadeWins} WIN${arcadeWins > 1 ? 'S' : ''} — FINAL BOSS: ${nextName}`;
+        } else {
+          ladder.textContent = `${arcadeWins} WIN${arcadeWins > 1 ? 'S' : ''} — ${remaining} OPPONENT${remaining > 1 ? 'S' : ''} LEFT`;
+        }
+      }
+      nextBtn.style.display = '';
+      nextBtn.textContent = arcadeOpponents[arcadeIndex + 1] && arcadeOpponents[arcadeIndex + 1].isBoss
+        ? 'FINAL BOSS' : 'NEXT OPPONENT';
+      rematchBtn.style.display = 'none';
+    } else {
+      // Player lost
+      title.textContent = 'DEFEATED';
+      sub.textContent = `${p2Char.name} WINS`;
+      if (ladder) ladder.textContent = `ARCADE RUN: ${arcadeWins} WIN${arcadeWins > 1 ? 'S' : ''}`;
+      nextBtn.style.display = 'none';
+      rematchBtn.style.display = '';
+      rematchBtn.textContent = 'RETRY';
+    }
+
+    endScreen.classList.add('active');
+  }
+
+  // ===== Character Select Screen =====
+
+  function enterCharSelect() {
+    cleanupCharSelect();
+    p1Char = null;
+    p2Char = null;
+    p1Locked = false;
+    p2Locked = false;
+    selectingPlayer = 1;
+    countdownValue = 99;
+    arcadeOpponents = [];
+    arcadeIndex = 0;
+    arcadeWins = 0;
+
+    document.getElementById('p2SideLabel').textContent = 'OPPONENT';
+    document.getElementById('p2Badge').textContent = 'CPU';
+
+    Engine.setState(Engine.GameState.CHAR_SELECT);
+    showScreen('charSelectScreen');
+    updateCharSelectUI();
+    startCountdown();
+  }
+
+  function cleanupCharSelect() {
+    if (aiPickTimeout) { clearTimeout(aiPickTimeout); aiPickTimeout = null; }
+    if (matchStartTimeout) { clearTimeout(matchStartTimeout); matchStartTimeout = null; }
+    stopCountdown();
+  }
+
+  function startCountdown() {
+    stopCountdown();
+    updateTimerDisplay();
+    countdownInterval = setInterval(() => {
+      countdownValue--;
+      updateTimerDisplay();
+      if (countdownValue <= 0) {
+        stopCountdown();
+        if (!p1Locked) {
+          p1Char = Characters.roster[Math.floor(Math.random() * Characters.roster.length)];
+          p1Locked = true;
+        }
+        if (!p2Locked) {
+          const others = Characters.roster.filter(c => c.name !== p1Char.name);
+          p2Char = others[Math.floor(Math.random() * others.length)];
+          p2Locked = true;
+        }
+        updateCharSelectUI();
+        buildArcadeLadder();
+        setTimeout(() => startMatch(), 300);
+      }
+    }, 1000);
+  }
+
+  function stopCountdown() {
+    if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+  }
+
+  function updateTimerDisplay() {
+    const el = document.getElementById('charSelectTimer');
+    if (!el) return;
+    el.textContent = countdownValue;
+    if (countdownValue <= 10) el.classList.add('warning');
+    else el.classList.remove('warning');
   }
 
   function buildCharGrid() {
@@ -110,10 +271,9 @@ const Game = (() => {
       cell.className = 'char-cell';
       cell.dataset.name = char.name;
 
-      // Character icon using canvas - bigger for visibility
       const iconCanvas = document.createElement('canvas');
-      iconCanvas.width = 140;
-      iconCanvas.height = 160;
+      iconCanvas.width = 120;
+      iconCanvas.height = 135;
       iconCanvas.className = 'char-cell-icon';
       drawMiniChar(iconCanvas, char);
 
@@ -133,7 +293,21 @@ const Game = (() => {
       cell.addEventListener('mouseenter', () => {
         GameAudio.menuSelect();
         document.getElementById('charInfoBar').textContent =
-          `${char.name} — ${char.archetype} — ${char.description}`;
+          `${char.name} — ${char.archetype}`;
+        if (selectingPlayer === 1) {
+          document.getElementById('p1Desc').textContent =
+            `${char.archetype} — ${char.description}`;
+        } else {
+          document.getElementById('p2Desc').textContent =
+            `${char.archetype} — ${char.description}`;
+        }
+        if (selectingPlayer === 1 && !p1Locked) {
+          updatePreview('p1Preview', char, 'left');
+          document.getElementById('p1CharName').textContent = char.name;
+        } else if (selectingPlayer === 2 && !p2Locked) {
+          updatePreview('p2Preview', char, 'right');
+          document.getElementById('p2CharName').textContent = char.name;
+        }
       });
 
       grid.appendChild(cell);
@@ -142,7 +316,6 @@ const Game = (() => {
 
   function drawMiniChar(canvas, char) {
     if (!SpriteSystem.isLoaded()) {
-      // Retry after sprites load
       SpriteSystem.load(() => drawMiniChar(canvas, char));
       return;
     }
@@ -152,7 +325,6 @@ const Game = (() => {
     const src = SpriteSystem.getSource(c.type);
     if (!src) return;
 
-    // Scale to fit canvas with padding
     const scale = Math.min(canvas.width / frame.sw, canvas.height / frame.sh) * 0.95;
     const dw = frame.sw * scale;
     const dh = frame.sh * scale;
@@ -164,89 +336,169 @@ const Game = (() => {
   }
 
   function selectCharacter(char) {
+    if (selectingPlayer === 1 && p1Locked) return;
+    if (selectingPlayer === 2 && p2Locked) return;
+
     GameAudio.menuConfirm();
 
     if (selectingPlayer === 1) {
       p1Char = char;
+      p1Locked = true;
       updateCharSelectUI();
-      if (selectedMode === 'ai') {
-        // AI picks a random different character
-        const others = Characters.roster.filter(c => c.name !== char.name);
-        p2Char = others[Math.floor(Math.random() * others.length)];
-        updateCharSelectUI();
-        startMatch();
-        return;
-      }
-      selectingPlayer = 2;
+      lockInPortrait('p1Preview');
+      document.getElementById('p1Desc').textContent =
+        `${char.archetype} — ${char.description}`;
+
+      // Build the arcade ladder now that we know P1
+      buildArcadeLadder();
+
+      // Set the first opponent automatically and start
+      p2Char = arcadeOpponents[0];
+      p2Locked = true;
+      updatePreview('p2Preview', p2Char, 'right');
+      document.getElementById('p2CharName').textContent = p2Char.name;
+      document.getElementById('p2Desc').textContent =
+        `${p2Char.archetype} — ${p2Char.description}`;
       updateCharSelectUI();
+      lockInPortrait('p2Preview');
+      document.getElementById('charInfoBar').textContent =
+        `ARCADE MODE — ${arcadeOpponents.length} FIGHTS`;
+
+      matchStartTimeout = setTimeout(() => startMatch(), 1200);
     } else {
       p2Char = char;
+      p2Locked = true;
       updateCharSelectUI();
-      startMatch();
+      lockInPortrait('p2Preview');
+      document.getElementById('p2Desc').textContent =
+        `${char.archetype} — ${char.description}`;
+      matchStartTimeout = setTimeout(() => startMatch(), 700);
     }
   }
 
-  function startMatch() {
-    // Pick the stage BEFORE showing VS screen so we display the correct name
-    const stageKey = Stage.pickStageForMatch(p1Char.colors.type, p2Char.colors.type);
+  function lockInPortrait(previewId) {
+    const container = document.getElementById(previewId);
+    const flash = document.createElement('div');
+    flash.className = 'portrait-lock-flash';
+    container.appendChild(flash);
+    setTimeout(() => flash.remove(), 500);
+    container.classList.add('locked');
 
-    // Show VS screen
+    const side = previewId === 'p1Preview' ? 'p1' : 'p2';
+    document.getElementById(side + 'CharName').classList.add('locked');
+  }
+
+  function startMatch() {
+    cleanupCharSelect();
+
+    const stageKey = Stage.pickStageForMatch(p1Char.colors.type, p2Char.colors.type);
+    const bgKey = Stage.getStageBgKey();
+    const vsBackdrop = document.getElementById('vsBackdrop');
+    vsBackdrop.style.backgroundImage = `url(assets/stages/${bgKey}.jpg)`;
+
     showScreen('vsScreen');
 
-    // Draw P1 on VS canvas (facing right)
     const vsP1 = document.getElementById('vsP1Canvas');
     drawPreviewChar(vsP1, p1Char, false);
     document.getElementById('vsP1Name').textContent = p1Char.name;
 
-    // Draw P2 on VS canvas (flipped — facing left)
     const vsP2 = document.getElementById('vsP2Canvas');
     drawPreviewChar(vsP2, p2Char, true);
     document.getElementById('vsP2Name').textContent = p2Char.name;
 
-    // Show actual stage name
-    document.getElementById('vsStageName').textContent = Stage.getStageName(stageKey);
+    // Show match info on VS screen
+    const stageNameEl = document.getElementById('vsStageName');
+    const isBoss = p2Char.isBoss;
+    if (isBoss) {
+      stageNameEl.textContent = 'FINAL BOSS — ' + Stage.getStageName(stageKey);
+    } else {
+      stageNameEl.textContent = `FIGHT ${arcadeIndex + 1} OF ${arcadeOpponents.length} — ${Stage.getStageName(stageKey)}`;
+    }
 
-    // After 3 seconds, transition to the actual fight
-    setTimeout(() => {
+    Engine.enterVsScreen(p1Char, p2Char, true, () => {
       showScreen(null);
-      AIController.reset();
-      Engine.setState(Engine.GameState.FIGHTING);
-      Engine.setupMatch(p1Char, p2Char, selectedMode === 'ai');
-    }, 3000);
+      p1Locked = false;
+      p2Locked = false;
+    });
   }
 
   function updateCharSelectUI() {
-    // Update previews
-    updatePreview('p1Preview', p1Char);
-    updatePreview('p2Preview', p2Char);
-
     document.getElementById('p1CharName').textContent = p1Char ? p1Char.name : '—';
     document.getElementById('p2CharName').textContent = p2Char ? p2Char.name : '—';
 
-    // Highlight selecting player
-    document.getElementById('p1Select').style.borderColor = selectingPlayer === 1 ? '#dc2626' : 'transparent';
-    document.getElementById('p2Select').style.borderColor = selectingPlayer === 2 ? '#2563eb' : 'transparent';
+    const p1Preview = document.getElementById('p1Preview');
+    const p2Preview = document.getElementById('p2Preview');
 
-    // Update cell selection states
+    if (!p1Char && !p1Preview.querySelector('canvas')) {
+      if (!p1Preview.querySelector('.cs-placeholder')) {
+        p1Preview.innerHTML = '<div class="cs-placeholder"><div class="cs-placeholder-silhouette"></div></div>';
+      }
+    }
+    if (!p2Char && !p2Preview.querySelector('canvas')) {
+      if (!p2Preview.querySelector('.cs-placeholder')) {
+        p2Preview.innerHTML = '<div class="cs-placeholder"><div class="cs-placeholder-silhouette"></div></div>';
+      }
+    }
+
+    if (p1Char && !p1Preview.querySelector('canvas')) {
+      updatePreview('p1Preview', p1Char, 'left');
+    }
+    if (p2Char && !p2Preview.querySelector('canvas')) {
+      updatePreview('p2Preview', p2Char, 'right');
+    }
+
     document.querySelectorAll('.char-cell').forEach(cell => {
       cell.classList.remove('selected-p1', 'selected-p2');
-      if (p1Char && cell.dataset.name === p1Char.name) cell.classList.add('selected-p1');
-      if (p2Char && cell.dataset.name === p2Char.name) cell.classList.add('selected-p2');
+      cell.querySelectorAll('.cell-badge').forEach(b => b.remove());
+
+      if (p1Char && cell.dataset.name === p1Char.name) {
+        cell.classList.add('selected-p1');
+        const badge = document.createElement('div');
+        badge.className = 'cell-badge cell-badge-p1';
+        badge.textContent = '1P';
+        cell.appendChild(badge);
+      }
+      if (p2Char && cell.dataset.name === p2Char.name) {
+        cell.classList.add('selected-p2');
+        const badge = document.createElement('div');
+        badge.className = 'cell-badge cell-badge-p2';
+        badge.textContent = 'CPU';
+        cell.appendChild(badge);
+      }
     });
 
-    document.getElementById('charInfoBar').textContent =
-      selectingPlayer === 1 ? 'Player 1 — Select your fighter' : 'Player 2 — Select your fighter';
+    const prompt = document.getElementById('charInfoBar');
+    if (!p1Locked) {
+      prompt.textContent = 'CHOOSE YOUR FIGHTER';
+    } else {
+      prompt.textContent = 'GET READY';
+    }
+
+    if (p1Char) {
+      document.getElementById('p1Desc').textContent =
+        `${p1Char.archetype} — ${p1Char.description}`;
+    } else {
+      document.getElementById('p1Desc').textContent = '';
+    }
+    if (p2Char) {
+      document.getElementById('p2Desc').textContent =
+        `${p2Char.archetype} — ${p2Char.description}`;
+    } else {
+      document.getElementById('p2Desc').textContent = '';
+    }
   }
 
-  function updatePreview(id, charData) {
+  function updatePreview(id, charData, side) {
     const container = document.getElementById(id);
     container.innerHTML = '';
+    container.classList.remove('locked');
     if (!charData) return;
 
     const c = document.createElement('canvas');
     c.width = 400;
     c.height = 550;
-    drawPreviewChar(c, charData);
+    const flip = (side === 'right');
+    drawPreviewChar(c, charData, flip);
     container.appendChild(c);
   }
 
@@ -263,7 +515,6 @@ const Game = (() => {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Scale sprite LARGE to fill the canvas, anchored at bottom center
     const scaleX = canvas.width / frame.sw;
     const scaleY = canvas.height / frame.sh;
     const scale = Math.min(scaleX, scaleY) * 0.98;
@@ -299,5 +550,5 @@ const Game = (() => {
     init();
   }
 
-  return { init };
+  return { init, handleMatchEnd };
 })();

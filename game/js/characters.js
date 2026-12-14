@@ -67,11 +67,11 @@ const Characters = (() => {
         cancelInto: []
       },
       special1: {
-        name: 'Genova Rush',
-        startup: 10, active: 18, recovery: 20, damage: 120, hitstun: 26, blockstun: 18,
-        pushbackHit: 12, pushbackBlock: 10, type: 'high', meterGain: 15, hits: 4,
-        hitboxes: [{ x: 15, y: -110, w: 70, h: 30 }],
-        cancelInto: [], moveForward: 4
+        name: 'Under-the-Ropes Double Weave',
+        startup: 12, active: 10, recovery: 18, damage: 65, hitstun: 20, blockstun: 14,
+        pushbackHit: 10, pushbackBlock: 8, type: 'high', meterGain: 15, hits: 2,
+        hitboxes: [{ x: 15, y: -110, w: 65, h: 28 }],
+        cancelInto: [], moveForward: 5, lowProfile: true
       },
       special2: {
         name: 'Boccadasse Upper',
@@ -158,11 +158,11 @@ const Characters = (() => {
         cancelInto: []
       },
       special1: {
-        name: 'Slerfa di Focaccia',
-        startup: 14, active: 12, recovery: 22, damage: 140, hitstun: 30, blockstun: 20,
-        pushbackHit: 16, pushbackBlock: 14, type: 'high', meterGain: 15, armor: 2,
-        hitboxes: [{ x: 15, y: -120, w: 75, h: 40 }],
-        cancelInto: [], moveForward: 6
+        name: 'Flour Slam',
+        startup: 16, active: 5, recovery: 24, damage: 85, hitstun: 22, blockstun: 16,
+        pushbackHit: 16, pushbackBlock: 14, type: 'overhead', meterGain: 15,
+        hitboxes: [{ x: 15, y: -130, w: 75, h: 40 }],
+        cancelInto: [], knockdown: true, hitParticles: 'flour'
       },
       special2: {
         name: 'Lancio Farinata',
@@ -249,11 +249,11 @@ const Characters = (() => {
         cancelInto: []
       },
       special1: {
-        name: 'Sberla del Vicolo',
-        startup: 6, active: 8, recovery: 16, damage: 80, hitstun: 20, blockstun: 12,
-        pushbackHit: 8, pushbackBlock: 6, type: 'high', meterGain: 12,
-        hitboxes: [{ x: 12, y: -100, w: 65, h: 24 }],
-        cancelInto: [], moveForward: 8
+        name: 'Curb-Stomp & Bottle Toss',
+        startup: 5, active: 12, recovery: 16, damage: 50, hitstun: 16, blockstun: 10,
+        pushbackHit: 8, pushbackBlock: 6, type: 'low', meterGain: 12, hits: 2,
+        hitboxes: [{ x: 12, y: -30, w: 65, h: 24 }],
+        cancelInto: [], moveForward: 6
       },
       special2: {
         name: 'Sgambetto',
@@ -340,12 +340,11 @@ const Characters = (() => {
         cancelInto: []
       },
       special1: {
-        name: 'Carta Bollata',
-        startup: 14, active: 0, recovery: 20, damage: 60, hitstun: 18, blockstun: 12,
-        pushbackHit: 6, pushbackBlock: 4, type: 'high', meterGain: 10,
-        hitboxes: [{ x: 30, y: -100, w: 35, h: 25 }],
-        cancelInto: [],
-        isProjectile: true, projectileSpeed: 7, projectileLifetime: 60
+        name: 'Briefcase Slam',
+        startup: 12, active: 6, recovery: 20, damage: 70, hitstun: 18, blockstun: 14,
+        pushbackHit: 12, pushbackBlock: 10, type: 'overhead', meterGain: 12,
+        hitboxes: [{ x: 15, y: -125, w: 80, h: 35 }],
+        cancelInto: [], hitParticles: 'paper'
       },
       special2: {
         name: 'Obiezione!',
@@ -433,11 +432,11 @@ const Characters = (() => {
         cancelInto: []
       },
       special1: {
-        name: 'Fumogeno',
-        startup: 12, active: 10, recovery: 20, damage: 100, hitstun: 24, blockstun: 16,
+        name: 'Terrace Knuckle Rush',
+        startup: 10, active: 6, recovery: 20, damage: 70, hitstun: 18, blockstun: 14,
         pushbackHit: 10, pushbackBlock: 8, type: 'high', meterGain: 14, armor: 1,
         hitboxes: [{ x: 14, y: -115, w: 70, h: 35 }],
-        cancelInto: [], moveForward: 5
+        cancelInto: [], moveForward: 7, hitParticles: 'flare'
       },
       special2: {
         name: 'Carica della Curva',
@@ -523,11 +522,11 @@ const Characters = (() => {
         cancelInto: []
       },
       special1: {
-        name: 'Gancio Portuale',
-        startup: 14, active: 6, recovery: 22, damage: 110, hitstun: 26, blockstun: 16,
-        pushbackHit: 12, pushbackBlock: 10, type: 'high', meterGain: 15, armor: 2,
+        name: 'Harbour Hook Cleave',
+        startup: 14, active: 5, recovery: 22, damage: 80, hitstun: 20, blockstun: 14,
+        pushbackHit: 16, pushbackBlock: 14, type: 'high', meterGain: 15, armor: 1,
         hitboxes: [{ x: 16, y: -130, w: 72, h: 40 }],
-        cancelInto: [], moveForward: 4
+        cancelInto: [], hitParticles: 'steel'
       },
       special2: {
         name: 'Carico Pesante',
@@ -546,11 +545,98 @@ const Characters = (() => {
     }
   };
 
+  // ===== KATY TAILOR — Final Boss — P4P Champion =====
+  const KATY_TAILOR = {
+    name: 'KATY TAILOR',
+    fullName: 'Katy "The Needle" Tailor',
+    archetype: 'COUNTER-PUNCHER',
+    stage: 'Boccadasse Beach',
+    description: 'Undisputed P4P queen. Olympic pedigree, razor footwork, lethal counters.',
+    health: 1200,
+    walkSpeed: 5.0, backWalkSpeed: 4.0,
+    jumpForce: -14, jumpForwardSpeed: 3.8, gravity: 0.65,
+    width: 60, height: 130,
+    isBoss: true,
+    colors: {
+      type: 'boxer',  // reuses boxer sprite
+      skin: '#e8c4a0', hair: '#8b4513',
+      top: '#1a6b1a', shorts: '#ffffff', shortsAccent: '#ff8c00',
+      gloves: '#228b22', shoes: '#1a1a1a', headband: '#ff8c00'
+    },
+    hurtboxes: {
+      stand: [{ x: -18, y: -120, w: 36, h: 120 }],
+      crouch: [{ x: -20, y: -75, w: 40, h: 75 }],
+      air: [{ x: -18, y: -110, w: 36, h: 100 }]
+    },
+    attacks: {
+      stand_light: {
+        startup: 3, active: 3, recovery: 7, damage: 35, hitstun: 13, blockstun: 9,
+        pushbackHit: 3, pushbackBlock: 2, type: 'high', meterGain: 6,
+        hitboxes: [{ x: 20, y: -100, w: 50, h: 16 }],
+        cancelInto: ['stand_medium', 'special1', 'special2']
+      },
+      stand_medium: {
+        startup: 6, active: 4, recovery: 13, damage: 70, hitstun: 19, blockstun: 13,
+        pushbackHit: 6, pushbackBlock: 4, type: 'high', meterGain: 9,
+        hitboxes: [{ x: 22, y: -105, w: 60, h: 18 }],
+        cancelInto: ['stand_heavy', 'special1', 'special2']
+      },
+      stand_heavy: {
+        startup: 10, active: 5, recovery: 20, damage: 110, hitstun: 26, blockstun: 17,
+        pushbackHit: 12, pushbackBlock: 9, type: 'high', meterGain: 14,
+        hitboxes: [{ x: 18, y: -110, w: 70, h: 22 }],
+        cancelInto: ['special1', 'special2']
+      },
+      crouch_light: {
+        startup: 3, active: 3, recovery: 8, damage: 30, hitstun: 12, blockstun: 8,
+        pushbackHit: 2, pushbackBlock: 2, type: 'low', meterGain: 6,
+        hitboxes: [{ x: 18, y: -30, w: 52, h: 16 }],
+        cancelInto: ['crouch_medium', 'special1', 'special2']
+      },
+      crouch_medium: {
+        startup: 6, active: 4, recovery: 14, damage: 55, hitstun: 17, blockstun: 12,
+        pushbackHit: 5, pushbackBlock: 3, type: 'low', meterGain: 9,
+        hitboxes: [{ x: 20, y: -40, w: 58, h: 20 }],
+        cancelInto: ['crouch_heavy', 'special1', 'special2']
+      },
+      crouch_heavy: {
+        startup: 9, active: 5, recovery: 22, damage: 90, hitstun: 23, blockstun: 15,
+        pushbackHit: 9, pushbackBlock: 7, type: 'low', meterGain: 14,
+        hitboxes: [{ x: 15, y: -20, w: 68, h: 24 }],
+        cancelInto: ['special1', 'special2'], knockdown: true
+      },
+      air_light: {
+        startup: 4, active: 6, recovery: 8, damage: 40, hitstun: 14, blockstun: 10,
+        pushbackHit: 2, pushbackBlock: 2, type: 'high', meterGain: 6,
+        hitboxes: [{ x: 15, y: -20, w: 50, h: 40 }],
+        cancelInto: []
+      },
+      special1: {
+        startup: 5, active: 6, recovery: 16, damage: 75, hitstun: 22, blockstun: 14,
+        pushbackHit: 10, pushbackBlock: 6, type: 'high', meterGain: 15,
+        hitboxes: [{ x: 15, y: -110, w: 65, h: 30 }],
+        cancelInto: [], moveForward: 8, hits: 2
+      },
+      special2: {
+        startup: 20, active: 15, recovery: 10, damage: 55, hitstun: 20, blockstun: 14,
+        pushbackHit: 8, pushbackBlock: 6, type: 'high', meterGain: 20,
+        hitboxes: [{ x: 100, y: -90, w: 30, h: 30 }],
+        cancelInto: [], isProjectile: true, projSpeed: 9, projLifetime: 55
+      },
+      super: {
+        startup: 6, active: 35, recovery: 28, damage: 380, hitstun: 48, blockstun: 30,
+        pushbackHit: 24, pushbackBlock: 20, type: 'high', meterGain: 0, meterCost: 100, hits: 7,
+        hitboxes: [{ x: 10, y: -140, w: 95, h: 55 }],
+        cancelInto: [], moveForward: 6, screenFlash: true, knockdown: true
+      }
+    }
+  };
+
   const roster = [MERZ, FORNAIO, MARANZA, AVVOCATO, ULTRAS, CAMALLO];
 
   function getByName(name) {
-    return roster.find(c => c.name === name);
+    return roster.find(c => c.name === name) || (name === KATY_TAILOR.name ? KATY_TAILOR : null);
   }
 
-  return { roster, getByName, MERZ, FORNAIO, MARANZA, AVVOCATO, ULTRAS, CAMALLO };
+  return { roster, getByName, MERZ, FORNAIO, MARANZA, AVVOCATO, ULTRAS, CAMALLO, KATY_TAILOR };
 })();

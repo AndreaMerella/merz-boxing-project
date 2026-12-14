@@ -5,6 +5,7 @@ const Engine = (() => {
   const GameState = {
     MENU: 'menu',
     CHAR_SELECT: 'char_select',
+    VS_SCREEN: 'vs_screen',
     FIGHTING: 'fighting',
     ROUND_INTRO: 'round_intro',
     ROUND_END: 'round_end',
@@ -29,6 +30,11 @@ const Engine = (() => {
   let isVsAI = true;
   let isPaused = false;
 
+  // VS screen state
+  let vsTimer = 0;
+  let pendingMatch = null;
+  let vsSkipRequested = false;
+
   function init() {
     InputManager.init();
     GameAudio.init();
@@ -36,8 +42,14 @@ const Engine = (() => {
     Stage.loadBackgrounds();
     StagePropsManager.loadImages();
 
-    // Pause / back to menu with Escape
+    // Keyboard handlers
     window.addEventListener('keydown', (e) => {
+      // VS screen skip — any key
+      if (state === GameState.VS_SCREEN) {
+        vsSkipRequested = true;
+        return;
+      }
+      // Pause / back to menu with Escape
       if (e.code !== 'Escape') return;
       if (state === GameState.FIGHTING || state === GameState.ROUND_INTRO) {
         isPaused = !isPaused;
@@ -85,9 +97,12 @@ const Engine = (() => {
     ParticleSystem.clear();
     HUD.reset();
     state = GameState.ROUND_INTRO;
-    introTimer = 120;
-    GameAudio.roundBell();
-    HUD.showAnnounce(`ROUND ${currentRound}`, 80);
+    // Round 1: longer intro for entrance walk-in; subsequent rounds: standard
+    introTimer = currentRound === 1 ? 210 : 120;
+    if (currentRound > 1) {
+      GameAudio.roundBell();
+      HUD.showAnnounce(`ROUND ${currentRound}`, 80);
+    }
   }
 
   function start() {
@@ -122,8 +137,64 @@ const Engine = (() => {
       return;
     }
 
+    // VS screen countdown + skip
+    if (state === GameState.VS_SCREEN) {
+      vsTimer--;
+      if (vsSkipRequested) vsTimer = 0;
+      vsSkipRequested = false;
+      if (vsTimer <= 0 && pendingMatch) {
+        const m = pendingMatch;
+        pendingMatch = null;
+        if (m.onReady) m.onReady();
+        setupMatch(m.c1, m.c2, m.vsAI);
+      }
+      InputManager.endFrame();
+      return;
+    }
+
     if (state === GameState.ROUND_INTRO) {
       introTimer--;
+
+      // Round 1 entrance walk-in animation (210 frames total)
+      if (currentRound === 1 && introTimer > 90) {
+        const walkPhase = 210 - introTimer; // 0..119
+        if (walkPhase < 90) {
+          // Lerp fighters from edges to marks with ease-out
+          const t = walkPhase / 90;
+          const ease = 1 - Math.pow(1 - t, 3);
+          const p1Start = STAGE_LEFT + 40;
+          const p1End = STAGE_LEFT + 180;
+          const p2Start = STAGE_RIGHT - 40;
+          const p2End = STAGE_RIGHT - 180;
+          p1.x = p1Start + (p1End - p1Start) * ease;
+          p2.x = p2Start + (p2End - p2Start) * ease;
+          p1.introWalking = true;
+          p2.introWalking = true;
+          p1.introPosing = false;
+          p2.introPosing = false;
+          p1.animTimer++;
+          p2.animTimer++;
+        } else {
+          // Pose phase (frames 90..119)
+          p1.introWalking = false;
+          p2.introWalking = false;
+          p1.introPosing = true;
+          p2.introPosing = true;
+        }
+        // Ring bell at frame 90 (walk complete)
+        if (walkPhase === 90) {
+          GameAudio.roundBell();
+        }
+        // Show ROUND X at frame 80
+        if (walkPhase === 80) {
+          HUD.showAnnounce(`ROUND ${currentRound}`, 80);
+        }
+      } else {
+        // Clear intro flags
+        if (p1) { p1.introWalking = false; p1.introPosing = false; }
+        if (p2) { p2.introWalking = false; p2.introPosing = false; }
+      }
+
       if (introTimer === 40) {
         HUD.showAnnounce('FIGHT!', 40);
       }
@@ -284,6 +355,9 @@ const Engine = (() => {
   function checkHits(attacker, defender) {
     if (attacker.state !== FighterStates.ATTACK) return;
     if (!attacker.currentAttack || attacker.currentAttack.isProjectile) return;
+    // Don't check hits during hitstop — attackFrame is frozen so multi-hit
+    // interval check would re-trigger on the same frame every tick
+    if (attacker.hitstopFrames > 0 || defender.hitstopFrames > 0) return;
 
     const hitboxes = attacker.getActiveHitboxes();
     if (hitboxes.length === 0) return;
@@ -295,6 +369,8 @@ const Engine = (() => {
           if (attacker.lastAttackHitId === attacker.hitId) {
             // Multi-hit check
             if (attacker.currentAttack.hits && attacker.currentAttack.hits > 1) {
+              // Stop if we've already landed all hits for this attack
+              if (attacker.multiHitCount >= attacker.currentAttack.hits) return;
               const hitInterval = Math.floor(attacker.currentAttack.active / attacker.currentAttack.hits);
               const hitFrame = attacker.attackFrame - attacker.currentAttack.startup;
               if (hitFrame % hitInterval !== 0) return;
@@ -303,12 +379,18 @@ const Engine = (() => {
             }
           }
 
-          const result = defender.applyHit(attacker.currentAttack, attacker.x);
+          // For multi-hit attacks, divide damage per hit
+          const atk = attacker.currentAttack;
+          const hitAtk = (atk.hits && atk.hits > 1)
+            ? Object.assign({}, atk, { damage: Math.ceil(atk.damage / atk.hits) })
+            : atk;
+          const result = defender.applyHit(hitAtk, attacker.x);
 
           if (result === 'hit') {
             attacker.attackHit = true;
             attacker.lastAttackHitId = attacker.hitId;
-            attacker.meter = Math.min(METER_MAX, attacker.meter + (attacker.currentAttack.meterGain || 5));
+            if (atk.hits && atk.hits > 1) attacker.multiHitCount++;
+            attacker.meter = Math.min(METER_MAX, attacker.meter + (atk.meterGain || 5));
 
             const hitstop = attacker.getHitstopFrames(attacker.currentAttack);
             attacker.hitstopFrames = hitstop;
@@ -317,18 +399,25 @@ const Engine = (() => {
             // Visual effects
             const impactX = (hb.x + hb.w / 2 + hurt.x + hurt.w / 2) / 2;
             const impactY = (hb.y + hb.h / 2 + hurt.y + hurt.h / 2) / 2;
-            const particleCount = attacker.currentAttack.damage >= 90 ? 20 : (attacker.currentAttack.damage >= 50 ? 14 : 8);
-            ParticleSystem.burstHit(impactX, impactY, particleCount);
+            const totalDmg = atk.damage;
+            const particleCount = totalDmg >= 90 ? 20 : (totalDmg >= 50 ? 14 : 8);
+            // Signature hit particles
+            const hp = atk.hitParticles;
+            if (hp === 'flour') { ParticleSystem.flourBurst(impactX, impactY); }
+            else if (hp === 'paper') { ParticleSystem.paperBurst(impactX, impactY); }
+            else if (hp === 'flare') { ParticleSystem.flareBurst(impactX, impactY); }
+            else if (hp === 'steel') { ParticleSystem.steelSparks(impactX, impactY); }
+            else { ParticleSystem.burstHit(impactX, impactY, particleCount); }
 
-            if (attacker.currentAttack.damage >= 90) {
+            if (totalDmg >= 90) {
               Stage.triggerShake(6, 10);
-            } else if (attacker.currentAttack.damage >= 50) {
+            } else if (totalDmg >= 50) {
               Stage.triggerShake(3, 6);
             } else {
               Stage.triggerShake(1.5, 3);
             }
 
-            if (attacker.currentAttack.screenFlash) {
+            if (atk.screenFlash) {
               Stage.triggerFlash();
             }
 
@@ -405,17 +494,23 @@ const Engine = (() => {
   function checkMatchEnd() {
     if (p1.roundsWon >= roundsToWin || p2.roundsWon >= roundsToWin) {
       state = GameState.MATCH_END;
-      const winner = p1.roundsWon >= roundsToWin ? p1 : p2;
+      const winnerIsP1 = p1.roundsWon >= roundsToWin;
       GameAudio.stopMusic();
       GameAudio.roundBell();
 
-      // Show match end screen
-      const endScreen = document.getElementById('matchEndScreen');
-      const title = document.getElementById('matchEndTitle');
-      const sub = document.getElementById('matchEndSub');
-      title.textContent = winner.health <= 0 ? 'DOUBLE K.O.' : 'K.O.';
-      sub.textContent = `${winner.char.name} WINS!`;
-      endScreen.classList.add('active');
+      // Delegate to Game for arcade ladder handling
+      if (typeof Game !== 'undefined' && Game.handleMatchEnd) {
+        Game.handleMatchEnd(winnerIsP1);
+      } else {
+        // Fallback
+        const endScreen = document.getElementById('matchEndScreen');
+        const title = document.getElementById('matchEndTitle');
+        const sub = document.getElementById('matchEndSub');
+        const winner = winnerIsP1 ? p1 : p2;
+        title.textContent = 'K.O.';
+        sub.textContent = `${winner.char.name} WINS!`;
+        endScreen.classList.add('active');
+      }
     } else {
       currentRound++;
       startRound();
@@ -433,7 +528,7 @@ const Engine = (() => {
   }
 
   function render(alpha) {
-    if (state === GameState.MENU || state === GameState.CHAR_SELECT) return;
+    if (state === GameState.MENU || state === GameState.CHAR_SELECT || state === GameState.VS_SCREEN) return;
     if (!p1 || !p2) return;
 
     const ctx = Renderer.getCtx();
@@ -510,9 +605,16 @@ const Engine = (() => {
     GameAudio.stopMusic();
   }
 
+  function enterVsScreen(c1, c2, vsAI, onReady) {
+    pendingMatch = { c1, c2, vsAI, onReady };
+    vsTimer = 150; // 2.5 seconds at 60fps
+    vsSkipRequested = false;
+    state = GameState.VS_SCREEN;
+  }
+
   return {
     init, start, setState, getState,
-    setupMatch, startRound, resumeGame, quitToMenu,
+    setupMatch, startRound, resumeGame, quitToMenu, enterVsScreen,
     getP1, getP2, getRound, getTimer,
     GameState
   };

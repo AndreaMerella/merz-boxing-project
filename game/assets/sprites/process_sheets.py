@@ -126,6 +126,34 @@ def process_sheet(name):
         y, x = edge_idx[0][i], edge_idx[1][i]
         pixels[y, x, 3] = max(0, pixels[y, x, 3] - 80)
 
+    # Step 7: Clear cell-boundary gutters to prevent adjacent-cell bleed.
+    # AI-generated sheets often have limbs crossing cell boundaries.
+    # We clear a gutter strip on every internal cell edge so that no
+    # character art from one cell leaks into the neighbouring cell.
+    COLS, ROWS = 5, 2
+    cell_w = w // COLS
+    cell_h = h // ROWS
+    GUTTER = 14  # px to clear on each side of internal cell borders
+
+    for row in range(ROWS):
+        for col in range(COLS):
+            x0 = col * cell_w
+            y0 = row * cell_h
+            x1 = x0 + cell_w
+            y1 = y0 + cell_h
+            # Clear left gutter (skip leftmost column)
+            if col > 0:
+                pixels[y0:y1, x0:x0+GUTTER, 3] = 0
+            # Clear right gutter (skip rightmost column)
+            if col < COLS - 1:
+                pixels[y0:y1, x1-GUTTER:x1, 3] = 0
+            # Clear top gutter (skip top row)
+            if row > 0:
+                pixels[y0:y0+GUTTER, x0:x1, 3] = 0
+            # Clear bottom gutter (skip bottom row)
+            if row < ROWS - 1:
+                pixels[y1-GUTTER:y1, x0:x1, 3] = 0
+
     result = Image.fromarray(pixels)
     result.save(out_path, 'PNG', optimize=True)
     print(f'  OK {name} → {out_path}')

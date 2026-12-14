@@ -23,7 +23,12 @@ const Renderer = (() => {
   function getCtx() { return ctx; }
   function getWidth() { return canvasW; }
   function getHeight() { return canvasH; }
-  function clear() { ctx.clearRect(0, 0, canvasW, canvasH); }
+  function clear() {
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#0a0d12';
+    ctx.fillRect(0, 0, canvasW, canvasH);
+  }
 
   function calcCamera(p1, p2) {
     const mid = (p1.x + p2.x) / 2;
@@ -62,55 +67,11 @@ const Renderer = (() => {
 
     // Invincibility flash
     if (fighter.invincibleFrames > 0 && fighter.animTimer % 4 < 2) ctx.globalAlpha = 0.35;
-    // Hitstop darkening
-    if (fighter.hitstopFrames > 0 && fighter.state === FighterStates.HITSTUN) ctx.globalAlpha = 0.65;
 
     // Position and flip
     ctx.translate(screenX, drawY);
     if (!fighter.facingRight) {
       ctx.scale(-1, 1);
-    }
-
-    // Hitstun: slight recoil tilt
-    if (fighter.state === FighterStates.HITSTUN) {
-      const tilt = Math.min(8, fighter.stateFrame * 1.5);
-      ctx.rotate(-tilt * Math.PI / 180 * facing);
-    }
-
-    // Knockdown/KO: sprite sheet already has lying-down frame, just slide down slightly
-    if (fighter.state === FighterStates.KNOCKDOWN || fighter.state === FighterStates.KO) {
-      const p = Math.min(1, fighter.stateFrame / 15);
-      ctx.translate(0, drawH * 0.15 * p); // settle toward ground
-    }
-
-    // Getup animation: rising from ground
-    if (fighter.state === FighterStates.GETUP) {
-      const p = fighter.getupTimer / GETUP_FRAMES;
-      ctx.translate(0, drawH * 0.15 * p);
-    }
-
-    // Attack lunge offset
-    if (fighter.state === FighterStates.ATTACK && fighter.currentAttack) {
-      const atk = fighter.currentAttack;
-      const atkName = fighter.currentAttackName || '';
-      const su = fighter.attackFrame < atk.startup;
-      const ac = fighter.attackFrame >= atk.startup && fighter.attackFrame < atk.startup + atk.active;
-
-      // Crouch attacks: lower the sprite during active frames
-      if (atkName.includes('crouch') && !su) {
-        ctx.translate(0, drawH * 0.15);
-      }
-
-      if (ac || su) {
-        const ext = ac ? 1 : Math.min(1, fighter.attackFrame / Math.max(1, atk.startup * 0.6));
-        ctx.translate(ext * 10, 0);
-      }
-    }
-
-    // Blockstun push
-    if (fighter.state === FighterStates.BLOCKSTUN) {
-      const rec = Math.min(8, fighter.stateFrame * 2);
-      ctx.translate(-rec * facing, 0);
     }
 
     // Draw the sprite frame
@@ -119,20 +80,6 @@ const Renderer = (() => {
       frame.sx, frame.sy, frame.sw, frame.sh,
       -drawW / 2, 0, drawW, drawH
     );
-
-    // Attack impact flash
-    if (fighter.state === FighterStates.ATTACK && fighter.currentAttack) {
-      const atk = fighter.currentAttack;
-      const ac = fighter.attackFrame >= atk.startup && fighter.attackFrame < atk.startup + atk.active;
-      if (ac) {
-        ctx.globalAlpha = 0.25;
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath();
-        ctx.arc(drawW * 0.35, drawH * 0.3, drawW * 0.18, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-    }
 
     // Super flash aura
     if (fighter.state === FighterStates.SUPER_FLASH) {
@@ -176,7 +123,28 @@ const Renderer = (() => {
     ctx.fill();
     ctx.restore();
 
-    if (typeof InputManager !== 'undefined' && InputManager.isDebug()) drawDebugBoxes(fighter, camX);
+    if (typeof InputManager !== 'undefined' && InputManager.isDebug()) {
+      // Sprite cell bounds (cyan)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0,255,255,0.7)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(screenX - drawW / 2, screenY - drawH, drawW, drawH);
+      ctx.setLineDash([]);
+      // Ground line (yellow)
+      ctx.strokeStyle = 'rgba(255,255,0,0.5)';
+      ctx.beginPath();
+      ctx.moveTo(screenX - drawW, GROUND_Y);
+      ctx.lineTo(screenX + drawW, GROUND_Y);
+      ctx.stroke();
+      // Feet anchor dot
+      ctx.fillStyle = '#ff0';
+      ctx.beginPath();
+      ctx.arc(screenX, screenY, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      drawDebugBoxes(fighter, camX);
+    }
   }
 
   // ======== PROJECTILE (kept as canvas drawing) ========
@@ -235,6 +203,7 @@ const Renderer = (() => {
     }
 
     // Trail
+    ctx.save();
     const dir = proj.facingRight ? -1 : 1;
     for (let i = 1; i <= 4; i++) {
       ctx.globalAlpha = 0.25 / i;
@@ -243,7 +212,7 @@ const Renderer = (() => {
       ctx.arc(x + dir * i * 9, y, sz * (0.65 - i * 0.1), 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
   // ======== DEBUG ========
