@@ -1,23 +1,16 @@
 {
-  "name": "MERZ — Marta Masini",
+  "id": "merz-game",
+  "name": "MERZ, the game",
   "short_name": "MERZ",
-  "description": "Boxer profile & 2D fighting game — Marta 'Merz' Masini, Genova",
-  "start_url": "/site/index.html",
-  "scope": "/",
+  "description": "2D boxing game with Marta \"Merz\" Masini and the fighters of Genova",
+  "start_url": "game/index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
   "background_color": "#07090c",
-  "theme_color": "#dc2626",
+  "theme_color": "#07090c",
   "icons": [
-    {
-      "src": "/site/assets/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/site/assets/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "site/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "site/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

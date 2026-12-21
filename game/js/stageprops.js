@@ -804,7 +804,7 @@ const StagePropsManager = (() => {
     // Flashing arrow at screen edge
     const flash = Math.sin(prop.stateTimer * 0.3) > 0;
     if (!flash) return;
-    const edgeX = prop.facingRight ? 30 : ctx.canvas.width - 30;
+    const edgeX = prop.facingRight ? 30 : Renderer.getWidth() - 30;
     const y = GROUND_Y - 60;
 
     ctx.save();

@@ -31,8 +31,8 @@ const Stage = (() => {
     boccadasse: { top: '#c4a878', mid: '#a08858', bot: '#786040' },
     marassi:    { top: '#888070', mid: '#686058', bot: '#484040' },
     piazza:     { top: '#b0a898', mid: '#908880', bot: '#686060' },
-    harbour:    { top: '#907860', mid: '#706050', bot: '#504840' },
-    vicoli:     { top: '#a09070', mid: '#807058', bot: '#605040' },
+    harbour:    { top: '#a09070', mid: '#807058', bot: '#605040' },
+    vicoli:     { top: '#907860', mid: '#706050', bot: '#504840' },
     righi:      { top: '#c4b090', mid: '#a09070', bot: '#786850' }
   };
 

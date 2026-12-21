@@ -22,6 +22,7 @@ const Game = (() => {
   function init() {
     Engine.init();
     Engine.start();
+    TouchControls.init();
     setupMenuListeners();
     buildCharGrid();
 
@@ -322,7 +323,7 @@ const Game = (() => {
     const ctx = canvas.getContext('2d');
     const c = char.colors;
     const frame = SpriteSystem.getFrameRect(c.type, SpriteSystem.FRAME.IDLE);
-    const src = SpriteSystem.getSource(c.type);
+    const src = SpriteSystem.getSource(c.sprite || c.type);
     if (!src) return;
 
     const scale = Math.min(canvas.width / frame.sw, canvas.height / frame.sh) * 0.95;
@@ -510,7 +511,7 @@ const Game = (() => {
     const ctx = canvas.getContext('2d');
     const c = char.colors;
     const frame = SpriteSystem.getFrameRect(c.type, SpriteSystem.FRAME.IDLE);
-    const src = SpriteSystem.getSource(c.type);
+    const src = SpriteSystem.getSource(c.sprite || c.type);
     if (!src) return;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);

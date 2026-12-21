@@ -51,17 +51,20 @@ const Engine = (() => {
       }
       // Pause / back to menu with Escape
       if (e.code !== 'Escape') return;
-      if (state === GameState.FIGHTING || state === GameState.ROUND_INTRO) {
-        isPaused = !isPaused;
-        const pauseEl = document.getElementById('pauseScreen');
-        if (isPaused) {
-          pauseEl.classList.add('active');
-        } else {
-          pauseEl.classList.remove('active');
-        }
-      }
+      togglePause();
     });
+    // VS screen skip: a tap works too
+    window.addEventListener('pointerdown', () => { if (state === GameState.VS_SCREEN) vsSkipRequested = true; });
+    // Leaving the app mid-fight pauses it
+    document.addEventListener('visibilitychange', () => { if (document.hidden && !isPaused) togglePause(); });
   }
+
+  function togglePause() {
+    if (state !== GameState.FIGHTING && state !== GameState.ROUND_INTRO) return;
+    isPaused = !isPaused;
+    document.getElementById('pauseScreen').classList.toggle('active', isPaused);
+  }
+  function getPaused() { return isPaused; }
 
   function setState(newState) { state = newState; }
   function getState() { return state; }
@@ -444,8 +447,8 @@ const Engine = (() => {
   function resolveBodyCollision(a, b) {
     const scA = a.getHitboxScale();
     const scB = b.getHitboxScale();
-    const halfWA = (a.char.width * scA) / 2;
-    const halfWB = (b.char.width * scB) / 2;
+    const halfWA = (a.char.width * scA) * 0.6;
+    const halfWB = (b.char.width * scB) * 0.6;
     const overlap = (halfWA + halfWB) - Math.abs(a.x - b.x);
 
     if (overlap > 0 && Math.abs(a.y - b.y) < 50 * scA) {
@@ -614,7 +617,7 @@ const Engine = (() => {
 
   return {
     init, start, setState, getState,
-    setupMatch, startRound, resumeGame, quitToMenu, enterVsScreen,
+    setupMatch, startRound, resumeGame, quitToMenu, enterVsScreen, togglePause, isPaused: getPaused,
     getP1, getP2, getRound, getTimer,
     GameState
   };

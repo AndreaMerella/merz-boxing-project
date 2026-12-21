@@ -205,9 +205,8 @@ class Fighter {
   }
 
   getHitboxScale() {
-    // Sprite renders at canvasH * 0.40 tall; hitboxes defined for char.height
-    const canvasH = window.innerHeight || 900;
-    return (canvasH * 0.40) / this.char.height;
+    // Fighters are drawn Renderer.fighterHeight() tall; hitboxes are defined for char.height
+    return Renderer.fighterHeight() * (this.char.scale || 1) / this.char.height;
   }
 
   startAttack(attackName) {

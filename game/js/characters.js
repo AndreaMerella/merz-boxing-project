@@ -557,9 +557,11 @@ const Characters = (() => {
     jumpForce: -14, jumpForwardSpeed: 3.8, gravity: 0.65,
     width: 60, height: 130,
     isBoss: true,
+    scale: 1.15,   // she stands taller than Merz
     colors: {
-      type: 'boxer',  // reuses boxer sprite
-      skin: '#e8c4a0', hair: '#8b4513',
+      type: 'boxer',  // Merz's poses...
+      sprite: 'boss', // ...in her own colours: black hair, green, white, orange
+      skin: '#e8c4a0', hair: '#111111',
       top: '#1a6b1a', shorts: '#ffffff', shortsAccent: '#ff8c00',
       gloves: '#228b22', shoes: '#1a1a1a', headband: '#ff8c00'
     },

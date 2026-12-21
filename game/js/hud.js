@@ -264,7 +264,7 @@ const HUD = (() => {
   function drawPortrait(ctx, x, y, charData, borderColor, size) {
     const half = size / 2;
     const charType = charData.colors.type;
-    const src = SpriteSystem.getSource(charType);
+    const src = SpriteSystem.getSource(charData.colors.sprite || charType);
     const frame = SpriteSystem.getFrameRect(charType, 0);
 
     // Outer glow

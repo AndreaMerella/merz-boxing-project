@@ -12,7 +12,10 @@ const InputManager = (() => {
     'KeyW': 'up', 'KeyA': 'left', 'KeyS': 'down', 'KeyD': 'right',
     'ArrowUp': 'up', 'ArrowLeft': 'left', 'ArrowDown': 'down', 'ArrowRight': 'right',
     'KeyJ': 'light', 'KeyK': 'medium', 'KeyL': 'heavy',
-    'KeyU': 'special1', 'KeyI': 'special2'
+    'KeyU': 'special1', 'KeyI': 'special2',
+    // on-screen touch controls
+    'TouchUp': 'up', 'TouchDown': 'down', 'TouchLeft': 'left', 'TouchRight': 'right',
+    'TouchJ': 'light', 'TouchK': 'medium', 'TouchL': 'heavy', 'TouchU': 'special1', 'TouchI': 'special2'
   };
 
   const P2_MAP = {
@@ -22,13 +25,20 @@ const InputManager = (() => {
   };
 
   let debugToggle = false;
+  // A tap shorter than one frame still has to count: a release waits until a frame has seen the press.
+  const seen = {}, releaseLater = new Set();
+  function setVirtual(code, down) {
+    if (down) { keys[code] = true; seen[code] = false; releaseLater.delete(code); }
+    else if (keys[code] && seen[code] === false) releaseLater.add(code);
+    else keys[code] = false;
+  }
 
   function init() {
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
       keys[e.code] = true;
       if (e.code === 'Backquote' || e.code === 'F2') debugToggle = !debugToggle;
-      e.preventDefault();
+      if (!/^(F5|F11|F12|Tab)$/.test(e.code) && !e.metaKey && !e.ctrlKey) e.preventDefault();
     });
     window.addEventListener('keyup', (e) => {
       keys[e.code] = false;
@@ -109,7 +119,10 @@ const InputManager = (() => {
   function endFrame() {
     for (const code in keys) {
       prevKeys[code] = keys[code];
+      if (keys[code]) seen[code] = true;
     }
+    releaseLater.forEach(c => { keys[c] = false; });
+    releaseLater.clear();
     ageBuffers();
   }
 
@@ -179,6 +192,6 @@ const InputManager = (() => {
 
   return {
     init, getPlayerInput, getBufferedInput, consumeBuffer, hasBuffered,
-    endFrame, isDebug, mergeGamepad, KEY_STATE
+    endFrame, isDebug, mergeGamepad, setVirtual, KEY_STATE
   };
 })();
