@@ -20,11 +20,15 @@ merz-boxing-project/
       stage.js      # Stage backgrounds with parallax and vignette
       stageprops.js # Interactive stage props (pickable, kickable, hazards)
       hud.js        # Health bars, super meter, timer, combo counter
-      renderer.js   # Sprite-based fighter and effect rendering
-      sprites.js    # Sprite sheet loading and frame management
+      renderer.js   # Fixed 720 px view scaled to the screen, fighter drawing
+      sprites.js    # Sprite atlases, the pose for each move, the motion layer
+      touch.js      # On-screen stick and buttons for phones and tablets
+      install.js    # Install button inside the game, service worker
       particles.js  # Particle system for hit sparks and effects
       audio.js      # Synthesized SFX + per-stage 8-bit music via Web Audio API
       ai.js         # AI opponent with 3 difficulty modes
+    assets/sprites/sheets/  # raw green-screen sheets (sources)
+  tools/sprites/  # rebuilds the sprite atlases from the raw sheets (Python, OpenCV)
 ```
 
 ## Running Locally
@@ -77,6 +81,9 @@ Or simply open `site/index.html` or `game/index.html` directly in your browser.
 | Numpad 4 | Special 1 |
 | Numpad 5 | Special 2 |
 
+### Phones and tablets
+Turn the phone sideways. A round stick on the left moves, jumps and crouches; LIGHT, MED, HEAVY, SP 1 and SP 2 on the right attack; SUPER lights up when the meter is full. The pause button is at the top.
+
 ### Debug
 | Key | Action |
 |-----|--------|
@@ -103,6 +110,23 @@ Or simply open `site/index.html` or `game/index.html` directly in your browser.
 - **Super Meter:** Builds on hit/block. Super costs full meter.
 - **Pushback & Cornering:** Proper stage boundaries with corner pressure.
 - **AI:** Easy / Medium / Hard difficulty modes with varying reaction times and strategy.
+
+## Sprites
+
+The fighters come from the raw green-screen sheets in `game/assets/sprites/sheets/`. To rebuild them, from the repo root:
+
+```bash
+pip install opencv-python scipy numpy
+python3 tools/sprites/atlas.py   # key out the green, cut the ten poses, write <fighter>.webp + tools/sprites/atlas.json
+python3 tools/sprites/boss.py    # Katy Tailor's colours on Merz's poses -> boss.webp
+python3 tools/sprites/embed.py   # copy the atlas into game/js/sprites.js
+```
+
+Which pose each move uses is the `MOVES` table in `game/js/sprites.js`.
+
+## Install as an app
+
+On an https address the game offers "Install the game" in its menus (Android and desktop Chrome / Edge), and shows the Share > Add to Home Screen steps on iPhone. `manifest.json` and `sw.js` sit at the root.
 
 ## Deployment
 
