@@ -1089,7 +1089,77 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
-  </style>
+  
+    /* ================= Calmer colour: gold is for her mark, wins and the game. The rest is white and grey. ================= */
+    .chapter-nav a.active-chap { color: #fff; background: rgba(255,255,255,.08); }
+    .hero-inner h1 em { color: #fff; }
+    .hero-subline a.gym-plain-link { color: #cbd5e1; }
+    .btn-dazn-primary:hover { background: #e2e8f0; }
+    .btn-dazn-secondary:hover { border-color: #fff; color: #fff; }
+    .hero-actions a[href*="game"] { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.45); }
+    .hero-actions a[href*="game"]:hover { border-color: var(--gold); color: var(--gold) !important; }
+    .ht-v em { color: inherit; opacity: .6; }
+    .chapter-tag { color: var(--muted); }
+    .event-thumb-btn.is-active { border-color: #fff; }
+    .reel-footer button { color: var(--muted); }
+    .show-text b em { color: #fff; }
+    .d-row a:hover { color: #fff; }
+    .f-btn.active { background: #fff; border-color: #fff; color: #07090c; }
+    .res-d { color: #fff; }
+    .g-tile::before { background: #fff; }
+    .g-tile.is-game { background: transparent; color: inherit; }
+    .g-tile.is-game .g-k { color: var(--muted); } .g-tile.is-game .g-s { color: var(--gold); }
+    .g-tile.is-game:hover { background: #121722; }
+    .cal-kind { color: var(--muted); font-weight: 500; }
+    .cal-res.w { background: transparent; color: var(--gold); border: 1px solid rgba(250,204,21,.6); }
+    .chapter-header::after { background: rgba(255,255,255,.35); }
+    .sponsor-link:hover { color: #fff; border-color: rgba(255,255,255,.5); }
+    .footer-links a:hover, .lb-close:hover, .lb-nav:hover { color: #fff; border-color: #fff; }
+    .music-btn.on .bars i { background: #fff; }
+
+    /* ================= Phone header: logo, Play, Menu ================= */
+    .m-play, .m-menu { display: none; }
+    .header-right .m-menu, .m-menu { background: transparent !important; }
+    .m-menu { align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 30px; border: 1px solid rgba(255,255,255,.28); color: #fff; font: 600 .8rem 'Inter', sans-serif; }
+    .m-menu span, .m-menu span::before { display: block; width: 14px; height: 2px; background: #fff; position: relative; }
+    .m-menu span::before { content: ''; position: absolute; top: 5px; }
+    .m-menu span { transform: translateY(-2.5px); }
+    .m-play { align-items: center; height: 34px; padding: 0 14px; border-radius: 30px; background: var(--gold); color: #07090c; font: 700 .78rem 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+    @media (max-width: 760px) {
+      .header-right .music, .header-right .seg-control { display: none !important; }
+      .m-play, .m-menu { display: inline-flex; }
+      .header-right { gap: 8px; }
+    }
+    #mSheet { position: fixed; inset: 0; z-index: 200; background: #07090c; display: flex; flex-direction: column; padding: max(14px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)); opacity: 0; transform: translateY(-8px); transition: opacity .22s, transform .22s; overflow-y: auto; }
+    #mSheet.open { opacity: 1; transform: none; }
+    #mSheet[hidden] { display: none; }
+    .ms-top { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+    .ms-top svg { width: 86px; fill: var(--gold); }
+    .ms-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: none; color: #fff; font-size: 16px; }
+    .ms-links { display: flex; flex-direction: column; margin-top: 18px; border-top: 1px solid var(--border); }
+    .ms-links a { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: #fff; }
+    .ms-links a span { font: 700 1.7rem/1.1 'Oswald', sans-serif; text-transform: uppercase; }
+    .ms-links a small { color: var(--muted); font-size: .85rem; }
+    .ms-links a.ms-game span { color: var(--gold); }
+    .ms-opts { margin-top: auto; padding-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .ms-row { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font: 500 .72rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+    .ms-seg { display: flex; gap: 6px; }
+    .ms-seg button { min-width: 56px; height: 36px; border-radius: 30px; border: 1px solid rgba(255,255,255,.25); background: none; color: #cbd5e1; font: 600 .8rem 'Inter', sans-serif; }
+    .ms-seg button.on { background: #fff; color: #07090c; border-color: #fff; }
+    .ms-seg button[data-ms="red"].on { background: var(--red, #dc2626); border-color: var(--red, #dc2626); color: #fff; }
+    .ms-seg button[data-ms="blue"].on { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+    /* ================= Phone tidy-up ================= */
+    .bout-more { display: none; }
+    @media (max-width: 760px) {
+      body.bouts-short #boutBody tr:nth-child(n+6) { display: none; }
+      .bout-more { display: block; width: 100%; margin-top: 12px; height: 46px; border-radius: 8px; border: 1px solid var(--border-hi); background: none; color: #fff; font: 600 .9rem 'Inter', sans-serif; }
+      .bout-more[hidden] { display: none; }
+      .g-tile { width: 168px; }
+      .g-v, .g-s { white-space: normal; overflow: visible; }
+      .hero-telemetry { margin-top: 18px; }
+    }
+</style>
 </head>
 <body class="gated no-glove">
 
@@ -1163,9 +1233,30 @@
             <button class="is-lang" id="lIt" onclick="switchLang('it')">IT</button>
             <button id="lEn" onclick="switchLang('en')">EN</button>
           </div>
+          <a class="m-play" href="../game/index.html" data-i18n="mPlay">Gioca</a>
+          <button type="button" class="m-menu" id="menuBtn" aria-expanded="false" aria-controls="mSheet" onclick="openSheet(true)"><span aria-hidden="true"></span><b data-i18n="mMenu">Menu</b></button>
         </div>
       </div>
     </header>
+
+    <div id="mSheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+      <div class="ms-top">
+        <svg viewBox="0 0 304 100" aria-hidden="true"><path d="M0 0H16V100H0zM78 0H94V100H78z"/><path d="M14 4L47 47L80 4V16L47 59L14 16z"/><path d="M14 23L47 66L80 23V35L47 78L14 35z"/><path d="M14 42L47 85L80 42V54L47 97L14 54z"/><path transform="translate(102)" d="M0 0H57V21H24V39H51V60H24V79H57V100H0z"/><path transform="translate(167)" fill-rule="evenodd" d="M0 0H44L57 6L64 18V39L58 51L47 58L66 100H41L27 63H24V100H0zM24 20V44H37L41 39V25L37 20z"/><path transform="translate(241)" d="M0 0H63V21L29 79H63V100H0V79L34 21H0z"/></svg>
+        <button type="button" class="ms-x" onclick="openSheet(false)" data-i18n-label="mClose" aria-label="Chiudi">✕</button>
+      </div>
+      <nav class="ms-links">
+        <a href="#shows" onclick="sheetGo(event, 'shows')"><span data-i18n="navShows">Ringside</span><small data-i18n="msShows">Ultimi match e foto</small></a>
+        <a href="#profile" onclick="sheetGo(event, 'profile')"><span data-i18n="navProfile">Profilo</span><small data-i18n="msProfile">Chi è Marta</small></a>
+        <a href="#record" onclick="sheetGo(event, 'record')"><span data-i18n="msRecord">Storico match</span><small>2021 – 2026</small></a>
+        <a href="#contact" onclick="sheetGo(event, 'contact')"><span data-i18n="navPartners">Partners</span><small data-i18n="msContact">Sponsor e contatti</small></a>
+        <a href="../game/index.html" class="ms-game"><span data-i18n="msGame">Il gioco di Merz</span><small data-i18n="msGameS">Gioca ora</small></a>
+      </nav>
+      <div class="ms-opts">
+        <div class="ms-row"><span data-i18n="msGloves">Guantoni</span><div class="ms-seg"><button type="button" data-ms="red" onclick="setFight('red'); syncSheet()">Red</button><button type="button" data-ms="blue" onclick="setFight('blue'); syncSheet()">Blue</button></div></div>
+        <div class="ms-row"><span data-i18n="msLang">Lingua</span><div class="ms-seg"><button type="button" data-ms="it" onclick="switchLang('it'); syncSheet()">IT</button><button type="button" data-ms="en" onclick="switchLang('en'); syncSheet()">EN</button></div></div>
+        <div class="ms-row"><span data-i18n="msMusic">Musica</span><div class="ms-seg"><button type="button" data-ms="music" onclick="toggleCustomAudio(); setTimeout(syncSheet, 60)">On</button></div></div>
+      </div>
+    </div>
 
     <div id="heroTrack">
     <section class="hero-banner" id="top">
@@ -1363,6 +1454,7 @@
             <tbody id="boutBody"></tbody>
           </table>
         </div>
+          <button type="button" id="boutMore" class="bout-more" hidden onclick="boutsOpen = !boutsOpen; boutsMore(); if (!boutsOpen) document.getElementById('record').scrollIntoView({behavior:'smooth'})"></button>
       </section>
 
       <section class="chapter-section" id="contact">
@@ -2007,7 +2099,7 @@
       ng.clearRect(0, 0, ncv.width, ncv.height);
       nameLetters.slice().sort((a, b) => a.sc - b.sc).forEach(l => {
         ng.save(); softPlace(ng, l, NS);
-        ng.fillStyle = (l.gold !== (l === nameHover)) ? '#facc15' : '#ffffff';
+        ng.fillStyle = l === nameHover ? '#facc15' : '#ffffff';
         softPath(ng, l, 0); ng.fill(); ng.restore();
       });
     }
@@ -2566,6 +2658,7 @@
         </tr>`;
       }).join('');
       if (window.reveal) reveal(document.querySelectorAll('#boutBody tr'), 0.04);
+      if (typeof boutsMore === 'function') boutsMore();
     }
     filterBouts('all');
 
@@ -2601,6 +2694,7 @@
         thLoc: 'Sede',
         thRes: 'Esito',
         partLbl: 'Partners',
+        mPlay: 'Gioca', mMenu: 'Menu', mClose: 'Chiudi', msShows: 'Ultimi match e foto', msProfile: 'Chi è Marta', msRecord: 'Storico match', msContact: 'Sponsor e contatti', msGame: 'Il gioco di Merz', msGameS: 'Gioca ora', msGloves: 'Guantoni', msLang: 'Lingua', msMusic: 'Musica',
         gK1: 'Ultimo match', gS1: '13.12 · Albisola', gK2: 'Storico', gV2: '13 match', gK3: 'Vittorie', gV3: '5 tra W e pari', gK5: 'Profilo', gK6: 'Foto', gS6: '4 scatti', gK7: 'Il gioco', gS7: 'Gioca ora',
         calM1: 'Dic 2026', calK1: 'Italia vs Francia · Cintura Kombat Tour Italia', calR1: 'Esito da confermare', calM2: 'Set 2026', calR2: 'Vittoria ai punti',
         gameBtn: 'Play the game', installBtn: 'Installa il gioco'
@@ -2636,6 +2730,7 @@
         thLoc: 'Venue',
         thRes: 'Result',
         partLbl: 'Partners',
+        mPlay: 'Play', mMenu: 'Menu', mClose: 'Close', msShows: 'Latest fights and photos', msProfile: 'Who Marta is', msRecord: 'Fight record', msContact: 'Sponsors and contact', msGame: 'The Merz game', msGameS: 'Play now', msGloves: 'Gloves', msLang: 'Language', msMusic: 'Music',
         gK1: 'Last fight', gS1: '13.12 · Albisola', gK2: 'Record', gV2: '13 fights', gK3: 'Wins', gV3: '5 wins & draws', gK5: 'Profile', gK6: 'Photos', gS6: '4 shots', gK7: 'The game', gS7: 'Play now',
         calM1: 'Dec 2026', calK1: 'Italy vs France · Kombat Tour Italia belt', calR1: 'Result to confirm', calM2: 'Sep 2026', calR2: 'Points win',
         gameBtn: 'Play the game', installBtn: 'Install the game'
@@ -2659,6 +2754,33 @@
     }
 
 
+
+    // Phone menu sheet
+    function syncSheet() {
+      document.querySelectorAll('[data-ms]').forEach(b => {
+        const k = b.dataset.ms;
+        const on = k === 'red' || k === 'blue' ? fight === k : k === 'music' ? customTrackPlaying : currentLang === k;
+        b.classList.toggle('on', !!on); b.setAttribute('aria-pressed', !!on);
+        if (k === 'music') b.textContent = on ? 'On' : 'Off';
+      });
+    }
+    function openSheet(open) {
+      const sh = document.getElementById('mSheet'), bt = document.getElementById('menuBtn');
+      if (open) { sh.hidden = false; syncSheet(); requestAnimationFrame(() => sh.classList.add('open')); document.body.style.overflow = 'hidden'; sh.querySelector('.ms-x').focus(); }
+      else { sh.classList.remove('open'); document.body.style.overflow = ''; setTimeout(() => { sh.hidden = true; }, 250); bt.focus(); }
+      bt.setAttribute('aria-expanded', !!open);
+    }
+    function sheetGo(e, id) { openSheet(false); setTimeout(() => scrollToChapter(e, id), 10); e.preventDefault(); }
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('mSheet').hidden) openSheet(false); });
+
+    // Record on phones: the five latest, then the rest on request
+    var boutsOpen = false;
+    function boutsMore() {
+      const n = document.querySelectorAll('#boutBody tr').length, b = document.getElementById('boutMore');
+      document.body.classList.toggle('bouts-short', !boutsOpen && n > 5);
+      b.hidden = n <= 5;
+      b.textContent = boutsOpen ? (currentLang === 'en' ? 'Show fewer' : 'Mostra meno') : (currentLang === 'en' ? `Show all (${n})` : `Mostra tutti (${n})`);
+    }
     // ------------------------------------------------------------------
     // MOVEMENT: smoother wheel scrolling, blocks that rise in as you reach them, the reel turns on its own
     // ------------------------------------------------------------------
