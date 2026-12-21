@@ -30,14 +30,11 @@
       --win: #22c55e;
       --header-offset: 66px;
       --scroll-p: 0;
-      --glove-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M9.5 18c-2.3 0-4.2-1.9-4.2-4.2 0-1.7 1-3.1 2.4-3.8-.2-1.8 1.3-3.5 3.4-3.5 1.1 0 2.2.5 2.8 1.3.6-.8 1.7-1.3 2.8-1.3 1.1 0 2.2.5 2.8 1.3.6-.8 1.7-1.3 2.8-1.3 2.3 0 4.2 1.9 4.2 4.2v5.8c0 3.8-3.1 6.8-6.8 6.8h-5.4c-2.3 0-4.2-1.9-4.2-4.2V18z' fill='%23dc2626' stroke='%23facc15' stroke-width='1.7' stroke-linejoin='round'/%3E%3Crect x='10' y='23' width='11.5' height='5.8' rx='1.6' fill='%2310141b' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/svg%3E") 15 15, pointer;
-      --glove-cursor-strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg transform='rotate(-16 18 18)'%3E%3Cpath d='M9.5 18.5c-2.4 0-4.4-2-4.4-4.4 0-1.8 1-3.3 2.5-4-.2-1.9 1.4-3.7 3.6-3.7 1.2 0 2.3.5 3 1.4.6-.9 1.8-1.4 3-1.4 1.2 0 2.3.5 3 1.4.6-.9 1.8-1.4 3-1.4 2.4 0 4.4 2 4.4 4.4v6.1c0 4-3.2 7.2-7.2 7.2h-5.7c-2.4 0-4.4-2-4.4-4.4v-1.8z' fill='%23facc15' stroke='%2307090c' stroke-width='1.8' stroke-linejoin='round'/%3E%3Crect x='10.5' y='24.5' width='12' height='6' rx='1.6' fill='%23dc2626' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E") 16 16, pointer;
     }
 
     body.corner-blue {
       --corner: #2563eb;
       --corner-glow: rgba(37, 99, 235, 0.22);
-      --glove-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M9.5 18c-2.3 0-4.2-1.9-4.2-4.2 0-1.7 1-3.1 2.4-3.8-.2-1.8 1.3-3.5 3.4-3.5 1.1 0 2.2.5 2.8 1.3.6-.8 1.7-1.3 2.8-1.3 1.1 0 2.2.5 2.8 1.3.6-.8 1.7-1.3 2.8-1.3 2.3 0 4.2 1.9 4.2 4.2v5.8c0 3.8-3.1 6.8-6.8 6.8h-5.4c-2.3 0-4.2-1.9-4.2-4.2V18z' fill='%232563eb' stroke='%23facc15' stroke-width='1.7' stroke-linejoin='round'/%3E%3Crect x='10' y='23' width='11.5' height='5.8' rx='1.6' fill='%2310141b' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/svg%3E") 15 15, pointer;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -69,28 +66,6 @@
       height: 100%;
       width: calc(var(--scroll-p) * 100%);
       background: linear-gradient(90deg, var(--corner), var(--gold));
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
-      transition: width 0.06s linear;
-    }
-
-    @keyframes rgbGlitchPulse {
-      0% { text-shadow: -3px 0 #dc2626, 3px 0 #2563eb; transform: translate(2px, -1px); }
-      33% { text-shadow: 3px 0 #dc2626, -3px 0 #2563eb; transform: translate(-2px, 1px); }
-      66% { text-shadow: -2px 0 #facc15, 2px 0 #dc2626; transform: translate(1px, 0); }
-      100% { text-shadow: none; transform: translate(0, 0); }
-    }
-    body.glitch-snap #siteShell {
-      animation: rgbGlitchPulse 0.34s steps(2, end) 1;
-    }
-
-    @keyframes apronCamJolt {
-      0% { transform: translate(0, 0) scale(1); }
-      25% { transform: translate(-4px, 2px) scale(1.003); }
-      60% { transform: translate(3px, -2px) scale(1.001); }
-      100% { transform: translate(0, 0) scale(1); }
-    }
-    body.cam-jolt #siteShell {
-      animation: apronCamJolt 0.18s cubic-bezier(0.22, 1, 0.36, 1) 1;
     }
 
     #crackCanvas {
@@ -102,96 +77,69 @@
       z-index: 8000;
       transition: opacity 0.55s ease;
     }
+    #hitFlash { position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0; mix-blend-mode: screen; background: radial-gradient(circle at var(--fx, 50%) var(--fy, 45%), rgba(255,250,240,.9), rgba(255,240,220,.3) 28%, rgba(0,0,0,0) 62%); }
+    #top.hit-split { filter: url(#caSplit); }
     #crackCanvas.fading {
       opacity: 0;
     }
 
-    #wipeGlassBtn {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      z-index: 8100;
-      background: rgba(11, 14, 19, 0.95);
-      backdrop-filter: blur(8px);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 8px 15px;
-      border-radius: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: none;
-    }
-    #wipeGlassBtn.show { display: inline-block; }
-
-    /* Pure black gate with bold boxer logo */
+    /* Gate: black room, the name gets punched in, ENTER RING lifts it */
     #bellGate {
       position: fixed;
       inset: 0;
       z-index: 9999;
+      overflow: hidden;
+    }
+    #bellGate.gone { display: none; }
+    .gate-black {
+      position: absolute;
+      inset: 0;
       background: #050608;
+      transition: opacity 0.5s ease;
+    }
+    .g-rope { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.5) 14%, rgba(255,255,255,.5) 86%, transparent); transform-origin: left; transform: scaleX(0); animation: gRope 1.1s cubic-bezier(.6,0,.2,1) forwards; transition: transform .9s cubic-bezier(.7,0,.2,1), opacity .6s; }
+    .g-rope:nth-of-type(1) { top: 30%; animation-delay: .1s; }
+    .g-rope:nth-of-type(2) { top: 42%; animation-delay: .25s; }
+    .g-rope:nth-of-type(3) { top: 54%; animation-delay: .4s; }
+    @keyframes gRope { to { transform: scaleX(1); } }
+    #bellGate.lifting .g-rope:nth-of-type(1) { transform: translateY(-40vh); opacity: 0; }
+    #bellGate.lifting .g-rope:nth-of-type(2) { transform: translateY(-26vh); opacity: 0; }
+    #bellGate.lifting .g-rope:nth-of-type(3) { transform: translateY(50vh); opacity: 0; }
+    #gateMark { position: absolute; left: 50%; top: 42%; width: min(60vw, 480px); transform: translate(-50%, -50%); fill: var(--gold); clip-path: inset(0 100% 0 0); animation: gWipe .9s .9s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes gWipe { to { clip-path: inset(0 0 0 0); } }
+    #gateMark.flying { animation: none; clip-path: none; transition: transform .85s cubic-bezier(.7,0,.15,1); }
+    .gate-foot { opacity: 0; animation: gFade .6s 1.6s forwards; }
+    @keyframes gFade { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .g-rope, #gateMark, .gate-foot { animation-duration: .01s; animation-delay: 0s; } }
+    .gate-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(36px, 9svh, 96px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
       text-align: center;
-      padding: 28px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      padding: 0 20px;
+      transition: opacity 0.15s;
     }
-    #bellGate.dismissed {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .gate-logo-plate {
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-top: 3px solid var(--gold);
-      background: #0a0d12;
-      padding: 28px 42px;
-      clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-      margin-bottom: 28px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
-    }
-    .gate-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .gate-logo-mark {
+    .gate-name {
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(2.6rem, 6.5vw, 5.2rem);
       font-weight: 700;
-      line-height: 0.96;
-      letter-spacing: 0.06em;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.1;
       text-transform: uppercase;
-      color: #ffffff;
     }
-    .gate-logo-mark em {
-      font-style: normal;
-      color: var(--gold);
-      display: inline-block;
-      padding: 0 6px;
-      border-bottom: 3px solid var(--corner);
-    }
-    .gate-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 32px;
-    }
+    .gate-sub { color: var(--muted); font-size: 1rem; margin-bottom: 22px; }
+    #bellGate.lifting .gate-black { opacity: 0; transition-delay: .25s; }
+    #bellGate.lifting .gate-foot { opacity: 0 !important; animation: none; }
+    body.gated { overflow: hidden; }
+
     .bell-btn {
-      background: #ffffff;
-      color: #07090c;
-      border: none;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85);
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,.55);
       padding: 14px 36px;
       border-radius: 4px;
       font-family: 'Oswald', sans-serif;
@@ -206,13 +154,12 @@
       transition: transform 0.15s ease, background 0.2s ease;
     }
     .bell-btn:hover {
-      background: var(--gold);
-      transform: translateY(-2px);
+      background: #ffffff; color: #07090c;
     }
     .bell-btn kbd {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      background: rgba(7, 9, 12, 0.12);
+      background: rgba(255, 255, 255, 0.12);
       padding: 3px 8px;
       border-radius: 3px;
     }
@@ -240,26 +187,9 @@
       gap: 32px;
     }
 
-    .merz-brand {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 13px;
-      background: var(--surface);
-      border: 1px solid var(--border-hi);
-      border-left: 3px solid var(--corner);
-      border-radius: 3px;
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.14em;
-      color: #ffffff;
-      text-decoration: none;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .merz-brand:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
+    .merz-brand { display: block; color: var(--gold); }
+    .merz-brand svg { display: block; height: 30px; width: auto; fill: currentColor; }
+    .merz-brand:hover { color: #ffffff; }
 
     .chapter-nav {
       display: flex;
@@ -294,6 +224,22 @@
       flex-wrap: wrap;
     }
 
+    .music { display: inline-flex; align-items: center; gap: 2px; }
+    .music-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-hi); background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
+    .music-btn:hover, .music-btn:focus-visible { border-color: rgba(255,255,255,.45); }
+    .music-btn:focus-visible, .music-load:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .bars { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .bars i { width: 2px; height: 3px; background: rgba(255,255,255,.55); border-radius: 1px; transition: height .3s; }
+    .music-btn.on .bars i { background: var(--gold); animation: eq 1s ease-in-out infinite alternate; }
+    .music-btn.on .bars i:nth-child(2) { animation-delay: -.35s; animation-duration: .8s; }
+    .music-btn.on .bars i:nth-child(3) { animation-delay: -.7s; animation-duration: 1.15s; }
+    .music-btn.on .bars i:nth-child(4) { animation-delay: -.2s; animation-duration: .9s; }
+    @keyframes eq { from { height: 3px; } to { height: 12px; } }
+    @media (prefers-reduced-motion: reduce) { .music-btn.on .bars i { animation: none; height: 9px; } }
+    .music-load { width: 18px; height: 34px; display: grid; place-items: center; color: rgba(255,255,255,.35); font: 500 14px/1 Inter, sans-serif; cursor: pointer; opacity: 0; transition: opacity .2s; }
+    .music:hover .music-load, .music-load:focus-within { opacity: 1; }
+    .music-load input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    @media (hover: none) { .music-load { display: none; } }
     .audio-slot {
       display: inline-flex;
       align-items: center;
@@ -360,56 +306,43 @@
     /* Hero with scroll-driven depth takeover */
     .hero-banner {
       position: relative;
-      border-bottom: 1px solid var(--border);
       background: #07090c;
-      min-height: 580px;
-      display: flex;
+      min-height: min(calc(100svh - var(--header-offset)), 900px);
+      display: grid;
+      grid-template-rows: 1fr auto;
       align-items: center;
-      padding: 72px 0;
       overflow: hidden;
     }
-
     .hero-bg-layer {
       position: absolute;
       inset: 0;
-      z-index: 0;
       pointer-events: none;
-      transform: translate3d(0, calc(var(--scroll-p) * 90px), 0) scale(calc(1 + var(--scroll-p) * 0.08));
-      opacity: calc(1 - var(--scroll-p) * 0.55);
-      will-change: transform, opacity;
+      overflow: hidden;
     }
     .hero-bg-layer img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 74% 20%;
-      opacity: 0.64;
-      filter: blur(0px) brightness(0.9) contrast(1.05);
-      transition: opacity 0.35s ease, filter 0.35s ease;
+      transition: filter 0.7s ease-out;
     }
-    .hero-banner.name-hover .hero-bg-layer img,
-    .hero-banner.bg-revealed .hero-bg-layer img {
-      opacity: 0.84;
-      filter: blur(0px) brightness(0.98) contrast(1.06) saturate(1.06);
-    }
-
+    /* house lights: down behind the gate, up when the bell rings */
+    .hero-bg-layer #bodyGL { transition: filter 0.7s ease-out; }
+    body.gated .hero-bg-layer img, body.gated #bodyGL { filter: brightness(0.06); }
     .hero-bg-vignette {
       position: absolute;
       inset: 0;
-      z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(90deg, #07090c 0%, rgba(7, 9, 12, 0.9) 46%, rgba(7, 9, 12, 0.22) 78%, rgba(7, 9, 12, 0.5) 100%),
-        radial-gradient(ellipse 52% 62% at 75% 48%, var(--corner-glow), transparent 72%),
-        linear-gradient(180deg, rgba(7, 9, 12, 0.25) 0%, transparent 25%, #07090c 100%);
+        linear-gradient(90deg, rgba(7, 9, 12, 0.92) 0%, rgba(7, 9, 12, 0.66) 40%, transparent 64%),
+        radial-gradient(ellipse 60% 70% at 88% 100%, var(--corner-glow), transparent 75%),
+        linear-gradient(180deg, transparent 62%, #07090c 100%);
     }
-
     .hero-inner {
-      max-width: 740px;
+      max-width: 780px;
       position: relative;
       z-index: 4;
-      transform: translate3d(0, calc(var(--scroll-p) * -36px), 0);
-      will-change: transform;
+      padding: 40px 0;
     }
 
     .live-badge-row {
@@ -439,51 +372,36 @@
       background: #ffffff;
     }
 
-    /* Logo-styled headline */
+    /* The name. Drawn on a canvas in the same Oswald outlines so it can take a punch. */
     .fighter-logo-lockup {
-      display: inline-block;
-      margin-bottom: 22px;
-      padding: 14px 20px 16px 0;
-      border-bottom: 2px solid rgba(250, 204, 21, 0.45);
       position: relative;
-      z-index: 10;
+      margin-bottom: 20px;
     }
     .hero-inner h1 {
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(3.6rem, 6.8vw, 6.1rem);
+      font-size: clamp(3.3rem, 14.4vw, 7.6rem);
       font-weight: 700;
-      line-height: 0.96;
-      letter-spacing: 0.035em;
+      line-height: 1;
       text-transform: uppercase;
-      user-select: none;
-    }
-    .headline-line {
-      display: block;
       white-space: nowrap;
     }
-    .headline-line + .headline-line {
-      margin-top: 4px;
+    .hero-inner h1 em { font-style: normal; color: var(--gold); }
+    .hero-inner h1.drawn, .hero-inner h1.drawn em { color: transparent; }
+    .headline-line { display: block; }
+    #nameCanvas {
+      position: absolute;
+      left: -120px;
+      top: -120px;
+      pointer-events: none;
     }
-
-    .punch-char {
-      display: inline-block;
-      cursor: var(--glove-cursor);
-      transition: color 0.16s ease;
-      will-change: transform;
-      position: relative;
-    }
-    .punch-char:hover {
-      color: var(--gold);
-      cursor: var(--glove-cursor-strike);
-    }
-    .merz-word .punch-char {
-      color: var(--gold);
-      text-shadow: 0 0 24px rgba(250, 204, 21, 0.25);
-    }
-    .merz-word .punch-char:hover { color: #ffffff; }
-    .punch-char.lunging {
-      z-index: 8150;
-      text-shadow: 0 18px 40px rgba(0, 0, 0, 0.95), 0 0 26px rgba(250, 204, 21, 0.8);
+    #nameHit {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      background: none;
+      padding: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .hero-subline {
@@ -549,30 +467,28 @@
     .hero-telemetry {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: rgba(16, 20, 27, 0.9);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-hi);
-      border-left: 3px solid var(--corner);
-      border-radius: 4px;
+      position: relative;
+      z-index: 4;
+      border-top: 1px solid var(--border-hi);
+      margin-bottom: 18px;
     }
     .ht-cell {
-      padding: 12px 14px;
-      border-right: 1px solid var(--border);
+      padding: 16px 14px 14px 0;
     }
-    .ht-cell:last-child { border-right: none; }
     .ht-k {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
+      font-size: 0.75rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
     .ht-v {
       font-family: 'Oswald', sans-serif;
-      font-size: 0.94rem;
+      font-size: 1.2rem;
       font-weight: 700;
+      line-height: 1.3;
+      text-transform: uppercase;
       color: #ffffff;
-      margin-top: 2px;
     }
     .ht-v em { color: var(--gold); font-style: normal; }
 
@@ -580,14 +496,6 @@
     .chapter-section {
       padding: 72px 0;
       border-top: 1px solid var(--border);
-      opacity: 0;
-      transform: translateY(36px) scale(0.988);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
-    }
-    .chapter-section.in-view {
-      opacity: 1;
-      transform: translateY(0) scale(1);
     }
     .chapter-header {
       display: flex;
@@ -607,7 +515,7 @@
     }
     .chapter-header h2 {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.9rem;
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1.05;
@@ -620,120 +528,76 @@
 
     .dazn-shows-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 20px;
-      margin-bottom: 32px;
-    }
-    .show-card-wrap {
-      display: flex;
-      flex-direction: column;
+      grid-template-columns: 2.35fr 1fr;
+      grid-template-rows: repeat(3, 1fr);
       gap: 10px;
-      cursor: pointer;
+      margin-bottom: 44px;
+      aspect-ratio: 1224 / 570;
     }
-    .show-poster {
+    .show-shot {
       position: relative;
-      aspect-ratio: 16 / 11;
-      border-radius: 6px;
       overflow: hidden;
+      border: 0;
+      padding: 0;
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 16px;
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      color: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
     }
-    .show-card-wrap:hover .show-poster {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-    .show-poster img {
+    .show-shot:first-child { grid-row: 1 / -1; }
+    .show-shot img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 22%;
-      z-index: 0;
     }
-    .show-poster::after {
+    .show-shot:focus-visible, .f-btn:focus-visible, .bell-btn:focus-visible, a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .show-shot::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7,9,12,0.12) 0%, rgba(7,9,12,0.92) 100%);
-      z-index: 1;
+      background: linear-gradient(180deg, transparent 52%, rgba(7, 9, 12, 0.88) 100%);
     }
-
-    .eye-badge {
+    .show-shot:first-child::after { background: linear-gradient(180deg, transparent 38%, rgba(7, 9, 12, 0.78) 72%, rgba(7, 9, 12, 0.96) 100%); }
+    .show-shot:not(:first-child)::after { display: none; }
+    .show-shot:not(:first-child) img { transition: opacity 0.15s; }
+    .show-shot:not(:first-child):hover img { opacity: 0.8; }
+    .show-shot.x:hover::after { background: linear-gradient(180deg, transparent 70%, rgba(7, 9, 12, 0.8) 100%); }
+    .show-text {
       position: absolute;
-      top: 10px;
-      right: 10px;
       z-index: 2;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(7, 9, 12, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
-    }
-    .show-card-wrap:hover .eye-badge {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #07090c;
-    }
-
-    .show-poster-overlay {
-      position: relative;
-      z-index: 2;
-    }
-    .show-poster-overlay h3 {
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
       font-family: 'Oswald', sans-serif;
-      font-size: 1.35rem;
       font-weight: 700;
-      line-height: 0.98;
+      font-size: 1.25rem;
+      line-height: 1.1;
       text-transform: uppercase;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
     }
-    .show-poster-overlay h3 em {
-      font-style: normal;
-      color: var(--gold);
-    }
-    .show-caption {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
+    .show-shot:first-child .show-text { left: clamp(16px, 2.4vw, 30px); bottom: clamp(14px, 2.2vw, 26px); }
+    .show-text b { display: block; font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: 1; }
+    .show-text b em { font-style: normal; color: var(--gold); }
+    .show-text span { display: block; font: 500 1rem/1.45 'Inter', sans-serif; text-transform: none; margin-top: 8px; color: #e2e8f0; }
 
     .smart-pills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 10px;
     }
     .smart-pill {
-      background: var(--surface);
       border: 1px solid var(--border-hi);
-      border-left: 4px solid var(--gold);
-      border-radius: 8px;
-      padding: 22px 24px;
-      min-height: 96px;
+      padding: 20px 22px;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.2s, border-color 0.2s, transform 0.18s;
+      transition: background 0.12s, color 0.12s;
     }
-    .smart-pill:hover {
-      background: var(--surface-2);
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-    .smart-pill.is-red-accent { border-left-color: var(--red-corner); }
-    .smart-pill.is-blue-accent { border-left-color: var(--blue-corner); }
+    .smart-pill:hover { background: var(--gold); }
+    .smart-pill:hover .sp-title { color: #07090c !important; }
     .sp-kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
@@ -766,14 +630,13 @@
       border: 1px solid var(--border-hi);
       border-radius: 8px;
       overflow: hidden;
-      min-height: 480px;
       display: flex;
       flex-direction: column;
     }
+    .event-stage-media { cursor: zoom-in; }
     .event-stage-media {
       position: relative;
-      flex: 1;
-      min-height: 350px;
+      aspect-ratio: 1 / 1;
       background: #07090c;
       overflow: hidden;
     }
@@ -786,7 +649,7 @@
     }
     .event-thumbs-bar {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       padding: 12px 16px;
       background: var(--surface-2);
@@ -945,11 +808,83 @@
       letter-spacing: 0.08em;
     }
     tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+    td.opp { font-family: 'Oswald', sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.15; }
+    td[class^="res"] { font-family: 'Oswald', sans-serif; font-size: 1.15rem; white-space: nowrap; }
+    tr.latest td { padding-block: 26px; }
+    tr.latest td.opp { font-size: 2rem; }
+    tr.latest td[class^="res"] { font-size: 1.6rem; }
     tr:last-child td { border-bottom: none; }
     .res-w { color: var(--win); font-weight: 800; }
     .res-d { color: var(--gold); font-weight: 800; }
     .res-l { color: var(--muted); font-weight: 600; }
+    .res-n { color: var(--muted); font-weight: 600; font-size: .95rem !important; letter-spacing: .04em; }
 
+
+
+    /* Broadcast guide: one row of tiles, like a channel's programme bar */
+    .guide { border-top: 1px solid var(--border-hi); border-bottom: 1px solid var(--border); background: #0b0e13; position: relative; z-index: 5; }
+    .guide-row { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .g-tile { display: flex; flex-direction: column; gap: 2px; padding: 18px 16px 16px; text-decoration: none; color: inherit; border-left: 1px solid var(--border); position: relative; transition: background .2s; min-width: 0; }
+    .g-tile:last-child { border-right: 1px solid var(--border); }
+    .g-tile::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    .g-tile:hover { background: #121722; }
+    .g-tile:hover::before, .g-tile:focus-visible::before { transform: none; }
+    .g-tile.is-live::before { transform: none; background: var(--corner); }
+    .g-tile.is-game { background: var(--gold); color: #07090c; }
+    .g-tile.is-game .g-k, .g-tile.is-game .g-s { color: rgba(7,9,12,.7); }
+    .g-tile.is-game:hover { background: #ffd84a; }
+    .g-k { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .g-v { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .g-s { font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 1000px) {
+      .guide-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0; }
+      .guide-row::-webkit-scrollbar { display: none; }
+      .g-tile { flex: 0 0 auto; width: 150px; scroll-snap-align: start; }
+    }
+    /* Fight calendar, like a federation list: date, bout, venue, result */
+    .cal { display: flex; flex-direction: column; border-top: 1px solid var(--border); margin-bottom: 34px; }
+    .cal-row { display: grid; grid-template-columns: 92px 1fr auto 120px; gap: 24px; align-items: center; padding: 20px 4px; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; transition: background .25s, padding .3s cubic-bezier(.2,.7,.2,1); }
+    .cal-row:hover { background: rgba(255,255,255,.03); padding-left: 14px; }
+    .cal-date { display: flex; flex-direction: column; font-family: 'Oswald', sans-serif; text-transform: uppercase; color: var(--muted); font-size: .9rem; letter-spacing: .06em; }
+    .cal-date b { font-size: 2.8rem; line-height: 1; color: #fff; letter-spacing: 0; }
+    .cal-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .cal-kind { color: var(--gold); font-size: .85rem; font-weight: 600; }
+    .cal-main strong { font-family: 'Oswald', sans-serif; font-size: clamp(1.3rem, 2.4vw, 1.9rem); text-transform: uppercase; line-height: 1.1; }
+    .cal-where { color: var(--muted); font-size: .92rem; }
+    .cal-where b { color: #e2e8f0; }
+    .cal-res { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: .95rem; letter-spacing: .05em; padding: 6px 12px; border-radius: 4px; white-space: nowrap; }
+    .cal-res.w { background: var(--gold); color: #07090c; font-weight: 700; }
+    .cal-res.n { border: 1px dashed rgba(255,255,255,.3); color: var(--muted); }
+    .cal-thumb { width: 120px; height: 80px; object-fit: cover; object-position: 50% 30%; border-radius: 4px; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    .cal-row:hover .cal-thumb { transform: scale(1.06); }
+    @media (max-width: 760px) {
+      .cal-row { grid-template-columns: 64px 1fr 72px; gap: 14px; }
+      .cal-res { grid-column: 2; justify-self: start; }
+      .cal-thumb { grid-column: 3; grid-row: 1 / span 2; width: 72px; height: 96px; }
+      .cal-date b { font-size: 2.1rem; }
+    }
+
+    /* Movement: each block comes up once as it enters, headings rise out of a mask, the gold rule draws */
+    .rv { opacity: 0; transform: translate3d(0, 34px, 0); }
+    .rv.in { opacity: 1; transform: none; transition: opacity .9s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .9s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+    .chapter-header { position: relative; }
+    .chapter-header::after { content: ''; position: absolute; left: 0; bottom: -14px; height: 2px; width: 64px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 1s .2s cubic-bezier(.7,0,.2,1); }
+    .chapter-header.in::after { transform: none; }
+    .chapter-header h2 { clip-path: inset(0 0 0 0); }
+    .chapter-header.rv { opacity: 1; transform: none; }
+    .chapter-header.rv h2 { transform: translate3d(0, 105%, 0); clip-path: inset(0 0 100% 0); }
+    .chapter-header.rv.in h2 { transform: none; clip-path: inset(0 0 -10% 0); transition: transform 1s cubic-bezier(.2,.7,.2,1), clip-path 1s cubic-bezier(.2,.7,.2,1); }
+    .event-stage-media img { transition: opacity .5s; animation: slowZoom 14s ease-in-out infinite alternate; }
+    @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+    .sponsors-row.marquee { display: block; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .spx { display: flex; gap: 20px; width: max-content; animation: spx 38s linear infinite; }
+    .spx .sponsor-link { width: 240px; flex: none; }
+    .sponsors-row.marquee:hover .spx { animation-play-state: paused; }
+    @keyframes spx { to { transform: translateX(calc(-50% - 10px)); } }
+    @media (prefers-reduced-motion: reduce) {
+      .rv, .chapter-header.rv h2 { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+      .event-stage-media img, .spx { animation: none; }
+    }
     .sponsors-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -974,8 +909,6 @@
       color: var(--gold);
       background: var(--surface-2);
       border-color: var(--gold);
-      transform: translateY(-2px);
-      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.24));
     }
     .sponsor-link svg {
       height: 32px;
@@ -1053,6 +986,11 @@
       cursor: pointer;
     }
     .lb-nav:hover { border-color: var(--gold); color: var(--gold); }
+    .lb-stage:has(.poster) .lb-nav { display: none; }
+    .lb-frame:not(.poster) { max-width: min(1400px, 86vw); max-height: 82svh; aspect-ratio: auto; background: none; border: 0; }
+    .lb-frame:not(.poster) img { width: 100%; height: auto; max-height: 82svh; object-fit: contain; }
+    .lb-frame.poster { aspect-ratio: auto; max-height: none; width: auto; background: none; border: 0; }
+    .lb-frame.poster img { max-height: 82svh; width: min(86vw, 600px); height: auto; object-fit: contain; display: block; }
     .lb-frame {
       max-width: 820px;
       width: 100%;
@@ -1075,45 +1013,115 @@
     .lb-bottom h3 { font-family: 'Oswald', sans-serif; font-size: 1.55rem; text-transform: uppercase; }
     .lb-bottom p { color: var(--muted); font-size: 0.9rem; }
 
+    .live-badge-row { flex-wrap: wrap; white-space: nowrap; gap: 6px 12px; }
+    .deck-title:empty { display: none; }
+
+    .page-body { position: relative; z-index: 5; background: var(--bg); }
+
+    /* Scroll throws the punch: the hero stays pinned while her fist comes at the screen */
+    #heroTrack { position: relative; }
+    #heroTrack .hero-banner { position: sticky; top: var(--hero-top, 0px); }
+    #heroCam { position: absolute; inset: 0; will-change: transform; }
+    #bodyGL { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #fistGL { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
+    #heroOut { position: absolute; inset: 0; z-index: 7; background: #050608; opacity: 0; pointer-events: none; }
+    #fxCanvas { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; }
+    #merzHit {
+      position: absolute;
+      z-index: 4;
+      left: 60%;
+      right: 4%;
+      top: 4%;
+      bottom: 14%;
+      border: 0;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) { body:not(.no-glove) #merzHit, body:not(.no-glove) #nameHit { cursor: none; } }
+    body.no-glove #merzHit, body.no-glove #nameHit { pointer-events: none; }
+    .live-badge-row { transition: opacity .3s; }
+    body.no-glove .live-badge-row { opacity: 0; visibility: hidden; }
+    @media (hover: none) { .glove-switch { display: none; } }
+    @media (max-width: 760px) { #merzHit { left: 20%; right: 0; top: 0; bottom: auto; height: 32svh; } }
+
     @media (max-width: 1024px) {
       .broadcast-split { grid-template-columns: 1fr; }
       .reel-box { position: static; }
-      .dazn-shows-grid { grid-template-columns: repeat(2, 1fr); }
       .smart-pills-grid { grid-template-columns: repeat(2, 1fr); }
       .chapter-nav { display: none; }
-      .hero-bg-layer img { object-position: 62% 20%; }
     }
-    @media (max-width: 640px) {
-      .smart-pills-grid { grid-template-columns: 1fr; }
-      .profile-panel { padding: 24px 20px; }
+    @media (max-width: 760px) {
+      .container, .dazn-header-inner { padding-left: 20px; padding-right: 20px; }
+      .chapter-section { padding: 52px 0; }
+      .hero-banner { min-height: calc(100svh - var(--header-offset)); align-items: end; }
+      .hero-bg-layer { bottom: auto; height: min(62svh, 520px); }
+      .hero-bg-layer img { object-position: 78% 0; }
+      .hero-bg-vignette { background: linear-gradient(180deg, transparent 18%, rgba(7, 9, 12, 0.82) 44%, #07090c 60svh); }
+      .hero-inner { padding: 36svh 0 14px; }
       .hero-telemetry { grid-template-columns: repeat(2, 1fr); }
+      .ht-cell { padding: 10px 10px 4px 0; }
+      .ht-v { font-size: 1.05rem; }
+      .dazn-shows-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; aspect-ratio: auto; gap: 8px; }
+      .show-shot { aspect-ratio: 4 / 5; }
+      .show-shot:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: auto; background: none; }
+      .show-shot:first-child img { position: static; display: block; height: auto; aspect-ratio: 5 / 4; }
+      .show-shot:first-child::after { display: none; }
+      .show-shot:first-child .show-text { position: static; display: block; padding: 14px 0 12px; }
+      .show-shot:not(:first-child) .show-text { display: none; }
+      .show-shot:not(:first-child)::after { display: none; }
+      .profile-panel { padding: 24px 20px; }
+      /* record: every fight reads as a block, result always on screen */
+      .table-wrap { overflow: visible; padding: 0; }
+      thead { display: none; }
+      tbody tr, tr.latest { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+      tbody tr:last-child { border-bottom: 0; }
+      tbody td, tr.latest td { padding: 0; border: 0; }
+      td.opp { order: 1; }
+      td[class^="res"] { order: 2; text-align: right; }
+      td.when, td.ev, td.loc { order: 3; grid-column: 1 / -1; color: #cbd5e1; }
+      td.loc { color: var(--muted); }
+      .sponsors-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .sponsor-link { padding: 14px 10px; min-height: 64px; }
+      .sponsor-link svg { height: auto; width: 100%; max-height: 28px; }
+    }
+    @media (max-width: 420px) { .smart-pill { padding: 16px 14px; } .sp-title { font-size: 1.05rem; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
-<body>
+<body class="gated no-glove">
 
   <div class="scroll-rail" aria-hidden="true">
     <div class="scroll-rail-fill"></div>
   </div>
 
   <canvas id="crackCanvas"></canvas>
-  <button id="wipeGlassBtn" onclick="wipeCracks()" data-i18n="wipeBtn">Pulisci il Vetro</button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="caSplit" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/><feOffset id="caR" in="r" dx="0" dy="0" result="ro"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/><feOffset id="caB" in="b" dx="0" dy="0" result="bo"/>
+    <feBlend mode="screen" in="ro" in2="g" result="rg"/><feBlend mode="screen" in="rg" in2="bo"/></filter></svg>
+  <div id="hitFlash" aria-hidden="true"></div>
 
   <div id="bellGate">
-    <div class="gate-logo-plate">
-      <div class="gate-kicker">GENOVA · 60 KG PRO / ELITE</div>
-      <div class="gate-logo-mark">MARTA <em>"MERZ"</em> MASINI</div>
-    </div>
-    <div class="gate-sub">Clan Area · Boccadasse Boxing Club</div>
+    <div class="gate-black"></div>
+    <i class="g-rope"></i><i class="g-rope"></i><i class="g-rope"></i>
+    <svg id="gateMark" viewBox="0 0 304 100" aria-hidden="true"><path d="M0 0H16V100H0zM78 0H94V100H78z"/><path d="M14 4L47 47L80 4V16L47 59L14 16z"/><path d="M14 23L47 66L80 23V35L47 78L14 35z"/><path d="M14 42L47 85L80 42V54L47 97L14 54z"/><path transform="translate(102)" d="M0 0H57V21H24V39H51V60H24V79H57V100H0z"/><path transform="translate(167)" fill-rule="evenodd" d="M0 0H44L57 6L64 18V39L58 51L47 58L66 100H41L27 63H24V100H0zM24 20V44H37L41 39V25L37 20z"/><path transform="translate(241)" d="M0 0H63V21L29 79H63V100H0V79L34 21H0z"/></svg>
+    <div class="gate-foot">
+    <div class="gate-name">Marta Masini</div>
+    <div class="gate-sub">Clan Area, Boccadasse Boxing Club, Genova</div>
     <button class="bell-btn" onclick="enterRingWithBell()">
       <span>ENTER RING</span>
       <kbd>ENTER</kbd>
     </button>
+    </div>
   </div>
 
   <div id="focusLightbox" onclick="if(event.target===this) closeLightbox()">
     <div class="lb-top">
-      <span id="lbCounter">01 / 05</span>
+      <span id="lbCounter">01 / 04</span>
       <button class="lb-close" onclick="closeLightbox()">ESC &times;</button>
     </div>
     <div class="lb-stage">
@@ -1122,8 +1130,6 @@
       <button class="lb-nav" onclick="stepLightbox(1)" aria-label="Next">&rarr;</button>
     </div>
     <div class="lb-bottom">
-      <h3 id="lbTitle">Verdetto sul Ring · Marta Masini</h3>
-      <p id="lbDesc">Braccio alzato al termine del match ufficiale sul ring.</p>
     </div>
   </div>
 
@@ -1131,30 +1137,26 @@
     <header class="dazn-header" id="stickyChrome">
       <div class="dazn-header-inner">
         <div class="header-left">
-          <a href="#top" class="merz-brand" onclick="scrollToChapter(event, 'top')">MERZ</a>
+          <a href="#top" class="merz-brand" aria-label="Merz" onclick="scrollToChapter(event, 'top')"><svg id="brandMark" viewBox="0 0 304 100" aria-hidden="true"><path d="M0 0H16V100H0zM78 0H94V100H78z"/><path d="M14 4L47 47L80 4V16L47 59L14 16z"/><path d="M14 23L47 66L80 23V35L47 78L14 35z"/><path d="M14 42L47 85L80 42V54L47 97L14 54z"/><path transform="translate(102)" d="M0 0H57V21H24V39H51V60H24V79H57V100H0z"/><path transform="translate(167)" fill-rule="evenodd" d="M0 0H44L57 6L64 18V39L58 51L47 58L66 100H41L27 63H24V100H0zM24 20V44H37L41 39V25L37 20z"/><path transform="translate(241)" d="M0 0H63V21L29 79H63V100H0V79L34 21H0z"/></svg></a>
           <nav class="chapter-nav" id="chapterNav">
-            <a href="#top" data-target="top" onclick="scrollToChapter(event, 'top')" class="active-chap" data-i18n="navHome">01 · Hero</a>
-            <a href="#shows" data-target="shows" onclick="scrollToChapter(event, 'shows')" data-i18n="navShows">02 · Ringside</a>
-            <a href="#profile" data-target="profile" onclick="scrollToChapter(event, 'profile')" data-i18n="navProfile">03 · Profilo</a>
-            <a href="#record" data-target="record" onclick="scrollToChapter(event, 'record')" data-i18n="navRecord">04 · Match</a>
-            <a href="#contact" data-target="contact" onclick="scrollToChapter(event, 'contact')" data-i18n="navPartners">05 · Partners</a>
+            <a href="#top" data-target="top" onclick="scrollToChapter(event, 'top')" class="active-chap" data-i18n="navHome">Home</a>
+            <a href="#shows" data-target="shows" onclick="scrollToChapter(event, 'shows')" data-i18n="navShows">Ringside</a>
+            <a href="#profile" data-target="profile" onclick="scrollToChapter(event, 'profile')" data-i18n="navProfile">Profilo</a>
+            <a href="#record" data-target="record" onclick="scrollToChapter(event, 'record')" data-i18n="navRecord">Match</a>
+            <a href="#contact" data-target="contact" onclick="scrollToChapter(event, 'contact')" data-i18n="navPartners">Partners</a>
           </nav>
         </div>
 
         <div class="header-right">
-          <div class="audio-slot" id="audioSlot">
-            <button class="deck-btn" id="playTrackBtn" onclick="toggleCustomAudio()">PLAY &#9654;</button>
-            <span class="deck-title" id="trackName">NESSUNA TRACCIA CARICATA</span>
-            <label class="deck-btn" title="Carica un file MP3 o WAV" style="cursor:pointer;">
-              + MP3 / WAV
-              <input type="file" id="audioUpload" accept="audio/*" style="display:none;" onchange="loadCustomTrack(this)" />
-            </label>
+          <div class="music" id="audioSlot">
+            <button type="button" class="music-btn" id="playTrackBtn" aria-pressed="false" onclick="toggleCustomAudio()" aria-label="Musica" title="Rumble in the Jungle"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+            <label class="music-load" title="Carica un altro brano" aria-label="Carica un altro brano">+<input type="file" id="audioUpload" accept="audio/*" onchange="loadCustomTrack(this)" /></label>
           </div>
-          <audio id="customAudioEl" loop></audio>
+          <audio id="customAudioEl" src="assets/walkout.mp3" preload="none" loop></audio>
 
           <div class="seg-control">
-            <button class="is-red" id="cRed" onclick="switchCorner('red')">Red</button>
-            <button id="cBlue" onclick="switchCorner('blue')">Blue</button>
+            <button id="cRed" onclick="setFight('red')" aria-pressed="false" title="Guantoni rossi">Red</button>
+            <button id="cBlue" onclick="setFight('blue')" aria-pressed="false" title="Guantoni blu">Blue</button>
           </div>
 
           <div class="seg-control">
@@ -1165,38 +1167,42 @@
       </div>
     </header>
 
+    <div id="heroTrack">
     <section class="hero-banner" id="top">
-      <div class="hero-bg-layer">
+      <div class="hero-bg-layer"><div id="heroCam">
         <img
           id="heroBgImg"
-          src="assets/hero.jpeg"
+          src="assets/hero.jpg"
           alt="Marta Merz Masini in guardia"
           onerror="this.style.display='none';"
         />
-      </div>
+        <canvas id="bodyGL" aria-hidden="true"></canvas>
+      </div></div>
       <div class="hero-bg-vignette"></div>
+      <canvas id="fistGL" aria-hidden="true"></canvas>
+      <div id="heroOut"></div>
+      <canvas id="fxCanvas" aria-hidden="true"></canvas>
+      <button id="merzHit" type="button" aria-label="Colpisci Merz"></button>
 
       <div class="container">
         <div class="hero-inner">
           <div class="live-badge-row">
-            <span class="live-pill"><i></i><span id="cornerTag">RED CORNER // A-SIDE</span></span>
-            <span id="liveTimecode">BOXING · 60 KG LIGHTWEIGHT · 00:00:00</span>
+            <span class="live-pill"><i></i><span id="cornerTag">RED CORNER</span></span>
+            <span id="liveTimecode">ROUND 1 03:00</span>
           </div>
 
           <div class="fighter-logo-lockup">
             <h1 id="fighterHeadline">
-              <span class="headline-line">
-                <span class="word-letters" data-word="MARTA "></span>
-                <span class="word-letters merz-word" data-word='"MERZ"' data-counter="true"></span>
-              </span>
-              <span class="headline-line">
-                <span class="word-letters" data-word="MASINI"></span>
-              </span>
+              <span class="headline-line">Marta <em>"Merz"</em></span>
+              <span class="headline-line">Masini</span>
             </h1>
+            <canvas id="nameCanvas" aria-hidden="true"></canvas>
+            <button id="nameHit" type="button" aria-label="Colpisci le lettere"></button>
+
           </div>
 
           <p class="hero-subline" data-i18n="heroSub">
-            Pugile Pro / Elite 60 kg di Genova (<a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, 'profile')">Clan Area</a> · <a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, 'profile')">Boccadasse Boxing Club</a>). Ritmo alto, guardia compatta e pressione costante sulle riprese.
+            Pugile Pro / Elite 60 kg di Genova<br><a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, 'profile')">Clan Area</a> · <a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, 'profile')">Boccadasse Boxing Club</a>
           </p>
 
           <div class="hero-actions">
@@ -1204,109 +1210,95 @@
               <span>&#9654;</span>
               <span data-i18n="recordBtn">Storico Match</span>
             </a>
-            <a href="#profile" onclick="scrollToChapter(event, 'profile')" class="btn-dazn-secondary" data-i18n="profBtn">
-              Profilo &amp; Gallery
-            </a>
             <a href="../game/index.html" class="btn-dazn-primary" style="background:var(--gold);color:#07090c;">
-              <span>&#127918;</span>
-              <span data-i18n="gameBtn">GIOCA ORA</span>
+              <span data-i18n="gameBtn">Play the game</span>
             </a>
-          </div>
-
-          <div class="hero-telemetry">
-            <div class="ht-cell">
-              <div class="ht-k" data-i18n="lt1K">DIVISIONE</div>
-              <div class="ht-v"><em>60 KG</em> · LIGHTWEIGHT</div>
-            </div>
-            <div class="ht-cell">
-              <div class="ht-k" data-i18n="lt2K">PALESTRA</div>
-              <div class="ht-v">CLAN AREA · GENOVA</div>
-            </div>
-            <div class="ht-cell">
-              <div class="ht-k" data-i18n="lt3K">ULTIMO MATCH</div>
-              <div class="ht-v"><em>W PTS</em> VS HYSOLLI</div>
-            </div>
-            <div class="ht-cell">
-              <div class="ht-k" id="telemLabel">GUARDIA</div>
-              <div class="ht-v" id="telemValue">ORTHODOX · HIGH PACE</div>
-            </div>
           </div>
         </div>
       </div>
+      <div class="container">
+          <div class="hero-telemetry">
+            <div class="ht-cell">
+              <div class="ht-k" data-i18n="lt1K">DIVISIONE</div>
+              <div class="ht-v">60 KG</div>
+            </div>
+            <div class="ht-cell">
+              <div class="ht-k" data-i18n="lt2K">PALESTRA</div>
+              <div class="ht-v">CLAN AREA</div>
+            </div>
+            <div class="ht-cell">
+              <div class="ht-k" data-i18n="lt3K">ULTIMO MATCH</div>
+              <div class="ht-v">VS TERESI <em>13.12</em></div>
+            </div>
+            <div class="ht-cell">
+              <div class="ht-k" id="telemLabel" data-i18n="rStance">GUARDIA</div>
+              <div class="ht-v" id="telemValue" data-i18n="rStanceV">Ortodossa</div>
+            </div>
+          </div>
+      </div>
     </section>
-
+    </div>
+    <div class="page-body">
+    <nav class="guide" aria-label="Guida">
+      <div class="container guide-row">
+        <a class="g-tile is-live" href="assets/albisola.jpg" onclick="openPoster(event)"><span class="g-k" data-i18n="gK1">Ultimo match</span><span class="g-v">Vs Teresi</span><span class="g-s" data-i18n="gS1">13.12 · Albisola</span></a>
+        <a class="g-tile" href="#record" onclick="filterBouts('all', document.querySelector('.f-btn')); scrollToChapter(event, 'record')"><span class="g-k" data-i18n="gK2">Storico</span><span class="g-v" data-i18n="gV2">13 match</span><span class="g-s">2021 – 2026</span></a>
+        <a class="g-tile" href="#record" onclick="filterBouts('win', document.querySelectorAll('.f-btn')[1]); scrollToChapter(event, 'record')"><span class="g-k" data-i18n="gK3">Vittorie</span><span class="g-v" data-i18n="gV3">5 tra W e pari</span><span class="g-s">Aosta 2026</span></a>
+        <a class="g-tile" href="#record" onclick="filterBouts('nat', document.querySelectorAll('.f-btn')[2]); scrollToChapter(event, 'record')"><span class="g-k">Assoluti FPI</span><span class="g-v">Elite 57 kg</span><span class="g-s">2021 – 2023</span></a>
+        <a class="g-tile" href="#profile" onclick="scrollToChapter(event, 'profile')"><span class="g-k" data-i18n="gK5">Profilo</span><span class="g-v">60 kg</span><span class="g-s">Clan Area, Genova</span></a>
+        <a class="g-tile" href="#shows" onclick="event.preventDefault(); openLightbox(0)"><span class="g-k" data-i18n="gK6">Foto</span><span class="g-v">Aosta</span><span class="g-s" data-i18n="gS6">4 scatti</span></a>
+        <a class="g-tile is-game" href="../game/index.html"><span class="g-k" data-i18n="gK7">Il gioco</span><span class="g-v">Merz</span><span class="g-s" data-i18n="gS7">Gioca ora</span></a>
+      </div>
+    </nav>
     <main class="container">
-      <section class="chapter-section in-view" id="shows">
+      <section class="chapter-section" id="shows">
         <div class="chapter-header">
           <div>
-            <div class="chapter-tag">CHAPTER 02 // RINGSIDE</div>
-            <h2 data-i18n="rail1Title">In Evidenza · Ringside</h2>
+            <h2 data-i18n="rail1Title">Ringside</h2>
           </div>
+        </div>
+
+        <div class="cal" id="calendar">
+          <a class="cal-row" href="assets/albisola.jpg" onclick="openPoster(event)">
+            <span class="cal-date"><b>13</b><span data-i18n="calM1">Dic 2026</span></span>
+            <span class="cal-main"><span class="cal-kind" data-i18n="calK1">Italia vs Francia · Cintura Kombat Tour Italia</span><strong>Masini vs Maloé Teresi</strong><span class="cal-where"><b>PalaBesio</b>, Albisola Superiore (SV) · 3 x 3 round</span></span>
+            <span class="cal-res n" data-i18n="calR1">Esito da confermare</span>
+            <img class="cal-thumb" src="assets/albisola.jpg" alt="Locandina Italia vs Francia, Albisola, 13 dicembre 2026" loading="lazy" />
+          </a>
+          <a class="cal-row" href="#record" onclick="scrollToChapter(event, 'record')">
+            <span class="cal-date"><b>12</b><span data-i18n="calM2">Set 2026</span></span>
+            <span class="cal-main"><span class="cal-kind">Aosta Boxing Night IV · Pro 60 kg</span><strong>Masini vs Mariana Hysolli</strong><span class="cal-where"><b>Aosta</b></span></span>
+            <span class="cal-res w" data-i18n="calR2">Vittoria ai punti</span>
+            <img class="cal-thumb" src="assets/verdetto.jpg" alt="Marta Masini vince ad Aosta" loading="lazy" style="object-position:50% 15%" />
+          </a>
         </div>
 
         <div class="dazn-shows-grid" id="daznShowsGrid"></div>
 
-        <div class="smart-pills-grid">
-          <div class="smart-pill is-red-accent" onclick="scrollToChapter(event, 'record')">
-            <span class="sp-kicker">OFFICIAL RECORD</span>
-            <span class="sp-title">Pro &amp; Elite 60 kg</span>
-          </div>
-
-          <div class="smart-pill" onclick="filterBouts('win'); scrollToChapter(event, 'record')">
-            <span class="sp-kicker">PALMARÈS</span>
-            <span class="sp-title">Vittorie &amp; Pari</span>
-          </div>
-
-          <div class="smart-pill" onclick="filterBouts('nat'); scrollToChapter(event, 'record')">
-            <span class="sp-kicker">NAZIONALI</span>
-            <span class="sp-title">Assoluti FPI</span>
-          </div>
-
-          <div class="smart-pill is-blue-accent" onclick="scrollToChapter(event, 'profile')">
-            <span class="sp-kicker">GENOVA</span>
-            <span class="sp-title">Clan Area</span>
-          </div>
-
-          <div class="smart-pill" onclick="scrollToChapter(event, 'profile')">
-            <span class="sp-kicker">GENOVA</span>
-            <span class="sp-title">Boccadasse BC</span>
-          </div>
-
-          <div class="smart-pill" onclick="openLightbox(0)">
-            <span class="sp-kicker">ARCHIVIO</span>
-            <span class="sp-title">Event Gallery</span>
-          </div>
-        </div>
       </section>
 
       <section class="chapter-section" id="profile">
         <div class="chapter-header">
           <div>
-            <div class="chapter-tag">CHAPTER 03 // EVENT GALLERY &amp; PROFILO</div>
-            <h2 data-i18n="profTitle">Event Gallery &amp; Tale of the Tape</h2>
-            <p data-i18n="profSub">Scatti d'evento e scheda tecnica FPI / Pro · Genova</p>
+            <h2 data-i18n="profTitle">Profilo</h2>
           </div>
         </div>
 
         <div class="broadcast-split">
           <div class="reel-box">
-            <div class="event-stage-media">
-              <img id="eventStageImg" src="assets/event1.png" alt="Marta Masini sul ring" onerror="this.style.opacity='0.15';" />
+            <div class="event-stage-media" role="button" tabindex="0" aria-label="Apri la foto" onclick="openLightbox(currentEventPhotoIdx)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(currentEventPhotoIdx)}">
+              <img id="eventStageImg" src="assets/verdetto.jpg" alt="Marta Masini sul ring" onerror="this.style.opacity='0.15';" />
             </div>
             <div class="event-thumbs-bar" id="eventThumbsBar"></div>
             <div class="reel-footer">
-              <span id="eventCaptionLabel">01 / 05 · VERDETTO SUL RING · MARTA MASINI</span>
-              <button type="button" onclick="openLightbox(currentEventPhotoIdx)">APRI GALLERIA &nearr;</button>
+              <span id="eventCaptionLabel">02 / 04</span>
             </div>
           </div>
 
           <div class="profile-panel">
             <div class="bio-copy">
               <p data-i18n="bioP1">
-                Pugile genovese cresciuta tra il Clan Area e il Boccadasse Boxing Club. Dopo i percorsi ai Campionati Italiani Assoluti Elite della FPI nella categoria dei 57 kg e nella Women Boxing League, compie il salto decisivo nei 60 kg.
-              </p>
-              <p data-i18n="bioP2">
-                Sul ring conquista vittorie e scambi ad alta intensità, imponendo un ritmo costante, una guardia chiusa e pressione continua per tutte le riprese.
+                Genovese, cresciuta tra Clan Area e Boccadasse Boxing Club. Dagli Assoluti FPI nei 57 kg ai 60 kg da pro.
               </p>
             </div>
 
@@ -1348,12 +1340,10 @@
       <section class="chapter-section" id="record">
         <div class="chapter-header">
           <div>
-            <div class="chapter-tag">CHAPTER 04 // RECORD</div>
             <h2 data-i18n="recTitle">Storico Match</h2>
-            <p data-i18n="recSub">Risultati ufficiali Pro / Elite FPI, BoxeRingWeb, 2Out.it e BoxRec.</p>
           </div>
           <div class="filter-row">
-            <button class="f-btn active" onclick="filterBouts('all', this)" data-i18n="tAll">Tutti (11)</button>
+            <button class="f-btn active" onclick="filterBouts('all', this)" data-i18n="tAll">Tutti (13)</button>
             <button class="f-btn" onclick="filterBouts('win', this)" data-i18n="tWin">Vittorie &amp; Pari (5)</button>
             <button class="f-btn" onclick="filterBouts('nat', this)" data-i18n="tNat">Assoluti FPI</button>
           </div>
@@ -1378,8 +1368,7 @@
       <section class="chapter-section" id="contact">
         <div class="chapter-header">
           <div>
-            <div class="chapter-tag">CHAPTER 05 // PARTNERS &amp; GYMS</div>
-            <h2 data-i18n="partLbl">Palestre, Federazione &amp; Partners</h2>
+            <h2 data-i18n="partLbl">Partners</h2>
           </div>
         </div>
 
@@ -1433,9 +1422,10 @@
         <a href="#profile" onclick="scrollToChapter(event, 'profile')">Profilo</a>
         <a href="#record" onclick="scrollToChapter(event, 'record')">Fight Record</a>
         <a href="mailto:info@martamerzmasini.it">Matchmaking &amp; Press</a>
-        <a href="../game/index.html">Play the Game</a>
+        <a href="../game/index.html">Play the game</a>
       </div>
     </footer>
+    </div>
   </div>
 
   <script>
@@ -1537,49 +1527,143 @@
       } catch (_) {}
     }
 
-    // Optional uploaded MP3/WAV only — no built-in synth track
-    let customTrackPlaying = false;
+    // Background music: her walkout track, quiet, starts when the visitor enters the ring.
+    // One small button to stop it (remembered), a hidden "+" to load another track.
+    let customTrackPlaying = false, musicFade = 0, musicWasOn = false;
+    const MUSIC_VOL = 0.32;
+    const musicEl = () => document.getElementById('customAudioEl');
+    function musicUI(on) {
+      customTrackPlaying = on;
+      const b = document.getElementById('playTrackBtn');
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', on ? 'Ferma la musica' : 'Avvia la musica');
+    }
+    function musicTo(v, done) {
+      const el = musicEl(); cancelAnimationFrame(musicFade);
+      const v0 = el.volume, t0 = performance.now(), d = v > v0 ? 1600 : 400;
+      const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / d)); el.volume = v0 + (v - v0) * k; if (k < 1) musicFade = requestAnimationFrame(step); else if (done) done(); };
+      musicFade = requestAnimationFrame(step);
+    }
+    function musicPlay() {
+      const el = musicEl(); el.volume = 0;
+      el.play().then(() => { musicUI(true); musicTo(MUSIC_VOL); }).catch(() => musicUI(false));
+    }
+    function musicStop() { musicUI(false); musicTo(0, () => musicEl().pause()); }
+    function toggleCustomAudio() {
+      if (customTrackPlaying) { musicStop(); try { localStorage.setItem('merz-music', 'off'); } catch (_) {} }
+      else { musicPlay(); try { localStorage.removeItem('merz-music'); } catch (_) {} }
+    }
     function loadCustomTrack(input) {
       const file = input.files && input.files[0];
       if (!file) return;
-      const audioEl = document.getElementById('customAudioEl');
-      audioEl.src = URL.createObjectURL(file);
-      audioEl.volume = 0.9;
-      document.getElementById('trackName').textContent = file.name.replace(/\.[^/.]+$/, '').toUpperCase();
-      audioEl.play().then(() => {
-        customTrackPlaying = true;
-        document.getElementById('playTrackBtn').innerHTML = 'PAUSE &#10074;&#10074;';
-      }).catch(() => {});
+      musicEl().src = URL.createObjectURL(file);
+      document.getElementById('playTrackBtn').title = file.name.replace(/\.[^/.]+$/, '');
+      musicPlay();
       input.value = '';
     }
-
-    function toggleCustomAudio() {
-      const audioEl = document.getElementById('customAudioEl');
-      if (!audioEl.src) {
-        document.getElementById('audioUpload').click();
-        return;
-      }
-      if (!customTrackPlaying) {
-        audioEl.play().then(() => {
-          customTrackPlaying = true;
-          document.getElementById('playTrackBtn').innerHTML = 'PAUSE &#10074;&#10074;';
-        }).catch(() => {});
-      } else {
-        audioEl.pause();
-        customTrackPlaying = false;
-        document.getElementById('playTrackBtn').innerHTML = 'PLAY &#9654;';
-      }
+    function musicAutostart() {
+      let off = false; try { off = localStorage.getItem('merz-music') === 'off'; } catch (_) {}
+      if (!off) musicPlay();
     }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { musicWasOn = customTrackPlaying; if (musicWasOn) { musicEl().pause(); musicUI(false); } }
+      else if (musicWasOn) { musicWasOn = false; musicPlay(); }
+    });
+
+    // ------------------------------------------------------------------
+    // SOFT LETTERS: outlines that dent when hit and spring back.
+    // Used by the gate logo and by the name in the hero. 1 unit = 1% of letter height.
+    // ------------------------------------------------------------------
+    const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const softPoly = (flat) => {
+      const o = [], n = flat.length / 2;
+      for (let i = 0; i < n; i++) {
+        const ax = flat[i * 2], ay = flat[i * 2 + 1], j = (i + 1) % n, bx = flat[j * 2], by = flat[j * 2 + 1];
+        const k = Math.max(1, Math.floor(Math.hypot(bx - ax, by - ay) / 4));
+        for (let t = 0; t < k; t++) o.push({ x: ax + (bx - ax) * t / k, y: ay + (by - ay) * t / k, dx: 0, dy: 0, vx: 0, vy: 0 });
+      }
+      return o;
+    };
+    const softLetter = (w, polys, extra) => Object.assign({ w, polys: polys.map(softPoly), x: 0, y: 0, rot: 0, sc: 1, vx: 0, vy: 0, vr: 0, vs: 0, ox: 0, oy: 0, on: true }, extra);
+    function softHit(l, hx, hy, pow, dx, dy) {
+      for (const q of l.polys) for (const a of q) {
+        const ex = a.x + a.dx - hx, ey = a.y + a.dy - hy, d = Math.hypot(ex, ey) || 1, k = Math.exp(-d * d / 800) * pow;
+        a.vx += (ex / d * 0.7 + dx * 0.6) * k;
+        a.vy += (ey / d * 0.7 + dy * 0.6) * k;
+      }
+      l.vx += dx * pow * 0.2; l.vy += dy * pow * 0.2; l.vs -= 0.004 * pow;
+      l.vr += (hx - l.w / 2) * 0.0005 * pow * (dy < 0 ? -1 : 1);
+    }
+    function softStep(l) {
+      let e = 0;
+      l.vx += -l.x * 0.16 - l.vx * 0.28; l.vy += -l.y * 0.16 - l.vy * 0.28;
+      l.vr += -l.rot * 0.18 - l.vr * 0.28; l.vs += (1 - l.sc) * 0.2 - l.vs * 0.32;
+      l.x += l.vx; l.y += l.vy; l.rot += l.vr; l.sc += l.vs;
+      e += Math.abs(l.vx) + Math.abs(l.vy) + Math.abs(l.vr) * 40 + Math.abs(l.vs) * 40 + Math.abs(l.x) + Math.abs(l.y);
+      for (const q of l.polys) {
+        const n = q.length;
+        for (let i = 0; i < n; i++) {
+          const a = q[i], b = q[(i + 1) % n], c = q[(i + n - 1) % n];
+          a.vx += -a.dx * 0.085 - a.vx * 0.135 + (b.dx + c.dx - 2 * a.dx) * 0.2;
+          a.vy += -a.dy * 0.085 - a.vy * 0.135 + (b.dy + c.dy - 2 * a.dy) * 0.2;
+        }
+        for (const a of q) { a.dx += a.vx; a.dy += a.vy; e += (Math.abs(a.vx) + Math.abs(a.vy)) * 0.05; }
+      }
+      return e;
+    }
+    function softPlace(g, l, S) {
+      g.translate(l.ox + (l.w / 2 + l.x) * S, l.oy + (50 + l.y) * S);
+      g.rotate(l.rot); g.scale(S * l.sc, S * l.sc); g.translate(-l.w / 2, -50);
+    }
+    function softPath(g, l, off, warp) {
+      g.beginPath();
+      l.polys.forEach((q, qi) => {
+        q.forEach((a, i) => {
+          let p = [a.x + a.dx, a.y + a.dy];
+          if (warp) p = warp(qi, a, p);
+          i ? g.lineTo(p[0] + off, p[1] + off) : g.moveTo(p[0] + off, p[1] + off);
+        });
+        g.closePath();
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // GATE: three ropes, her mark between them. ENTER RING: the bell, the ropes part, the mark goes to the header.
+    // ------------------------------------------------------------------
+    const gate = document.getElementById('bellGate'), gateMark = document.getElementById('gateMark');
+    function gateClose() {
+      gate.classList.add('gone');
+      document.getElementById('brandMark').style.visibility = '';
+    }
+
+    const setHeaderOffset = () => document.documentElement.style.setProperty('--header-offset', document.getElementById('stickyChrome').offsetHeight + 'px');
+    setHeaderOffset();
+    addEventListener('resize', setHeaderOffset);
 
     let ringEntered = false;
-    function enterRingWithBell() {
+    function enterRingWithBell(silent) {
       if (ringEntered) return;
       ringEntered = true;
+      document.body.classList.remove('gated');
+      try { sessionStorage.setItem('merz-in', '1'); } catch (_) {}
+      if (silent === true) { gateClose(); return; }
       playBoxingBell();
-      document.getElementById('bellGate').classList.add('dismissed');
-      document.body.classList.add('glitch-snap');
-      setTimeout(() => document.body.classList.remove('glitch-snap'), 400);
+      setTimeout(musicAutostart, 900);
+      if (CALM) { gateClose(); return; }
+      const a = gateMark.getBoundingClientRect(), b = document.getElementById('brandMark').getBoundingClientRect();
+      gateMark.classList.add('flying');
+      gateMark.style.transform = 'translate(-50%, -50%)';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        gateMark.style.transform = `translate(calc(-50% + ${(b.left + b.width / 2) - (a.left + a.width / 2)}px), calc(-50% + ${(b.top + b.height / 2) - (a.top + a.height / 2)}px)) scale(${b.width / a.width})`;
+      }));
+      gate.classList.add('lifting');
+      setTimeout(gateClose, 1000);
     }
+    // Coming back from the game, or already seen this visit: straight to the page.
+    let gateSeen = false; try { gateSeen = sessionStorage.getItem('merz-in') === '1'; } catch (_) {}
+    if (/\/game\//.test(document.referrer)) enterRingWithBell(true);
+    else document.getElementById('brandMark').style.visibility = 'hidden';
 
     window.addEventListener('keydown', (e) => {
       if (!ringEntered && (e.key === 'Enter' || e.code === 'Space')) {
@@ -1588,10 +1672,12 @@
       }
     });
 
+    let jumpUntil = 0;
     function scrollToChapter(e, id) {
       if (e) e.preventDefault();
       const target = document.getElementById(id);
       if (!target) return;
+      jumpUntil = Date.now() + 1200; // menu jumps pass the hero without triggering the punch
       const chromeH = document.getElementById('stickyChrome').offsetHeight;
       const topPos = id === 'top'
         ? 0
@@ -1602,18 +1688,6 @@
     // Scroll-driven depth & chapter takeover
     const chapterLinks = document.querySelectorAll('#chapterNav a');
     const chapterIds = ['top', 'shows', 'profile', 'record', 'contact'];
-    const observedSections = document.querySelectorAll('.chapter-section');
-
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    observedSections.forEach(sec => sectionObserver.observe(sec));
-
     function updateScrollTakeover() {
       const hero = document.getElementById('top');
       const heroH = hero ? hero.offsetHeight : 600;
@@ -1666,10 +1740,10 @@
       const el = document.getElementById('liveTimecode');
       if (el) {
         if (isRest) {
-          el.textContent = `CORNER BREAK · R${roundNum} · ${mm}:${ss}`;
+          el.textContent = `REST ${mm}:${ss}`;
           el.style.opacity = '0.6';
         } else {
-          el.textContent = `ROUND ${roundNum} · ${mm}:${ss} · 60 KG LIGHTWEIGHT`;
+          el.textContent = `ROUND ${roundNum} ${mm}:${ss}`;
           el.style.opacity = '1';
         }
       }
@@ -1683,10 +1757,6 @@
       if (!bellPlayed && (cyclePos === 0 || cyclePos === ROUND_SECS)) {
         playBell();
         bellPlayed = true;
-        // Switch corner on rest
-        if (isRest) {
-          switchCorner(roundNum % 2 === 0 ? 'blue' : 'red');
-        }
       }
       // Reset bell flag after 2 seconds
       if (cyclePos > 2 && cyclePos < ROUND_SECS && bellPlayed) bellPlayed = false;
@@ -1696,60 +1766,27 @@
     function switchCorner(side) {
       const isBlue = side === 'blue';
       document.body.classList.toggle('corner-blue', isBlue);
-      document.getElementById('cRed').classList.toggle('is-red', !isBlue);
-      document.getElementById('cBlue').classList.toggle('is-blue', isBlue);
       document.getElementById('cornerTag').textContent = isBlue
-        ? 'BLUE CORNER // B-SIDE'
-        : 'RED CORNER // A-SIDE';
+        ? 'BLUE CORNER'
+        : 'RED CORNER';
     }
 
-    const EYE_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
-
+    // First photo is the big one on Ringside. pos = which part stays in a square crop.
     const EVENT_PHOTOS = [
-      {
-        img: 'assets/event1.png',
-        posterTitle: 'VERDETTO<br><em>SUL RING</em>',
-        capIt: 'Verdetto sul Ring · Marta Masini',
-        descIt: 'Braccio alzato al termine del match ufficiale sul ring.',
-        capEn: 'Hand Raised · Ring Verdict',
-        descEn: 'Official decision in the ring following a high-pace bout.'
-      },
-      {
-        img: 'assets/event2.png',
-        posterTitle: 'SCAMBIO<br><em>CENTRALE</em>',
-        capIt: 'Scambio Centrale · Colpo a Segno',
-        descIt: 'Colpo preciso a centro ring sotto i riflettori.',
-        capEn: 'Center Ring Exchange',
-        descEn: 'Clean strike landing in center ring under arena lights.'
-      },
-      {
-        img: 'assets/event3.png',
-        posterTitle: 'PRESSIONE<br><em>SOTTO MISURA</em>',
-        capIt: 'Pressione Sotto Misura',
-        descIt: 'Scambio serrato a distanza ravvicinata tra le corde.',
-        capEn: 'Close-Range Pressure',
-        descEn: 'Tight inside exchange along the ropes.'
-      },
-      {
-        img: 'assets/event4.png',
-        posterTitle: 'DIRETTO<br><em>IN USCITA</em>',
-        capIt: 'Diretto in Uscita · Boccadasse BC',
-        descIt: 'Diretto lanciato con tempismo e gambe attive.',
-        capEn: 'Sharp Straight Punch',
-        descEn: 'Crisp straight punch delivered with active footwork.'
-      },
-      {
-        img: 'assets/event5.png',
-        posterTitle: '<em>MERZ</em><br>IN AZIONE',
-        capIt: 'MERZ · Azione sul Ring',
-        descIt: 'Fase d’attacco e pressione costante sul ring.',
-        capEn: 'MERZ · Ring Action',
-        descEn: 'Forward offense and steady pressure in the ring.'
-      }
+      { img: 'assets/diretto.jpg',   pos: '84% 50%', tile: '50% 50%', alt: 'Marta Masini e Mariana Hysolli, Aosta 2026' },
+      { img: 'assets/verdetto.jpg',  pos: '50% 12%', tile: '50% 21%', alt: 'Marta Masini vince ad Aosta, settembre 2026' },
+      { img: 'assets/pressione.jpg', pos: '46% 50%', tile: '50% 30%', alt: 'Marta Masini sul ring di Aosta' },
+      { img: 'assets/conquista.jpg', pos: '50% 30%', tile: '50% 52%', alt: 'Marta Masini conquista il match' }
     ];
 
+    // Shown over the big Ringside photo. Change this after every fight.
+    const LATEST = {
+      it: ['<em>Vince</em> contro<br>Mariana Hysolli', 'Aosta, 12 settembre 2026'],
+      en: ['<em>Beat</em><br>Mariana Hysolli', 'Aosta, 12 September 2026']
+    };
+
     let currentLang = 'it';
-    let currentEventPhotoIdx = 0;
+    let currentEventPhotoIdx = 1;
     let activeLbIndex = 0;
 
     function selectEventPhoto(idx) {
@@ -1757,11 +1794,11 @@
       const item = EVENT_PHOTOS[idx];
       const stageImg = document.getElementById('eventStageImg');
       const capLabel = document.getElementById('eventCaptionLabel');
-      const capText = currentLang === 'it' ? item.capIt : item.capEn;
       stageImg.style.opacity = '1';
       stageImg.src = item.img;
-      stageImg.alt = capText;
-      capLabel.textContent = `0${idx + 1} / 0${EVENT_PHOTOS.length} · ${capText.toUpperCase()}`;
+      stageImg.style.objectPosition = item.pos;
+      stageImg.alt = item.alt;
+      capLabel.textContent = `0${idx + 1} / 0${EVENT_PHOTOS.length}`;
 
       document.querySelectorAll('.event-thumb-btn').forEach((btn, bIdx) => {
         btn.classList.toggle('is-active', bIdx === idx);
@@ -1771,10 +1808,10 @@
     function renderEventThumbs() {
       const bar = document.getElementById('eventThumbsBar');
       bar.innerHTML = EVENT_PHOTOS.map((p, idx) => {
-        const label = currentLang === 'it' ? p.capIt : p.capEn;
+        const label = p.alt;
         return `
-          <button type="button" class="event-thumb-btn ${idx === currentEventPhotoIdx ? 'is-active' : ''}" onclick="selectEventPhoto(${idx})" title="${label}">
-            <img src="${p.img}" alt="${label}" onerror="this.style.opacity='0.15';" />
+          <button type="button" class="event-thumb-btn ${idx === currentEventPhotoIdx ? 'is-active' : ''}" onclick="selectEventPhoto(${idx})">
+            <img src="${p.img}" alt="${label}" style="object-position:${p.pos}" onerror="this.style.opacity='0.15';" />
           </button>
         `;
       }).join('');
@@ -1783,21 +1820,11 @@
 
     function renderDaznShows() {
       const grid = document.getElementById('daznShowsGrid');
-      grid.innerHTML = EVENT_PHOTOS.map((card, idx) => {
-        const cap = currentLang === 'it' ? card.capIt : card.capEn;
-        return `
-          <div class="show-card-wrap" onclick="openLightbox(${idx})">
-            <div class="show-poster">
-              <img src="${card.img}" alt="${cap}" onerror="this.style.opacity='0.15';" />
-              <span class="eye-badge" aria-hidden="true">${EYE_SVG}</span>
-              <div class="show-poster-overlay">
-                <h3>${card.posterTitle}</h3>
-              </div>
-            </div>
-            <div class="show-caption">${cap}</div>
-          </div>
-        `;
-      }).join('');
+      grid.innerHTML = EVENT_PHOTOS.map((p, idx) => `
+        <button type="button" class="show-shot" onclick="openLightbox(${idx})">
+          <img src="${p.img}" alt="${p.alt}" style="object-position:${p.tile}" />
+          ${idx ? '' : `<span class="show-text"><b>${LATEST[currentLang][0]}</b><span>${LATEST[currentLang][1]}</span></span>`}
+        </button>`).join('');
     }
 
     renderEventThumbs();
@@ -1806,6 +1833,15 @@
     function openLightbox(idx) {
       activeLbIndex = idx;
       updateLightbox();
+      document.getElementById('focusLightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openPoster(e) {
+      if (e) e.preventDefault();
+      document.getElementById('lbCounter').textContent = '13.12.2026';
+      document.getElementById('lbFrame').classList.add('poster');
+      document.getElementById('lbFrame').innerHTML = '<img src="assets/albisola.jpg" alt="Italia vs Francia, Albisola, 13 dicembre 2026" />';
       document.getElementById('focusLightbox').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1822,12 +1858,9 @@
 
     function updateLightbox() {
       const item = EVENT_PHOTOS[activeLbIndex];
-      const cap = currentLang === 'it' ? item.capIt : item.capEn;
-      const desc = currentLang === 'it' ? item.descIt : item.descEn;
+      document.getElementById('lbFrame').classList.remove('poster');
       document.getElementById('lbCounter').textContent = `0${activeLbIndex + 1} / 0${EVENT_PHOTOS.length}`;
-      document.getElementById('lbTitle').textContent = cap;
-      document.getElementById('lbDesc').textContent = desc;
-      document.getElementById('lbFrame').innerHTML = `<img src="${item.img}" alt="${cap}" onerror="this.style.opacity='0.15';" />`;
+      document.getElementById('lbFrame').innerHTML = `<img src="${item.img}" alt="${item.alt}" onerror="this.style.opacity='0.15';" />`;
     }
 
     window.addEventListener('keydown', (e) => {
@@ -1837,7 +1870,7 @@
       if (e.key === 'ArrowLeft') stepLightbox(-1);
     });
 
-    // Glass cracks + auto-clean timer
+    // Glass crack on the third hit of a combo. It cleans itself.
     const crackCanvas = document.getElementById('crackCanvas');
     const cctx = crackCanvas.getContext('2d');
     let comboChain = 0;
@@ -1846,61 +1879,77 @@
     let autoCleanFadeTimer = null;
 
     function resizeCrackCanvas() {
-      const prev = cctx.getImageData(0, 0, crackCanvas.width || 1, crackCanvas.height || 1);
-      crackCanvas.width = window.innerWidth;
-      crackCanvas.height = window.innerHeight;
-      try { cctx.putImageData(prev, 0, 0); } catch (_) {}
+      const d = Math.min(2, devicePixelRatio || 1);
+      crackCanvas.width = window.innerWidth * d;
+      crackCanvas.height = window.innerHeight * d;
+      cctx.setTransform(d, 0, 0, d, 0, 0);
     }
     window.addEventListener('resize', resizeCrackCanvas);
     resizeCrackCanvas();
 
-    function drawCompactCrack(cx, cy, scale = 1) {
-      const rays = 8 + Math.floor(Math.random() * 5);
-      const maxR = (38 + Math.random() * 24) * scale;
-      const rings = [maxR * 0.34, maxR * 0.72];
-      const angles = [];
-
-      cctx.save();
-      cctx.lineCap = 'round';
-      cctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-      cctx.beginPath();
-      cctx.arc(cx, cy, 2.6 * scale, 0, Math.PI * 2);
-      cctx.fill();
-
-      for (let i = 0; i < rays; i++) {
-        const a = (Math.PI * 2 * i) / rays + (Math.random() - 0.5) * 0.35;
-        angles.push(a);
-        const len = maxR * (0.65 + Math.random() * 0.45);
-        let px = cx, py = cy;
-        cctx.beginPath();
-        cctx.moveTo(px, py);
-        for (let s = 1; s <= 4; s++) {
-          const d = (len / 4) * s;
-          const jit = (Math.random() - 0.5) * 5.5 * scale;
-          px = cx + Math.cos(a) * d - Math.sin(a) * jit;
-          py = cy + Math.sin(a) * d + Math.cos(a) * jit;
-          cctx.lineTo(px, py);
+    // Broken glass. Pieces near the impact show the picture behind them slightly shifted,
+    // edges are a dark line beside a bright one, and the break gets finer towards the centre.
+    function drawGlass(g, cx, cy, R, behind, keepClear) {
+      const rnd = (a, b) => a + Math.random() * (b - a), n = Math.floor(rnd(12, 16)), rad = [0.05, 0.13, 0.26, 0.44, 0.7, 1.05];
+      const ang = []; let t = rnd(0, 6.28);
+      for (let i = 0; i < n; i++) { ang.push(t); t += 6.283 / n * rnd(0.55, 1.45); }
+      const total = t - ang[0]; for (let i = 0; i < n; i++) ang[i] = ang[0] + (ang[i] - ang[0]) * 6.283 / total;
+      const reach = ang.map(() => Math.random() < 0.3 ? 5 : Math.random() < 0.6 ? 4 : 3);
+      const P = ang.map(a => { let w = 0; return rad.map(q => { w += rnd(-0.07, 0.07); const d = q * R * rnd(0.8, 1.22); return [cx + Math.cos(a + w) * d, cy + Math.sin(a + w) * d]; }); });
+      const ring = ang.map(() => rad.map((_, j) => Math.random() < [1, 1, 0.85, 0.6, 0.3, 0][j]));
+      const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+      const bend = (a, b, k) => { const m = mix(a, b, rnd(0.35, 0.65)), L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [m[0] + (b[1] - a[1]) / L * L * k, m[1] - (b[0] - a[0]) / L * L * k]; };
+      const path = pts => { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); };
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      // pieces
+      for (let i = 0; i < n; i++) {
+        const k = (i + 1) % n;
+        for (let j = 0; j < 4; j++) {
+          if (j + 1 > Math.min(reach[i], reach[k]) || (j > 1 && !ring[i][j + 1])) continue;
+          let quads = [[P[i][j], P[i][j + 1], P[k][j + 1], P[k][j]]];
+          if (Math.random() < 0.5) { const q = quads[0]; quads = [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]; }
+          for (const q of quads) {
+            const mx = q.reduce((a, b) => a + b[0], 0) / q.length, my = q.reduce((a, b) => a + b[1], 0) / q.length;
+            const hidden = keepClear && keepClear.some(b => q.some(v => v[0] > b.l && v[0] < b.r && v[1] > b.t && v[1] < b.b));
+            if (behind && j < 4 && !hidden) {
+              const m = (1.15 - j * 0.2) * R * 0.045, dx = rnd(-m, m), dy = rnd(-m, m);
+              g.save(); path(q); g.closePath(); g.clip(); behind(g, dx, dy); g.restore();
+            }
+            const a = rnd(0, 6.28), L = R * rad[j + 1] * 0.6, lit = Math.random() < 0.45, f = (1 - j * 0.17) * rnd(0.3, 1);
+            const gr = g.createLinearGradient(mx - Math.cos(a) * L, my - Math.sin(a) * L, mx + Math.cos(a) * L, my + Math.sin(a) * L);
+            gr.addColorStop(0, lit ? `rgba(255,255,255,${0.42 * f})` : `rgba(0,0,0,${0.5 * f})`); gr.addColorStop(1, lit ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.06)');
+            path(q); g.closePath(); g.fillStyle = gr; g.fill();
+          }
         }
-        cctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-        cctx.lineWidth = 1.35;
-        cctx.stroke();
       }
-
-      rings.forEach(rad => {
-        cctx.beginPath();
-        for (let i = 0; i <= angles.length; i++) {
-          const a = angles[i % angles.length];
-          const rJ = rad * (0.85 + Math.random() * 0.3);
-          const wx = cx + Math.cos(a) * rJ;
-          const wy = cy + Math.sin(a) * rJ;
-          if (i === 0) cctx.moveTo(wx, wy);
-          else cctx.lineTo(wx, wy);
+      // edges
+      const edge = (a, b, w0, w1) => {
+        const m = bend(a, b, rnd(-0.05, 0.05)), nx = b[1] - a[1], ny = a[0] - b[0], len = Math.hypot(nx, ny) || 1, face = Math.abs((nx * -0.6 + ny * -0.8) / len);
+        const bar = (o, w) => { g.beginPath(); const ux = nx / len, uy = ny / len, wm = (w0 + w1) / 2; g.moveTo(a[0] + ux * w0 * w + o, a[1] + uy * w0 * w + o); g.lineTo(m[0] + ux * wm * w + o, m[1] + uy * wm * w + o); g.lineTo(b[0] + ux * w1 * w + o, b[1] + uy * w1 * w + o); g.lineTo(b[0] - ux * w1 * w + o, b[1] - uy * w1 * w + o); g.lineTo(m[0] - ux * wm * w + o, m[1] - uy * wm * w + o); g.lineTo(a[0] - ux * w0 * w + o, a[1] - uy * w0 * w + o); g.closePath(); g.fill(); };
+        g.fillStyle = 'rgba(0,0,0,0.55)'; bar(1.1, 1);
+        g.fillStyle = `rgba(255,255,255,${0.3 + 0.65 * face})`; bar(0, 0.62);
+      };
+      const W = j => Math.max(0.28, 1.5 - j * 0.26) * Math.max(0.8, R / 170);
+      for (let i = 0; i < n; i++) {
+        const k = (i + 1) % n;
+        for (let j = 0; j < reach[i]; j++) {
+          edge(P[i][j], P[i][j + 1], W(j), j + 1 === reach[i] ? 0.08 : W(j + 1));
+          if (j > 1 && Math.random() < 0.4) { // hairline branching off
+            const a0 = Math.atan2(P[i][j + 1][1] - P[i][j][1], P[i][j + 1][0] - P[i][j][0]) + (Math.random() < 0.5 ? 1 : -1) * rnd(0.35, 0.7), s0 = mix(P[i][j], P[i][j + 1], rnd(0.2, 0.7)), L = R * rnd(0.08, 0.24);
+            edge(s0, [s0[0] + Math.cos(a0) * L, s0[1] + Math.sin(a0) * L], 0.42, 0.08);
+          }
         }
-        cctx.strokeStyle = 'rgba(250, 204, 21, 0.55)';
-        cctx.lineWidth = 1;
-        cctx.stroke();
-      });
-      cctx.restore();
+        for (let j = 0; j < 5; j++) if (ring[i][j] && j <= Math.min(reach[i], reach[k])) edge(P[i][j], P[k][j], W(j) * 0.7, W(j) * 0.6);
+      }
+      // crushed centre
+      for (let i = 0; i < 70; i++) {
+        const a = rnd(0, 6.28), d = R * 0.15 * Math.pow(Math.random(), 0.8), x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d, z = R * rnd(0.006, 0.026);
+        path([[x + rnd(-z, z), y + rnd(-z, z)], [x + rnd(-z, z), y + rnd(-z, z)], [x + rnd(-z, z), y + rnd(-z, z)]]); g.closePath();
+        g.fillStyle = Math.random() < 0.3 ? `rgba(0,0,0,${rnd(0.2, 0.6)})` : `rgba(255,255,255,${rnd(0.15, 0.85)})`; g.fill();
+      }
+      const c = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.17); c.addColorStop(0, 'rgba(255,255,255,0.5)'); c.addColorStop(0.5, 'rgba(255,255,255,0.16)'); c.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = c; g.beginPath(); g.arc(cx, cy, R * 0.17, 0, 7); g.fill();
+      g.restore();
     }
 
     function wipeCracks() {
@@ -1908,11 +1957,9 @@
       clearTimeout(autoCleanFadeTimer);
       crackCanvas.classList.remove('fading');
       cctx.clearRect(0, 0, crackCanvas.width, crackCanvas.height);
-      comboChain = 0;
-      document.getElementById('wipeGlassBtn').classList.remove('show');
     }
 
-    function scheduleAutoClean() {
+    function scheduleAutoClean(ms = 2200) {
       clearTimeout(autoCleanTimer);
       clearTimeout(autoCleanFadeTimer);
       crackCanvas.classList.remove('fading');
@@ -1921,166 +1968,623 @@
         autoCleanFadeTimer = setTimeout(() => {
           wipeCracks();
         }, 560);
-      }, 6500);
+      }, ms);
     }
 
-    const COUNTER_TELEMETRY = [
-      { label: 'SEQUENCE // 01', val: '<em>LEFT JAB</em> · HIGH TEMPO' },
-      { label: 'SEQUENCE // 02', val: '<em>STRAIGHT RIGHT</em> · 2-HIT' },
-      { label: 'SEQUENCE // 03', val: '<em>LEFT HOOK</em> · HEAVY IMPACT' }
-    ];
+    const HIT_NAMES = { it: ['Jab', 'Diretto', 'Gancio'], en: ['Jab', 'Cross', 'Hook'] };
 
-    const fighterHeadlineEl = document.getElementById('fighterHeadline');
-    const heroBannerEl = document.querySelector('.hero-banner');
-    if (fighterHeadlineEl && heroBannerEl) {
-      fighterHeadlineEl.addEventListener('mouseenter', () => heroBannerEl.classList.add('name-hover'));
-      fighterHeadlineEl.addEventListener('mouseleave', () => heroBannerEl.classList.remove('name-hover'));
-    }
-
-    const charPhysics = [];
-    document.querySelectorAll('.word-letters').forEach(wrap => {
-      const text = wrap.getAttribute('data-word');
-      const isMerz = wrap.getAttribute('data-counter') === 'true';
-
-      [...text].forEach(ch => {
-        if (ch === ' ') {
-          wrap.appendChild(document.createTextNode('\u00A0'));
-          return;
-        }
-        const span = document.createElement('span');
-        span.className = 'punch-char';
-        span.textContent = ch;
-        const state = { el: span, x: 0, y: 0, rot: 0, scale: 1, vx: 0, vy: 0, vrot: 0, vscale: 0 };
-        charPhysics.push(state);
-
-        span.addEventListener('click', () => {
-          const slipDir = Math.random() > 0.5 ? 1 : -1;
-          state.vx += slipDir * 14;
-          state.vy += -4;
-          state.vrot += slipDir * 14;
-          state.vscale = -0.22;
-          playGloveThud(185, 0.08);
-
-          if (isMerz) lungeLetterAtLens(state);
-        });
-        wrap.appendChild(span);
+    // ------------------------------------------------------------------
+    // THE NAME: click or tap a letter. Jab, cross, hook. Hit MERZ and she hits back.
+    // ------------------------------------------------------------------
+    const OSWALD = {"M":[86.9,[[7.0,100.0,8.8,0.0,32.5,0.0,43.5,58.1,55.3,0.0,78.1,0.0,79.9,100.0,64.2,100.0,62.3,33.5,50.7,100.0,36.8,100.0,24.4,33.0,23.0,100.0]]],"A":[68.0,[[2.6,100.0,21.5,0.0,46.7,0.0,65.3,100.0,44.9,100.0,41.6,78.9,26.9,78.9,23.5,100.0],[28.9,65.7,39.5,65.7,34.2,26.7]]],"R":[74.1,[[7.4,100.0,7.4,0.0,34.9,0.0,39.8,0.1,44.4,0.6,48.6,1.2,52.5,2.2,56.0,3.6,59.1,5.3,61.7,7.5,64.0,10.2,65.8,13.4,67.1,17.1,67.9,21.5,68.1,26.4,68.1,29.4,67.9,32.3,67.6,34.9,67.2,37.4,66.6,39.7,65.8,41.9,64.7,43.9,63.5,45.7,62.0,47.4,60.3,49.0,58.3,50.4,55.9,51.6,69.6,100.0,46.8,100.0,35.8,55.2,29.5,55.2,29.5,100.0],[29.5,42.5,35.7,42.5,37.9,42.4,39.8,42.1,41.5,41.5,43.0,40.8,44.2,39.9,45.2,38.8,46.0,37.5,46.6,36.0,47.1,34.3,47.4,32.5,47.6,30.5,47.7,28.4,47.5,25.4,47.1,22.7,46.3,20.4,45.3,18.4,43.9,16.8,42.0,15.7,39.6,15.0,36.7,14.8,29.5,14.8]]],"T":[54.9,[[16.4,100.0,16.4,16.4,1.4,16.4,1.4,0.0,53.6,0.0,53.6,16.4,38.6,16.4,38.6,100.0]]],"E":[55.2,[[7.4,100.0,7.4,0.0,52.3,0.0,52.3,15.1,29.5,15.1,29.5,39.9,46.9,39.9,46.9,55.2,29.5,55.2,29.5,85.1,52.6,85.1,52.6,100.0]]],"S":[63.5,[[34.0,101.5,29.5,101.3,25.3,100.6,21.6,99.6,18.3,98.1,15.3,96.3,12.7,93.9,10.6,91.1,8.8,87.8,7.3,84.1,6.3,79.8,5.5,75.1,5.2,69.8,24.1,66.9,24.2,70.0,24.4,72.7,24.8,75.2,25.2,77.3,25.8,79.1,26.5,80.7,27.3,82.0,28.2,83.0,29.2,83.7,30.3,84.3,31.5,84.6,32.8,84.7,34.4,84.5,35.7,84.1,36.7,83.4,37.3,82.3,37.8,81.2,38.1,79.9,38.3,78.7,38.4,77.4,38.2,74.4,37.7,71.7,36.7,69.2,35.4,67.0,33.8,64.8,31.9,62.7,29.8,60.6,27.4,58.4,18.8,50.9,16.0,48.4,13.5,45.7,11.3,42.9,9.2,39.9,7.5,36.7,6.3,33.1,5.6,29.1,5.3,24.8,5.8,18.8,7.2,13.6,9.5,9.1,12.8,5.4,16.9,2.4,21.7,0.3,27.2,-0.9,33.3,-1.4,37.1,-1.2,40.6,-0.7,43.6,0.2,46.2,1.4,48.5,2.8,50.5,4.5,52.2,6.4,53.6,8.5,54.8,10.7,55.8,13.0,56.5,15.3,57.1,17.7,57.5,20.1,57.8,22.5,58.0,24.8,58.1,27.0,39.1,29.4,39.1,27.2,38.9,25.2,38.8,23.4,38.6,21.7,38.3,20.1,37.9,18.8,37.4,17.6,36.8,16.6,36.0,15.8,35.1,15.3,33.9,14.9,32.6,14.8,31.2,15.0,29.9,15.5,28.9,16.3,28.1,17.4,27.5,18.7,27.0,20.0,26.8,21.3,26.7,22.6,26.8,25.2,27.3,27.6,28.2,29.8,29.3,31.7,30.8,33.4,32.4,35.3,34.2,37.1,36.3,39.0,44.6,46.3,47.7,49.2,50.6,52.2,53.2,55.5,55.6,58.9,57.6,62.6,59.0,66.8,59.8,71.3,60.1,76.3,59.9,79.7,59.3,83.0,58.3,86.1,56.9,89.1,55.1,91.8,53.0,94.2,50.6,96.3,47.8,98.1,44.8,99.6,41.4,100.6,37.8,101.3]]],"I":[37.2,[[7.5,100.0,7.5,0.0,29.6,0.0,29.6,100.0]]],"N":[69.3,[[7.4,100.0,7.4,0.0,23.0,0.0,43.5,48.1,43.5,0.0,61.7,0.0,61.7,100.0,46.8,100.0,26.3,48.1,26.3,100.0]]],"Z":[53.5,[[3.6,100.0,3.6,86.7,28.0,14.9,4.7,14.9,4.7,0.0,49.8,0.0,49.8,12.5,24.9,85.1,50.0,85.1,50.0,100.0]]],"\"":[44.4,[[3.1,37.2,3.1,0.0,20.2,0.0,12.2,37.2],[25.8,37.2,25.8,0.0,43.0,0.0,35.1,37.2]]]}; // Oswald Bold outlines, cap height = 100
+    const nameH1 = document.getElementById('fighterHeadline');
+    const ncv = document.getElementById('nameCanvas'), ng = ncv.getContext('2d');
+    const nameBtn = document.getElementById('nameHit');
+    const NAME_LINES = ['MARTA "MERZ"', 'MASINI'];
+    const CAP = 0.81, PADN = 120;
+    const nameLetters = [];
+    NAME_LINES.forEach((txt, line) => {
+      let x = 0, gold = false;
+      [...txt].forEach(ch => {
+        if (ch === ' ') { x += 24; return; }
+        if (ch === '"') gold = true;
+        const [w, polys] = OSWALD[ch];
+        nameLetters.push(softLetter(w, polys, { line, px: x, gold }));
+        x += w + 3;
       });
     });
-
-    function lungeLetterAtLens(letterState) {
-      const now = Date.now();
-      comboChain = (now - lastStrikeTime < 1400) ? comboChain + 1 : 1;
-      lastStrikeTime = now;
-
-      const isPowerCombo = comboChain % 3 === 0;
-
-      setTimeout(() => {
-        letterState.el.classList.add('lunging');
-        letterState.vscale = isPowerCombo ? 1.05 : 0.78;
-        letterState.vy += -5;
-        letterState.vrot += (Math.random() - 0.5) * 18;
-
-        setTimeout(() => {
-          const rect = letterState.el.getBoundingClientRect();
-          const impactX = rect.left + rect.width / 2;
-          const impactY = rect.top + rect.height / 2;
-
-          document.body.classList.remove('cam-jolt');
-          void document.body.offsetWidth;
-          document.body.classList.add('cam-jolt');
-
-          if (isPowerCombo) {
-            document.body.classList.add('glitch-snap');
-            setTimeout(() => document.body.classList.remove('glitch-snap'), 340);
-          }
-
-          playGlassImpact(isPowerCombo);
-          drawCompactCrack(impactX, impactY, isPowerCombo ? 1.95 : 1.05);
-          document.getElementById('wipeGlassBtn').classList.add('show');
-          scheduleAutoClean();
-
-          const telemIdx = isPowerCombo ? 2 : (comboChain % 2 === 0 ? 1 : 0);
-          const item = COUNTER_TELEMETRY[telemIdx];
-          document.getElementById('telemLabel').textContent = item.label;
-          document.getElementById('telemValue').innerHTML = item.val;
-
-          setTimeout(() => letterState.el.classList.remove('lunging'), 190);
-        }, 68);
-      }, 130);
+    let NS = 1, nameLive = false, nameHover = null;
+    function nameSize() {
+      const d = Math.min(2, devicePixelRatio || 1), box = nameH1.parentElement.getBoundingClientRect();
+      const fs = parseFloat(getComputedStyle(nameH1).fontSize), cap = fs * CAP, w = Math.min(innerWidth, 900) + PADN * 2, h = box.height + PADN * 2;
+      NS = cap / 100;
+      ncv.width = w * d; ncv.height = h * d; ncv.style.width = w + 'px'; ncv.style.height = h + 'px';
+      ng.setTransform(d, 0, 0, d, 0, 0);
+      nameLetters.forEach(l => { l.ox = PADN + l.px * NS; l.oy = PADN + l.line * fs + (fs - cap) / 2; });
+      nameDraw();
+    }
+    function nameDraw() {
+      ng.clearRect(0, 0, ncv.width, ncv.height);
+      nameLetters.slice().sort((a, b) => a.sc - b.sc).forEach(l => {
+        ng.save(); softPlace(ng, l, NS);
+        ng.fillStyle = (l.gold !== (l === nameHover)) ? '#facc15' : '#ffffff';
+        softPath(ng, l, 0); ng.fill(); ng.restore();
+      });
+    }
+    let nLast = 0, nAcc = 0, nStop = 0;
+    function nameLoop(t) {
+      nAcc += Math.min(100, t - (nLast || t)); nLast = t;
+      let e = 1;
+      while (nAcc >= 16.66) { nAcc -= 16.66; if (nStop > 0) { nStop--; continue; } e = 0; nameLetters.forEach(l => { e += softStep(l); }); }
+      nameDraw();
+      if (e > 0.12) requestAnimationFrame(nameLoop);
+      else { nameLive = false; nLast = 0; }
+    }
+    function nameAt(ev) {
+      const b = ncv.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+      for (const l of nameLetters) {
+        const lx = (x - l.ox) / NS, ly = (y - l.oy) / NS;
+        if (lx > -2 && lx < l.w + 2 && ly > -10 && ly < 110) return { l, lx, ly };
+      }
+      return null;
+    }
+    // Hit sounds: light, medium, heavy. Same recipes as game/js/audio.js.
+    let hitBus = null;
+    function hitSfx(p) {
+      try {
+        const ctx = getAudio(), now = ctx.currentTime;
+        if (!hitBus) {
+          const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 6;
+          hitBus = ctx.createGain(); hitBus.gain.value = 0.5; hitBus.connect(comp); comp.connect(ctx.destination);
+        }
+        const tone = (type, a, b, ms, v) => {
+          const o = ctx.createOscillator(), g = ctx.createGain(), t = now + ms / 1000;
+          o.type = type; o.frequency.setValueAtTime(a, now); o.frequency.exponentialRampToValueAtTime(b, t);
+          g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(0.001, t);
+          o.connect(g); g.connect(hitBus); o.start(now); o.stop(t);
+        };
+        const noise = (ms, hp, v) => {
+          const n = ctx.sampleRate * ms / 1000 | 0, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+          for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+          const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+          src.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = v;
+          src.connect(f); f.connect(g); g.connect(hitBus); src.start();
+        };
+        if (p === 0) { noise(50, 2500, 0.5); tone('square', 420, 200, 60, 0.22); tone('sine', 130, 50, 90, 0.5); }
+        else if (p === 1) { noise(80, 1800, 0.6); tone('square', 250, 100, 90, 0.28); tone('triangle', 500, 300, 70, 0.2); tone('sine', 100, 40, 130, 0.6); }
+        else { noise(140, 1200, 0.7); tone('sawtooth', 100, 35, 190, 0.4); tone('sine', 60, 24, 280, 0.8); }
+      } catch (_) {}
     }
 
-    function physicsLoop() {
-      for (const c of charPhysics) {
-        const active =
-          Math.abs(c.x) > 0.04 || Math.abs(c.vx) > 0.04 ||
-          Math.abs(c.y) > 0.04 || Math.abs(c.vy) > 0.04 ||
-          Math.abs(c.scale - 1) > 0.005 || Math.abs(c.vscale) > 0.005;
+    // Glove, impact star, sweat, glass and her fist: everything over the hero
+    const hero = document.getElementById('top');
+    const fx = document.getElementById('fxCanvas'), fg = fx.getContext('2d');
+    let fxStars = [], fxSweat = [], fxBits = [], cracks = [], fxOn = false, jolt = 0;
+    // YOUR glove. One glove: it follows the pointer and it is the one that punches.
+    const G = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, a: 0, va: 0, s: 1, vs: 0, hold: 0, ox: 0, oy: 0, show: 0, want: 0, touch: 0, loose: 0 };
+    const gloveSize = () => innerWidth < 640 ? 0.5 : 0.56;
+    // Red or Blue puts the gloves on, in that colour. Press the same one again to take them off.
+    let fight = null;
+    function setFight(side) {
+      fight = fight === side ? null : side;
+      document.body.classList.toggle('no-glove', !fight);
+      if (fight) switchCorner(fight);
+      [['cRed', 'red', 'is-red'], ['cBlue', 'blue', 'is-blue']].forEach(([id, c, cls]) => {
+        const b = document.getElementById(id); b.classList.toggle(cls, fight === c); b.setAttribute('aria-pressed', fight === c);
+      });
+      ['nameHit', 'merzHit'].forEach(id => { document.getElementById(id).tabIndex = fight ? 0 : -1; });
+      if (!fight) {
+        G.want = 0; fxStart(); switchCorner('red');
+        const d = LANG[currentLang]; document.getElementById('telemLabel').textContent = d.rStance; document.getElementById('telemValue').textContent = d.rStanceV;
+      }
+    }
+    ['nameHit', 'merzHit'].forEach(id => { document.getElementById(id).tabIndex = -1; });
+    function gloveTo(ev) {
+      const b = hero.getBoundingClientRect(); G.tx = ev.clientX - b.left; G.ty = ev.clientY - b.top;
+      if (!G.want && G.show < 0.05) { G.x = G.tx; G.y = G.ty; }
+      G.want = 1; fxStart();
+    }
+    if (!CALM) ['nameHit', 'merzHit'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') { G.touch = 0; gloveTo(ev); } });
+      el.addEventListener('pointerleave', () => { G.want = 0; fxStart(); });
+    });
+    addEventListener('scroll', () => { G.want = 0; }, { passive: true });
+    function fxAt(cx, cy, p) {
+      const b = hero.getBoundingClientRect(), x = cx - b.left, y = cy - b.top;
+      if (CALM) return;
+      if (!G.want) { G.touch = 26; G.want = 1; }
+      G.x = G.tx = x; G.y = G.ty = y; G.vx = G.vy = G.va = G.a = 0; G.loose = 0; G.show = 1;
+      G.hold = [3, 5, 8][p]; G.s = 0.78; G.vs = 0; G.ox = G.oy = 0;
+      fxStars.push({ x, y, t: 0, p, a: Math.random() * 6 });
+      for (let i = 0; i < [6, 11, 18][p]; i++) {
+        const a = Math.random() * 6.283, v = 2 + Math.random() * (5 + p * 3);
+        fxSweat.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: 0.8 + Math.random() * (1.4 + p * 0.5), l: 1 });
+      }
+      cracks.forEach(c => { c.life = Math.min(c.life, 10); }); // a new punch clears the old glass
+      jolt = Math.max(jolt, [2, 4, 8][p]);
+      fxStart();
+    }
+    function glove() {
+      if (G.show < 0.02 || document.body.classList.contains('no-glove')) return;
+      const g = fg, k = gloveSize() * G.s;
+      const body = () => { g.beginPath(); g.moveTo(-25, 80); g.bezierCurveTo(-28, 64, -41, 52, -40, 26); g.bezierCurveTo(-39, 4, -20, -7, 2, -7); g.bezierCurveTo(27, -7, 42, 8, 41, 33); g.bezierCurveTo(40, 54, 28, 64, 25, 80); g.closePath(); };
+      g.save(); g.globalAlpha = Math.min(1, G.show); g.translate(G.x + G.ox, G.y + G.oy); g.rotate(-0.38 + G.a); g.scale(k * (G.hold ? 1.12 : 1), k * (G.hold ? 0.9 : 1));
+      g.save(); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 22; g.shadowOffsetX = 8; g.shadowOffsetY = 16;
+      let c = g.createRadialGradient(-14, 14, 4, 2, 34, 62); const blue = fight === 'blue';
+      c.addColorStop(0, blue ? '#6f9bff' : '#ff5a4d'); c.addColorStop(0.4, blue ? '#2457c5' : '#d51c1c'); c.addColorStop(1, blue ? '#0b2366' : '#6d0a0a');
+      g.fillStyle = c; body(); g.fill(); g.restore();
+      g.save(); body(); g.clip();
+      g.strokeStyle = blue ? 'rgba(4,14,60,0.75)' : 'rgba(70,4,4,0.75)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-38, 20); g.bezierCurveTo(-18, 30, 18, 30, 40, 18); g.stroke();
+      g.strokeStyle = blue ? 'rgba(170,195,255,0.28)' : 'rgba(255,170,160,0.28)'; g.beginPath(); g.moveTo(-38, 22.5); g.bezierCurveTo(-18, 32.5, 18, 32.5, 40, 20.5); g.stroke();
+      c = g.createRadialGradient(-14, 6, 0, -14, 6, 22); c.addColorStop(0, 'rgba(255,235,230,0.75)'); c.addColorStop(1, 'rgba(255,235,230,0)'); g.fillStyle = c; g.beginPath(); g.ellipse(-12, 7, 20, 7, -0.25, 0, 7); g.fill();
+      g.restore();
+      c = g.createRadialGradient(-30, 38, 2, -24, 48, 30); c.addColorStop(0, blue ? '#4f7ff0' : '#f24a40'); c.addColorStop(1, blue ? '#102f86' : '#860d0d');
+      g.fillStyle = c; g.strokeStyle = blue ? 'rgba(3,10,60,0.8)' : 'rgba(60,3,3,0.8)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-38, 31); g.bezierCurveTo(-52, 36, -50, 60, -33, 63); g.bezierCurveTo(-16, 65, -5, 54, -9, 44); g.bezierCurveTo(-15, 34, -27, 40, -38, 31); g.fill(); g.stroke();
+      c = g.createLinearGradient(-27, 0, 27, 0); c.addColorStop(0, '#ffffff'); c.addColorStop(0.55, '#e3e3e3'); c.addColorStop(1, '#8d8d8d');
+      g.fillStyle = c; g.beginPath(); g.moveTo(-26, 79); g.lineTo(26, 79); g.lineTo(28, 108); g.quadraticCurveTo(0, 114, -28, 108); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(250,204,21,0.95)'; g.fillRect(-27, 89, 54, 8); g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(-26, 78, 52, 3);
+      g.restore();
+    }
+    function fxStep() {
+      // glove
+      if (G.touch && !--G.touch) G.want = 0;
+      G.show += ((G.want ? 1 : 0) - G.show) * 0.3;
+      if (G.hold > 0) { if (!--G.hold) { G.vs = 0.12; G.ox = 10; G.oy = 16; } }
+      else {
+        if (G.loose > 0) { // knocked away by her
+          G.loose--; G.x += G.vx; G.y += G.vy; G.a += G.va; G.vx *= 0.9; G.vy = G.vy * 0.9 + 0.5; G.va *= 0.94;
+        } else { G.x += (G.tx - G.x) * 0.5; G.y += (G.ty - G.y) * 0.5; G.a += -G.a * 0.25; }
+        G.vs += (1 - G.s) * 0.22 - G.vs * 0.34; G.s += G.vs; G.ox *= 0.8; G.oy *= 0.8;
+      }
+      fxStars.forEach(a => a.t += 0.11); fxStars = fxStars.filter(a => a.t < 1);
+      fxSweat.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.4; p.vx *= 0.97; p.l -= 0.03; }); fxSweat = fxSweat.filter(p => p.l > 0);
+      fxBits.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.55; p.a += p.va; p.l -= 0.016; }); fxBits = fxBits.filter(p => p.l > 0);
+      cracks.forEach(c => c.life--); cracks = cracks.filter(c => c.life > 0);
+      jolt *= 0.78;
+      if (fistT > 0) {
+        fistT++;
+        if (fistT === T_HIT) fistLands();
+        if (fistT > T_END) fistT = 0;
+      }
+    }
+    function fxDraw() {
+      const g = fg; g.clearRect(0, 0, fx.width, fx.height);
+      cracks.forEach(c => { g.globalAlpha = Math.min(1, c.life / 26); g.drawImage(c.img, c.x, c.y, c.w, c.w); }); g.globalAlpha = 1;
+      fxBits.forEach(p => { g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.globalAlpha = Math.min(1, p.l * 2); g.fillStyle = p.c; g.beginPath(); g.moveTo(-p.r, -p.r * 0.4); g.lineTo(p.r, -p.r * 0.7); g.lineTo(p.r * 0.3, p.r); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 0.8; g.stroke(); g.restore(); });
+      fxStars.forEach(s => {
+        const R1 = (24 + s.p * 16) * (0.5 + s.t) * 1.3, n = 9 + s.p * 3;
+        g.save(); g.translate(s.x, s.y); g.rotate(s.a); g.globalAlpha = 1 - s.t * s.t; g.fillStyle = '#fff'; g.beginPath();
+        for (let i = 0; i < n * 2; i++) { const q = i % 2 ? R1 * 0.42 : R1 * (1 + 0.35 * Math.sin(i * 2.3)), a = i * Math.PI / n; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); }
+        g.closePath(); g.arc(0, 0, R1 * s.t * 0.8, 0, 7, true); g.fill('evenodd'); g.restore();
+      });
+      g.fillStyle = '#fff';
+      fxSweat.forEach(p => { g.globalAlpha = Math.min(1, p.l * 1.6); g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); }); g.globalAlpha = 1;
+      glove();
+    }
+    let fLast = 0, fAcc = 0;
+    function fxStart() { if (!fxOn) { fxOn = true; fLast = 0; fAcc = 0; requestAnimationFrame(fxLoop); } }
+    function fxLoop(t) {
+      fAcc += Math.min(60, t - (fLast || t - 17)); fLast = t;
+      while (fAcc >= 16.6) { fAcc -= 16.6; fxStep(); }
+      fxDraw(); placeFist();
+      const gloveMoving = Math.abs(G.want - G.show) > 0.02 || Math.abs(G.tx - G.x) + Math.abs(G.ty - G.y) > 0.4 || G.hold || G.loose || Math.abs(G.vs) > 0.002 || G.touch || Math.abs(G.a) > 0.01;
+      if (gloveMoving || fxStars.length || fxSweat.length || fxBits.length || cracks.length || fistT > 0 || jolt > 0.3) requestAnimationFrame(fxLoop);
+      else { fxOn = false; jolt = 0; placeFist(); }
+    }
 
-        if (active) {
-          c.vx += -c.x * 0.2;
-          c.vy += -c.y * 0.2;
-          c.vrot += -c.rot * 0.2;
-          c.vscale += (1 - c.scale) * 0.24;
-          c.vx *= 0.8; c.vy *= 0.8; c.vrot *= 0.8; c.vscale *= 0.74;
-          c.x += c.vx; c.y += c.vy; c.rot += c.vrot; c.scale += c.vscale;
-          c.el.style.transform = `translate(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px) rotate(${c.rot.toFixed(1)}deg) scale(${c.scale.toFixed(3)})`;
+    // She hits back: hit MERZ, or Marta, and her fist comes to where your glove is and knocks it away.
+    const aim = { x: 0, y: 0 };
+    let fistT = 0, scrollK = 0, fistBox = { x: 0, y: 0, w: 100 };
+    const heroImg = document.getElementById('heroBgImg'), heroCam = document.getElementById('heroCam'), heroOut = document.getElementById('heroOut');
+    // where the fist sits in hero.jpg, as fractions: centre x, centre y, cut-out width, cut-out height
+    const FIST = { cx: 2140 / 2752, cy: 820 / 1536, w: 340 / 2752, h: 280 / 1536 };
+    function measureFist() {
+      const d = Math.min(2, devicePixelRatio || 1), H = hero.offsetHeight, W = hero.offsetWidth;
+      fx.width = W * d; fx.height = H * d; fx.style.width = W + 'px'; fx.style.height = H + 'px'; fg.setTransform(d, 0, 0, d, 0, 0);
+      const bw = heroCam.offsetWidth, bh = heroCam.offsetHeight, k = Math.max(bw / 2752, bh / 1536), iw = 2752 * k, ih = 1536 * k;
+      const [px, py] = getComputedStyle(heroImg).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+      const left = (bw - iw) * px, top = (bh - ih) * py;
+      fistBox = { x: left + FIST.cx * iw, y: top + FIST.cy * ih, w: FIST.w * iw, left, top, iw, ih, bh };
+      rigSize();
+      heroCam.style.transformOrigin = fistBox.x + 'px ' + fistBox.y + 'px';
+    }
+    function placeFist() {
+      const jx = (Math.random() - 0.5) * jolt, jy = (Math.random() - 0.5) * jolt;
+      camK = 1 + scrollK * 0.3;
+      heroCam.style.transform = `translate(${jx.toFixed(1)}px, ${jy.toFixed(1)}px) scale(${camK.toFixed(4)})`;
+      heroOut.style.opacity = Math.max(0, Math.min(1, (scrollK - 0.76) / 0.08)).toFixed(3);
+      rigWake();
+    }
+
+    // ------------------------------------------------------------------
+    // THE PUNCH. The photo is split in three: body, arm, fist. The body turns in behind the shoulder,
+    // the arm reaches, and the fist travels towards the camera, so its size follows 1 / distance.
+    // Frames at 60 fps: load 1-9, drive 10-14, contact 14-16, back to guard by 38.
+    // ------------------------------------------------------------------
+    const T_LOAD = 9, T_HIT = 14, T_HOLD = 16, T_END = 40;
+    let camK = 1, rigOn = false, rigLive = false, rigPhoto = null, rigClock = 0;
+    const bodyCv = document.getElementById('bodyGL'), fistCv = document.getElementById('fistGL');
+    const REACH = () => innerWidth < 640 ? 0.62 : 0.7; // how far towards the lens: size at contact = 1 / (1 - REACH)
+    const ease = (a, b, t) => { const k = Math.max(0, Math.min(1, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+    // where everything is at frame t (fractions allowed: the motion blur asks for in-between moments)
+    function punchPose(t) {
+      let z = 0, load = 0, drive = 0;
+      if (t > 0) {
+        load = ease(0, T_LOAD - 1, t) * (1 - ease(T_LOAD - 1, T_HIT - 1, t));
+        drive = ease(T_LOAD - 2, T_HIT, t) * (1 - ease(T_HOLD, T_END - 8, t)); // hips and shoulder start before the hand
+        if (t <= T_LOAD) z = -0.1 * ease(0, T_LOAD, t);
+        else if (t <= T_HIT) { const k = (t - T_LOAD) / (T_HIT - T_LOAD); z = -0.1 + 1.1 * Math.pow(k, 1.35); }
+        else if (t <= T_HOLD) z = 1 + 0.02 * Math.sin((t - T_HIT) / (T_HOLD - T_HIT) * 3.14);
+        else { const k = Math.min(1, (t - T_HOLD) / (T_END - 6 - T_HOLD)); z = Math.pow(1 - k, 2.6) - 0.05 * Math.sin(k * 3.14) * k; } // snaps back, settles in guard
+      }
+      return { z, load, drive, s: 1 / (1 - REACH() * z) };
+    }
+    // sideways travel towards your glove. Limited, so the big fist always covers where it came from.
+    function punchMove(to) {
+      const lim = fistBox.w * 0.85, dx = to.x - fistBox.x, dy = to.y - fistBox.y, L = Math.hypot(dx, dy) || 1, k = Math.min(1, lim / L);
+      return { dx: dx * k, dy: dy * k * 0.8 };
+    }
+    function rigMake(cv) {
+      const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true });
+      if (!gl) return null;
+      const VS = `#version 300 es
+      in vec2 q; out vec2 uv;
+      uniform vec2 res, org, size, box0, box1, fc, dv; uniform float s, load, drive, t, roll; uniform int mode;
+      vec2 body(vec2 p) {                      // p in photo fractions, returns px
+        vec2 P = org + p * size; float u = size.x;
+        vec2 sh = vec2(.812, .402), hd = vec2(.700, .27), ch = vec2(.715, .56);
+        vec2 a = (p - sh) * vec2(1., size.y / size.x), b = (p - hd) * vec2(1., size.y / size.x), c = (p - ch) * vec2(1., size.y / size.x);
+        float gs = exp(-dot(a, a) / .0075), gh = exp(-dot(b, b) / .0085), gc = exp(-dot(c, c) / .03);
+        float br = sin(t * 1.7);
+        P += u * gs * (vec2(-.0125, .0055) * drive + vec2(.0065, -.0035) * load) + (P - (org + sh * size)) * gs * (.09 * drive - .03 * load);
+        P += u * gh * (vec2(-.0045, .0065) * drive + vec2(.003, -.001) * load + vec2(.0007 * sin(t * .85), .0009 * br));
+        P += u * gc * vec2(-.003 * drive, .0012 * br + .002 * drive);
+        return P;
+      }
+      void main() {
+        vec2 p = mix(box0, box1, q); uv = q; vec2 C = body(fc), P;
+        if (mode == 0) P = body(p);
+        else if (mode == 1) {                  // arm: pinned at the shoulder, follows the hand at the wrist
+          vec2 e = (p - fc) / vec2(.0545, .0715); float w = clamp(1. - (length(e) - 1.) * .95, 0., 1.); w = w * w * (3. - 2. * w);
+          P = body(p); P = C + (P - C) * (1. + (s - 1.) * .5 * w) + dv * w * .8;
+        } else {
+          vec2 o = (p - fc) * size; float c = cos(roll), n = sin(roll); o = vec2(o.x * c - o.y * n, o.x * n + o.y * c);
+          P = C + o * s + dv;
+        }
+        gl_Position = vec4(P / res * 2. - 1., 0., 1.); gl_Position.y *= -1.;
+      }`;
+      const FS = `#version 300 es
+      precision highp float; precision highp int; in vec2 uv; out vec4 o; uniform sampler2D tex; uniform float a, lod, dark, weave; uniform int mode;
+      void main() {
+        vec4 c = mode == 0 ? texture(tex, uv) : textureLod(tex, uv, lod);
+        if (dark > 0.) { o = vec4(0., 0., 0., c.a * dark); return; }
+        if (mode == 2 && weave > 0.) {         // gauze and skin keep a texture when they get close
+          vec3 k = c.rgb / max(c.a, .01); float r = step(k.g * 2., k.r);
+          vec2 g = uv * vec2(340., 280.); float n = fract(sin(dot(floor(g * 2.2), vec2(12.99, 78.23))) * 43758.5) - .5;
+          float th = (sin(g.x * 2.6 + sin(g.y * .22) * 3.) * .5 + sin(g.y * 2.6 + sin(g.x * .2) * 3.) * .5) * r;
+          c.rgb *= 1. + weave * (th * .13 + n * .09);
+        }
+        o = c * a;
+      }`;
+      const pr = gl.createProgram();
+      for (const [ty, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const sh = gl.createShader(ty); gl.shaderSource(sh, src); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(sh)); return null; } gl.attachShader(pr, sh); }
+      gl.bindAttribLocation(pr, 0, 'q'); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); return null; } gl.useProgram(pr);
+      const nx = 64, ny = 40, v = [], ix = [];
+      for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) v.push(i / nx, j / ny);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * (nx + 1) + i; ix.push(k, k + 1, k + nx + 1, k + 1, k + nx + 2, k + nx + 1); }
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+      gl.enable(gl.BLEND);
+      const U = {}, u = n => U[n] || (U[n] = gl.getUniformLocation(pr, n));
+      const tex = img => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return x; };
+      const part = (t, mode, o) => {
+        gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u('mode'), mode); gl.uniform2fv(u('box0'), o.b0); gl.uniform2fv(u('box1'), o.b1);
+        gl.uniform1f(u('s'), o.s); gl.uniform2f(u('dv'), o.dx, o.dy); gl.uniform1f(u('load'), o.load); gl.uniform1f(u('drive'), o.drive); gl.uniform1f(u('roll'), o.roll || 0);
+        gl.uniform1f(u('a'), o.a ?? 1); gl.uniform1f(u('lod'), o.lod || 0); gl.uniform1f(u('dark'), o.dark || 0); gl.uniform1f(u('weave'), o.weave || 0); gl.uniform1f(u('t'), CALM ? 0 : rigClock);
+        gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0);
+      };
+      const view = (w, h, d) => { if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u('res'), w, h); gl.uniform2f(u('org'), fistBox.left, fistBox.top); gl.uniform2f(u('size'), fistBox.iw, fistBox.ih); gl.uniform2f(u('fc'), FIST.cx, FIST.cy); };
+      return { gl, tex, part, view };
+    }
+    const BOX = {
+      body: { b0: [0, 0], b1: [1, 1] },
+      arm: { b0: [2050 / 2752, 560 / 1536], b1: [2380 / 2752, 960 / 1536] },
+      fist: { b0: [1970 / 2752, 680 / 1536], b1: [2310 / 2752, 960 / 1536] }
+    };
+    let rigA = null, rigB = null, tA = {}, tB = {}, fistClean = true;
+    (async () => {
+      try {
+        const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+        const [body, arm, fist] = await Promise.all(['assets/hero-body.jpg', 'assets/arm.webp', 'assets/fist.webp'].map(load));
+        rigA = rigMake(bodyCv); rigB = rigMake(fistCv); if (!rigA || !rigB) return;
+        tA = { body: rigA.tex(body), arm: rigA.tex(arm), fist: rigA.tex(fist) }; tB = { fist: rigB.tex(fist) };
+        rigPhoto = heroImg; rigOn = true; rigSize(); rigWake();
+      } catch (err) { console.warn('punch layer off:', err); rigOn = false; } // no WebGL: the still photo stays
+    })();
+    function rigSize() {
+      if (!rigOn) return;
+      fistCv.style.width = hero.offsetWidth + 'px'; fistCv.style.height = hero.offsetHeight + 'px';
+      rigDraw();
+    }
+    function rigDraw() {
+      if (!rigOn) return;
+      const t = fistT, now = punchPose(t), k = scrollK, d = Math.min(1.5, devicePixelRatio || 1);
+      let { load, drive, s } = now, mv = punchMove(aim), travel = Math.max(0, now.z);
+      const cover = 2.1 * Math.hypot(innerWidth, innerHeight) / fistBox.w;
+      const sc = k > 0.005 ? Math.pow(cover, Math.pow(Math.min(1, k / 0.8), 1.5)) : 1;
+      if (k > 0.005) { drive = Math.max(drive, Math.min(1, k * 1.8)); s = Math.max(s, sc); }
+      const out = t > T_LOAD - 1 || k > 0.02;
+      const at = { load, drive, dx: mv.dx * travel, dy: mv.dy * travel, s }, roll = -0.16 * Math.min(1, Math.max(0, (s - 1) / 1.6));
+      // under the text: body, the shadow of the hand, arm, and the fist while it is at home
+      let g = rigA.gl; rigA.view(heroCam.offsetWidth, heroCam.offsetHeight, d);
+      g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+      rigA.part(tA.body, 0, { ...BOX.body, ...at });
+      if (s > 1.02 && s < 6) rigA.part(tA.fist, 2, { ...BOX.fist, ...at, s: 1 + (s - 1) * 0.55, dx: at.dx * 0.5 - 10 * Math.min(1, s - 1), dy: at.dy * 0.5 + 34 * Math.min(1, s - 1), lod: 5, dark: 0.42 * Math.min(1, s - 1) });
+      rigA.part(tA.arm, 1, { ...BOX.arm, ...at, s: Math.min(s, 3.6) });
+      if (!out) rigA.part(tA.fist, 2, { ...BOX.fist, ...at, roll });
+      // over everything: the fist coming at you, with the blur of a shutter open for most of the frame
+      if (out || !fistClean) {
+        g = rigB.gl; rigB.view(hero.offsetWidth, hero.offsetHeight, Math.min(d, 1.5)); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); fistClean = !out;
+        if (out && k < 0.9) {
+          g.blendFunc(g.ONE, g.ONE);
+          const was = t > 0 ? punchPose(t - 0.8) : now, n = t > 0 && Math.abs(now.s - was.s) > 0.04 ? 12 : 1;
+          for (let i = 0; i < n; i++) {
+            const q = n > 1 ? punchPose(t - 0.8 * i / (n - 1)) : now, qs = Math.max(q.s, sc) * camK, qz = Math.max(0, q.z);
+            rigB.part(tB.fist, 2, { ...BOX.fist, load: q.load, drive: Math.max(q.drive, k > 0.005 ? drive : 0), s: qs, dx: mv.dx * qz, dy: mv.dy * qz, roll: -0.16 * Math.min(1, Math.max(0, (qs - 1) / 1.6)), a: 1 / n, weave: Math.min(1, Math.max(0, (qs - 1.4) / 1.5)) });
+          }
         }
       }
-      requestAnimationFrame(physicsLoop);
     }
-    requestAnimationFrame(physicsLoop);
+    // she breathes while she is on screen; off screen nothing runs
+    let heroSeen = true, rigLast = 0;
+    const rigEye = new IntersectionObserver(e => { heroSeen = e[0].isIntersecting; rigWake(); }); rigEye.observe(hero);
+    function rigWake() { if (!rigLive && rigOn) { rigLive = true; rigLast = 0; requestAnimationFrame(rigLoop); } }
+    function rigLoop(t) {
+      rigClock += rigLast ? Math.min(0.05, (t - rigLast) / 1000) : 0; rigLast = t;
+      rigDraw();
+      if (heroSeen && !CALM && !document.hidden && scrollK < 0.95) requestAnimationFrame(rigLoop); else rigLive = false;
+    }
+    document.addEventListener('visibilitychange', rigWake);
+
+    // what is behind the glass: photo, its shading, the name
+    function heroBehind(g, dx, dy) {
+      const W = hero.offsetWidth, H = hero.offsetHeight, f = fistBox;
+      g.fillStyle = '#07090c'; g.fillRect(0, 0, W, H);
+      if (heroImg.naturalWidth) g.drawImage(rigOn ? rigPhoto : heroImg, f.left + dx, f.top + dy, f.iw, f.ih);
+      let l;
+      if (innerWidth <= 760) { l = g.createLinearGradient(0, 0, 0, innerHeight * 0.6); l.addColorStop(0.3, 'rgba(7,9,12,0)'); l.addColorStop(0.8, 'rgba(7,9,12,0.82)'); l.addColorStop(1, '#07090c'); g.fillStyle = l; g.fillRect(0, 0, W, H); }
+      else {
+        l = g.createLinearGradient(0, 0, W, 0); l.addColorStop(0, 'rgba(7,9,12,0.92)'); l.addColorStop(0.4, 'rgba(7,9,12,0.66)'); l.addColorStop(0.64, 'rgba(7,9,12,0)'); g.fillStyle = l; g.fillRect(0, 0, W, H);
+        l = g.createLinearGradient(0, 0, 0, H); l.addColorStop(0.62, 'rgba(7,9,12,0)'); l.addColorStop(1, '#07090c'); g.fillStyle = l; g.fillRect(0, 0, W, H);
+      }
+      const a = ncv.getBoundingClientRect(), b = hero.getBoundingClientRect();
+      g.drawImage(ncv, a.left - b.left + dx, a.top - b.top + dy, a.width, a.height);
+    }
+    // A punch on the lens. p: 0.4 a counter, 1 the full scroll punch. x, y in the window.
+    let shockP = 0, shockOn = false, shockAmp = 0, thudBus = null;
+    function thud(p) {
+      try {
+        const c = getAudio(), t = c.currentTime;
+        if (!thudBus) { const k = c.createDynamicsCompressor(); k.threshold.value = -16; k.ratio.value = 5; thudBus = c.createGain(); thudBus.gain.value = 0.9; thudBus.connect(k); k.connect(c.destination); }
+        const o = c.createOscillator(), g = c.createGain();
+        o.frequency.setValueAtTime(115 - p * 35, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.2 + p * 0.2);
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5 + p * 0.5, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26 + p * 0.34);
+        o.connect(g); g.connect(thudBus); o.start(t); o.stop(t + 0.7);
+        const n = c.sampleRate * 0.12 | 0, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+        const src = c.createBufferSource(), f = c.createBiquadFilter(), h = c.createGain();
+        src.buffer = b; f.type = 'bandpass'; f.frequency.value = 850 + p * 350; f.Q.value = 0.8; h.gain.value = 0.45 + p * 0.25;
+        src.connect(f); f.connect(h); h.connect(thudBus); src.start(t);
+      } catch (_) {}
+    }
+    function hairline(g, cx, cy, R) {
+      // a few long, thin, uneven cracks from the point of contact, and two short rings between them
+      const n = 7 + (Math.random() * 3 | 0), rays = [];
+      for (let i = 0; i < n; i++) {
+        const a0 = (i / n) * 6.283 + (Math.random() - 0.5) * 0.5, L = R * (0.45 + Math.random() * 0.75), pts = [[cx, cy]];
+        let a = a0, x = cx, y = cy;
+        for (let d = 0; d < L; ) { const st = 10 + Math.random() * 26; d += st; a += (Math.random() - 0.5) * 0.35; x += Math.cos(a) * st; y += Math.sin(a) * st; pts.push([x, y]); }
+        rays.push(pts);
+      }
+      const line = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
+      g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+      rays.forEach(pts => { line(pts.map(([x, y]) => [x + 1, y + 1]), 1.4, 'rgba(0,0,0,0.35)'); line(pts, 0.9, 'rgba(255,255,255,0.62)'); });
+      [0.16, 0.3].forEach(k => rays.forEach((pts, i) => {
+        if (Math.random() < 0.45) return;
+        const q = rays[(i + 1) % n], a = pts[Math.min(pts.length - 1, Math.round(pts.length * k))], b = q[Math.min(q.length - 1, Math.round(q.length * k))];
+        line([a, [(a[0] + b[0]) / 2 + (Math.random() - 0.5) * 8, (a[1] + b[1]) / 2 + (Math.random() - 0.5) * 8], b], 0.7, 'rgba(255,255,255,0.4)');
+      }));
+      const c = g.createRadialGradient(cx, cy, 0, cx, cy, 16); c.addColorStop(0, 'rgba(255,255,255,0.7)'); c.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = c; g.beginPath(); g.arc(cx, cy, 16, 0, 7); g.fill();
+      g.restore();
+    }
+    function lensHit(p, x, y, sound = true) {
+      if (sound) thud(p);
+      if (CALM) return;
+      const fl = document.getElementById('hitFlash');
+      fl.style.setProperty('--fx', (x / innerWidth * 100) + '%'); fl.style.setProperty('--fy', (y / innerHeight * 100) + '%');
+      wipeCracks(); hairline(cctx, x, y, Math.max(innerWidth, innerHeight) * (0.16 + 0.22 * p)); scheduleAutoClean(500 + 500 * p);
+      shockP = p; shockAmp = 18 * p; document.getElementById('top').classList.add('hit-split');
+      if (!shockOn) { shockOn = true; requestAnimationFrame(shockLoop); }
+    }
+    function shockLoop() {
+      shockP *= 0.87; shockAmp *= 0.82;
+      const o = (shockP * 14).toFixed(1), shell = document.getElementById('siteShell');
+      document.getElementById('caR').setAttribute('dx', o); document.getElementById('caB').setAttribute('dx', -o);
+      document.getElementById('hitFlash').style.opacity = Math.min(0.85, shockP * 1.05).toFixed(3);
+      shell.style.transform = shockAmp > 0.3 ? `translate(${((Math.random() - 0.5) * shockAmp).toFixed(1)}px, ${((Math.random() - 0.5) * shockAmp).toFixed(1)}px) rotate(${((Math.random() - 0.5) * shockAmp * 0.0009).toFixed(4)}rad)` : '';
+      if (shockP > 0.01) requestAnimationFrame(shockLoop);
+      else { shockOn = false; shell.style.transform = ''; document.getElementById('top').classList.remove('hit-split'); document.getElementById('hitFlash').style.opacity = 0; }
+    }
+    function fistLands() {
+      const m = punchMove(aim), hx = fistBox.x + m.dx, hy = fistBox.y + m.dy;
+      const R = innerWidth < 640 ? 150 : 270, d = Math.min(2, devicePixelRatio || 1), b = hero.getBoundingClientRect();
+      lensHit(0.5, b.left + hx, b.top + hy); jolt = 8;
+      const dir = Math.sign(G.x - fistBox.x) || -1; // your glove flies off, away from her
+      G.hold = 0; G.loose = 22; G.vx = dir * 17; G.vy = -11; G.va = dir * 0.16; G.vs = 0.05; if (G.touch) G.touch = 24;
+    }
+    function counterFist() {
+      if (CALM || fistT > 0) return;
+      setTimeout(() => { if (fistT > 0) return; aim.x = G.x; aim.y = G.y; fistT = 1; fxStart(); }, 90);
+    }
+    function wakeName() { if (!nameLive) { nameLive = true; nLast = 0; requestAnimationFrame(nameLoop); } }
+    function countHit() {
+      const now = Date.now();
+      comboChain = now - lastStrikeTime < 1400 ? comboChain + 1 : 1;
+      lastStrikeTime = now;
+      const step = (comboChain - 1) % 3;
+      document.getElementById('telemLabel').textContent = comboChain + ' HIT';
+      document.getElementById('telemValue').textContent = HIT_NAMES[currentLang][step];
+      return step;
+    }
+    function punchName(l, lx, ly, cx, cy) {
+      const step = countHit();
+      hitSfx(step);
+      if (CALM) return;
+      fxAt(cx, cy, step);
+      softHit(l, lx, ly, [6, 9, 13][step], (lx < l.w / 2 ? 1 : -1) * 0.5, -0.6); nStop = [3, 5, 8][step];
+      wakeName();
+      if (l.gold) counterFist();
+    }
+    document.getElementById('merzHit').addEventListener('click', ev => {
+      const step = countHit(), b = hero.getBoundingClientRect();
+      const cx = ev.detail ? ev.clientX : b.left + fistBox.x, cy = ev.detail ? ev.clientY : b.top + fistBox.y * 0.5;
+      hitSfx(step); fxAt(cx, cy, step); counterFist();
+    });
+
+    nameBtn.addEventListener('click', ev => {
+      if (ev.detail === 0) { // keyboard
+        const l = nameLetters[Math.floor(Math.random() * nameLetters.length)], b = ncv.getBoundingClientRect();
+        punchName(l, l.w / 2, 45, b.left + l.ox + l.w * NS / 2, b.top + l.oy + 45 * NS);
+        return;
+      }
+      const h = nameAt(ev);
+      if (h) punchName(h.l, h.lx, h.ly, ev.clientX, ev.clientY);
+    });
+    nameBtn.addEventListener('pointermove', ev => {
+      if (ev.pointerType !== 'mouse') return;
+      const h = nameAt(ev), l = h && h.l;
+      nameBtn.classList.toggle('on', !!l);
+      if (l !== nameHover) { nameHover = l; if (!nameLive) nameDraw(); }
+    });
+    nameBtn.addEventListener('pointerleave', () => { nameHover = null; if (!nameLive) nameDraw(); });
+    nameH1.classList.add('drawn');
+    nameSize();
+    addEventListener('resize', nameSize);
+    
+    // ------------------------------------------------------------------
+    // SCROLL: the first screen of scrolling is the punch. Scroll back and she pulls it back.
+    // ------------------------------------------------------------------
+    const track = document.getElementById('heroTrack'), heroInner = document.querySelector('.hero-inner'), heroTele = document.querySelector('.hero-telemetry');
+    const pageBody = document.querySelector('.page-body');
+    let pin = 1, scrollGoal = 0, scrubOn = false, landed = false, lastY = scrollY;
+    function pinSize() {
+      const head = document.getElementById('stickyChrome').offsetHeight, H = hero.offsetHeight, V = innerHeight;
+      R0.setProperty('--hero-top', Math.min(head, V - H) + 'px');
+      pin = V * 0.95;
+      const lap = V * 0.55;
+      track.style.height = H + pin + lap * 0.45 + 'px';
+      pageBody.style.marginTop = -lap + 'px';
+      measureFist(); scrub(true);
+    }
+    const R0 = document.documentElement.style;
+    function scrub(now) {
+      const extra = Math.max(0, hero.offsetHeight + document.getElementById('stickyChrome').offsetHeight - innerHeight);
+      scrollGoal = pin ? Math.max(0, Math.min(1, (scrollY - extra) / pin)) : 0;
+      if (now === true) { scrollK = scrollGoal; scrubPaint(); return; }
+      if (!scrubOn) { scrubOn = true; requestAnimationFrame(scrubLoop); }
+    }
+    function scrubPaint() {
+      const k = scrollK;
+      heroInner.style.transform = `translate3d(${(-k * 42).toFixed(2)}vw, 0, 0)`;
+      heroInner.style.opacity = heroTele.style.opacity = Math.max(0, 1 - k * 2).toFixed(3);
+      heroInner.style.visibility = k > 0.55 ? 'hidden' : '';
+      placeFist();
+      if (k > 0.77 && !landed) {
+        landed = true;
+        if (Date.now() > jumpUntil && !document.body.classList.contains('gated')) {
+          lensHit(1, innerWidth / 2, innerHeight * 0.45, ringEntered && !!audioCtx);
+        }
+      }
+      if (k < 0.6) landed = false;
+    }
+    function scrubLoop() {
+      scrollK += (scrollGoal - scrollK) * 0.22;
+      if (Math.abs(scrollGoal - scrollK) < 0.001) scrollK = scrollGoal;
+      scrubPaint();
+      if (scrollK !== scrollGoal) requestAnimationFrame(scrubLoop); else scrubOn = false;
+    }
+    addEventListener('scroll', () => {
+      const d = scrollY - lastY; lastY = scrollY;
+      if (CALM) { scrub(); return; }
+      if (scrollY < innerHeight && Math.abs(d) > 2) { // the name leans away from the punch
+        const v = Math.max(-9, Math.min(9, d * 0.09));
+        nameLetters.forEach((l, i) => { l.vx -= v * (0.35 + (i % 5) * 0.12); l.vr -= v * 0.0035 * (1 + i % 3); }); wakeName();
+      }
+      scrub();
+    }, { passive: true });
+    pinSize();
+    addEventListener('resize', pinSize);
+    document.fonts && document.fonts.ready.then(pinSize);
+
+    document.fonts && document.fonts.ready.then(nameSize);
 
     const BOUTS = [
-      { date: 'Set 2026', opp: 'Mariana Hysolli (GRE)', ev: 'Aosta Boxing Night IV · Pro 60 kg', loc: 'Aosta', res: 'WIN', tag: 'win pro' },
+      { date: 'Dic 2026', opp: 'Maloé Teresi (FRA)', ev: 'Kombat Tour Italia, Italia vs Francia · Cintura in palio, 3x3', loc: 'Albisola Superiore', res: 'TBC', tag: 'pro' },
+      { date: 'Set 2026', opp: 'Mariana Hysolli (GRE)', ev: 'Aosta Boxing Night IV · Pro 60 kg', loc: 'Aosta', res: 'WIN (PTS)', tag: 'win pro' },
       { date: 'Nov 2024', opp: 'Lucrezia Capuzzi', ev: 'Riunione Interregionale 63 kg', loc: 'Lombardia / Liguria', res: 'BOUT', tag: 'elite' },
       { date: 'Dic 2023', opp: 'Martina Caruso', ev: 'Campionati Italiani Assoluti Elite · Quarti', loc: 'Chianciano Terme', res: 'L (PTS)', tag: 'nat' },
       { date: 'Dic 2022', opp: 'Silvia Nocentini', ev: 'Campionati Italiani Assoluti Elite 57 kg · Quarti', loc: 'Ugento', res: 'L (PTS)', tag: 'nat' },
-      { date: 'Dic 2021', opp: 'Biancamaria Tessari', ev: 'Campionati Italiani Assoluti Elite', loc: 'Massa', res: 'L (PTS)', tag: 'nat' },
-      { date: 'Dic 2021', opp: 'Jessica Bellusci', ev: 'Campionati Italiani Assoluti Elite', loc: 'Montecatini Terme', res: 'WIN', tag: 'win nat' },
+      { date: 'Dic 2021', opp: 'Biancamaria Tessari', ev: 'Campionati Italiani Assoluti Elite 57 kg · Semifinale', loc: 'Massa', res: 'L (PTS)', tag: 'nat' },
+      { date: 'Dic 2021', opp: 'Jessica Bellusci', ev: 'Campionati Italiani Assoluti Elite 57 kg', loc: 'Montecatini Terme', res: 'WIN', tag: 'win nat' },
       { date: 'Nov 2021', opp: 'Biancamaria Tessari', ev: 'Women Boxing League 2021', loc: 'Pompei', res: 'L (PTS)', tag: 'league' },
-      { date: 'Mag 2021', opp: 'Maria Vanconetti', ev: 'Women Boxing League Elite 54 kg · Quarti', loc: 'Pompei', res: 'WIN', tag: 'win league' },
+      { date: 'Ott 2021', opp: 'Sara Lombardi', ev: 'Riunione mista', loc: 'Ferrara', res: 'L (PTS)', tag: 'elite' },
+      { date: 'Mag 2021', opp: 'Maria Vanconetti', ev: 'Women Boxing League Elite 57 kg · Quarti', loc: 'Pompei', res: 'WIN', tag: 'win league' },
       { date: 'Mar 2021', opp: 'Jessica Bellusci', ev: 'Riunione Regionale Liguria', loc: 'Genova', res: 'DRAW', tag: 'win league' },
-      { date: 'Gen 2021', opp: 'Daniela Panait', ev: 'Campionati Italiani Assoluti Elite 57 kg · Semifinale', loc: 'Avellino', res: 'L (PTS)', tag: 'nat' },
+      { date: 'Gen 2021', opp: 'Daniela Panait', ev: 'Campionati Italiani Assoluti Elite 57 kg · Semifinale', loc: 'Avellino', res: 'L (0-5)', tag: 'nat' },
       { date: 'Gen 2021', opp: 'Giulia Deplano', ev: 'Campionati Italiani Assoluti Elite 57 kg · Quarti', loc: 'Avellino', res: 'WIN (5-0)', tag: 'win nat' }
     ];
 
+    const MONTH_EN = { Gen: 'Jan', Mag: 'May', Set: 'Sep', Ott: 'Oct', Dic: 'Dec' };
+    let activeFilter = 'all';
     function filterBouts(f, btn) {
+      activeFilter = f;
       if (btn) {
         document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       }
       const rows = BOUTS.filter(b => f === 'all' || b.tag.includes(f));
       document.getElementById('boutBody').innerHTML = rows.map(b => {
-        const cls = b.res.startsWith('WIN') ? 'res-w' : b.res === 'DRAW' ? 'res-d' : 'res-l';
-        return `<tr>
-          <td><strong>${b.date}</strong></td>
-          <td>${b.opp}</td>
-          <td>${b.ev}</td>
-          <td>${b.loc}</td>
-          <td class="${cls}">${b.res}</td>
+        const cls = b.res.startsWith('WIN') ? 'res-w' : b.res === 'DRAW' ? 'res-d' : b.res === 'TBC' ? 'res-n' : 'res-l';
+        const date = currentLang === 'en' ? b.date.replace(/^\w+/, m => MONTH_EN[m] || m) : b.date;
+        return `<tr${b === BOUTS[0] ? ' class="latest"' : ''}>
+          <td class="when">${date}</td>
+          <td class="opp">${b.opp}</td>
+          <td class="ev">${b.ev}</td>
+          <td class="loc">${b.loc}</td>
+          <td class="${cls}">${b.res === 'TBC' ? (currentLang === 'en' ? 'TO CONFIRM' : 'DA CONFERMARE') : b.res}</td>
         </tr>`;
       }).join('');
+      if (window.reveal) reveal(document.querySelectorAll('#boutBody tr'), 0.04);
     }
     filterBouts('all');
 
     const LANG = {
       it: {
-        navHome: '01 · Hero',
-        navShows: '02 · Ringside',
-        navProfile: '03 · Profilo',
-        navRecord: '04 · Match',
-        navPartners: '05 · Partners',
-        heroSub: 'Pugile Pro / Elite 60 kg di Genova (<a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, \'profile\')">Clan Area</a> · <a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, \'profile\')">Boccadasse Boxing Club</a>). Ritmo alto, guardia compatta e pressione costante sulle riprese.',
+        navHome: 'Home',
+        navShows: 'Ringside',
+        navProfile: 'Profilo',
+        navRecord: 'Match',
+        navPartners: 'Partners',
+        heroSub: 'Pugile Pro / Elite 60 kg di Genova<br><a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, \'profile\')">Clan Area</a> · <a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, \'profile\')">Boccadasse Boxing Club</a>',
         recordBtn: 'Storico Match',
         profBtn: 'Profilo & Gallery',
         lt1K: 'DIVISIONE',
         lt2K: 'PALESTRA',
         lt3K: 'ULTIMO MATCH',
-        rail1Title: 'In Evidenza · Ringside',
-        profTitle: 'Event Gallery & Tale of the Tape',
-        profSub: "Scatti d'evento e scheda tecnica FPI / Pro · Genova",
-        bioP1: 'Pugile genovese cresciuta tra il Clan Area e il Boccadasse Boxing Club. Dopo i percorsi ai Campionati Italiani Assoluti Elite della FPI nella categoria dei 57 kg e nella Women Boxing League, compie il salto decisivo nei 60 kg.',
-        bioP2: 'Sul ring conquista vittorie e scambi ad alta intensità, imponendo un ritmo costante, una guardia chiusa e pressione continua per tutte le riprese.',
+        rail1Title: 'Ringside',
+        profTitle: 'Profilo',
+        bioP1: 'Genovese, cresciuta tra Clan Area e Boccadasse Boxing Club. Dagli Assoluti FPI nei 57 kg ai 60 kg da pro.',
         rDiv: 'Categoria',
         rStance: 'Guardia',
         rStanceV: 'Ortodossa',
@@ -2088,8 +2592,7 @@
         rCity: 'Città',
         rForm: 'Ultimi 5 Match',
         recTitle: 'Storico Match',
-        recSub: 'Risultati ufficiali Pro / Elite FPI, BoxeRingWeb, 2Out.it e BoxRec.',
-        tAll: 'Tutti (11)',
+        tAll: 'Tutti (13)',
         tWin: 'Vittorie & Pari (5)',
         tNat: 'Assoluti FPI',
         thDate: 'Data',
@@ -2097,27 +2600,26 @@
         thEv: 'Evento',
         thLoc: 'Sede',
         thRes: 'Esito',
-        partLbl: 'Palestre, Federazione & Partners',
-        wipeBtn: 'Pulisci il Vetro',
-        gameBtn: 'GIOCA ORA'
+        partLbl: 'Partners',
+        gK1: 'Ultimo match', gS1: '13.12 · Albisola', gK2: 'Storico', gV2: '13 match', gK3: 'Vittorie', gV3: '5 tra W e pari', gK5: 'Profilo', gK6: 'Foto', gS6: '4 scatti', gK7: 'Il gioco', gS7: 'Gioca ora',
+        calM1: 'Dic 2026', calK1: 'Italia vs Francia · Cintura Kombat Tour Italia', calR1: 'Esito da confermare', calM2: 'Set 2026', calR2: 'Vittoria ai punti',
+        gameBtn: 'Play the game', installBtn: 'Installa il gioco'
       },
       en: {
-        navHome: '01 · Hero',
-        navShows: '02 · Ringside',
-        navProfile: '03 · Profile',
-        navRecord: '04 · Fights',
-        navPartners: '05 · Partners',
-        heroSub: '60 kg Pro / Elite boxer from Genoa (<a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, \'profile\')">Clan Area</a> · <a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, \'profile\')">Boccadasse Boxing Club</a>). High pace, tight guard, and relentless round-by-round pressure.',
+        navHome: 'Home',
+        navShows: 'Ringside',
+        navProfile: 'Profile',
+        navRecord: 'Fights',
+        navPartners: 'Partners',
+        heroSub: '60 kg Pro / Elite boxer from Genoa<br><a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, \'profile\')">Clan Area</a> · <a class="gym-plain-link" href="#profile" onclick="scrollToChapter(event, \'profile\')">Boccadasse Boxing Club</a>',
         recordBtn: 'Fight Record',
         profBtn: 'Profile & Gallery',
         lt1K: 'DIVISION',
         lt2K: 'GYM & TEAM',
         lt3K: 'LATEST BOUT',
-        rail1Title: 'Featured · Ringside',
-        profTitle: 'Event Gallery & Tale of the Tape',
-        profSub: 'Event photos and FPI / Pro tale of the tape · Genoa',
-        bioP1: 'Genoese boxer developed at Clan Area and Boccadasse Boxing Club. Following her runs at the 57 kg FPI Italian Elite Nationals and the Women Boxing League, she moved up to the 60 kg division.',
-        bioP2: 'In the ring she delivers high-intensity exchanges, steady pacing, a tight guard, and relentless forward pressure across every round.',
+        rail1Title: 'Ringside',
+        profTitle: 'Profile',
+        bioP1: 'From Genoa, raised between Clan Area and Boccadasse Boxing Club. From the Italian nationals at 57 kg to 60 kg as a pro.',
         rDiv: 'Division',
         rStance: 'Stance',
         rStanceV: 'Orthodox',
@@ -2125,8 +2627,7 @@
         rCity: 'City',
         rForm: 'Last 5 Bouts',
         recTitle: 'Fight Record',
-        recSub: 'Official Pro / Elite FPI, BoxeRingWeb, 2Out.it, and BoxRec results.',
-        tAll: 'All (11)',
+        tAll: 'All (13)',
         tWin: 'Wins & Draws (5)',
         tNat: 'Italian Nationals',
         thDate: 'Date',
@@ -2134,9 +2635,10 @@
         thEv: 'Event',
         thLoc: 'Venue',
         thRes: 'Result',
-        partLbl: 'Gyms, Federation & Partners',
-        wipeBtn: 'Wipe Glass',
-        gameBtn: 'PLAY THE GAME'
+        partLbl: 'Partners',
+        gK1: 'Last fight', gS1: '13.12 · Albisola', gK2: 'Record', gV2: '13 fights', gK3: 'Wins', gV3: '5 wins & draws', gK5: 'Profile', gK6: 'Photos', gS6: '4 shots', gK7: 'The game', gS7: 'Play now',
+        calM1: 'Dec 2026', calK1: 'Italy vs France · Kombat Tour Italia belt', calR1: 'Result to confirm', calM2: 'Sep 2026', calR2: 'Points win',
+        gameBtn: 'Play the game', installBtn: 'Install the game'
       }
     };
 
@@ -2152,15 +2654,56 @@
       });
       renderEventThumbs();
       renderDaznShows();
+      filterBouts(activeFilter);
       if (document.getElementById('focusLightbox').classList.contains('open')) updateLightbox();
     }
 
-    // PWA Service Worker
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('../sw.js', { scope: '/' })
-        .then(() => console.log('SW registered'))
-        .catch(e => console.log('SW registration failed:', e));
-    }
+
+    // ------------------------------------------------------------------
+    // MOVEMENT: smoother wheel scrolling, blocks that rise in as you reach them, the reel turns on its own
+    // ------------------------------------------------------------------
+    (() => {
+      // Wheel: glide to where the wheel points instead of jumping in steps. Touch and keyboards keep the native scroll.
+      if (!CALM && matchMedia('(pointer: fine)').matches) {
+        let goal = scrollY, gliding = false;
+        const max = () => document.documentElement.scrollHeight - innerHeight;
+        const glide = () => {
+          const d = goal - scrollY;
+          if (Math.abs(d) < 0.6) { scrollTo({ top: goal, behavior: 'instant' }); gliding = false; return; }
+          scrollTo({ top: scrollY + d * 0.11, behavior: 'instant' });
+          requestAnimationFrame(glide);
+        };
+        addEventListener('wheel', e => {
+          if (e.ctrlKey || document.body.classList.contains('gated') || document.getElementById('focusLightbox').classList.contains('open')) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+          if (e.target.closest && e.target.closest('.table-wrap, textarea, select')) return;
+          e.preventDefault();
+          if (!gliding) goal = scrollY;
+          goal = Math.max(0, Math.min(max(), goal + e.deltaY * (e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? innerHeight : 1)));
+          if (!gliding) { gliding = true; requestAnimationFrame(glide); }
+        }, { passive: false });
+        addEventListener('scroll', () => { if (!gliding) goal = scrollY; }, { passive: true });
+      }
+      // Reveal once
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+      window.reveal = (els, step = 0.08) => { if (CALM) return; [...els].forEach((el, i) => { el.classList.remove('in'); el.classList.add('rv'); el.style.setProperty('--d', (i * step).toFixed(2) + 's'); io.observe(el); }); };
+      reveal(document.querySelectorAll('.chapter-header'), 0);
+      reveal(document.querySelectorAll('.cal-row'), 0.12);
+      reveal(document.querySelectorAll('.g-tile'), 0.05);
+      reveal(document.querySelectorAll('.show-shot'), 0.08);
+            reveal(document.querySelectorAll('.reel-box, .bio-copy'), 0.1);
+      reveal(document.querySelectorAll('.tape-table .d-row'), 0.06);
+      reveal(document.querySelectorAll('#boutBody tr'), 0.04);
+      // Partners slide past, slowly
+      const row = document.querySelector('.sponsors-row');
+      if (row && !CALM) { const t = document.createElement('div'); t.className = 'spx'; const items = [...row.children]; items.forEach(c => t.append(c)); items.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; t.append(k); }); row.append(t); row.classList.add('marquee'); }
+      // The profile reel turns every six seconds while it is on screen; a click on a photo stops it
+      let reelOn = false, reelStop = false;
+      new IntersectionObserver(es => { reelOn = es[0].isIntersecting; }).observe(document.querySelector('.reel-box'));
+      document.getElementById('eventThumbsBar').addEventListener('click', () => { reelStop = true; });
+      if (!CALM) setInterval(() => { if (reelOn && !reelStop && !document.hidden) selectEventPhoto((currentEventPhotoIdx + 1) % EVENT_PHOTOS.length); }, 6000);
+    })();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
   </script>
 </body>
 </html>
