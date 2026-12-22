@@ -1159,6 +1159,103 @@
       .g-v, .g-s { white-space: normal; overflow: visible; }
       .hero-telemetry { margin-top: 18px; }
     }
+
+    /* ================= Broadcast pass ================= */
+    .ic { width: 1.1em; height: 1.1em; flex: none; display: inline-block; vertical-align: -0.18em; }
+    .btn-dazn-primary .ic, .btn-dazn-secondary .ic { margin-right: 2px; }
+    .lb-close .ic { width: 14px; height: 14px; margin-left: 4px; }
+    .lb-nav .ic, .ms-x .ic { width: 18px; height: 18px; }
+    .ms-x { display: grid; place-items: center; }
+
+    /* gold again, the way she wears it: marks, titles, active states, wins */
+    .hero-inner h1 em { color: var(--gold); }
+    .chapter-nav a.active-chap { color: #fff; background: none; box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; }
+    .f-btn.active { background: var(--gold); border-color: var(--gold); color: #07090c; }
+    .event-thumb-btn.is-active { border-color: var(--gold); }
+    .chapter-header::after { background: var(--gold); width: 48px; height: 3px; }
+    .g-tile::before { background: var(--gold); }
+    .music-btn.on .bars i { background: var(--gold); }
+    .seg-control button#cRed::before, .seg-control button#cBlue::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #dc2626; }
+    .seg-control button#cBlue::before { background: #2563eb; }
+
+    /* intro ident: bars rise, the chevrons drop in, E R Z slide in, a light runs across */
+    #gateMark { clip-path: none !important; animation: none !important; }
+    #gateMark path { transform-box: fill-box; opacity: 0; animation: gIn .5s cubic-bezier(.2,.8,.2,1) forwards; }
+    #gateMark path:nth-child(1) { transform-origin: 50% 100%; animation-name: gBars; animation-delay: .85s; }
+    #gateMark path:nth-child(2) { animation-name: gDrop; animation-delay: 1.15s; }
+    #gateMark path:nth-child(3) { animation-name: gDrop; animation-delay: 1.25s; }
+    #gateMark path:nth-child(4) { animation-name: gDrop; animation-delay: 1.35s; }
+    #gateMark path:nth-child(5) { --x: 102px; transform: translateX(var(--x)); animation-name: gSlide; animation-delay: 1.5s; }
+    #gateMark path:nth-child(6) { --x: 167px; transform: translateX(var(--x)); animation-name: gSlide; animation-delay: 1.6s; }
+    #gateMark path:nth-child(7) { --x: 241px; transform: translateX(var(--x)); animation-name: gSlide; animation-delay: 1.7s; }
+    @keyframes gBars { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: none; } }
+    @keyframes gDrop { from { opacity: 0; transform: translateY(-70%); } 70% { opacity: 1; transform: translateY(6%); } to { opacity: 1; transform: none; } }
+    @keyframes gSlide { from { opacity: 0; transform: translateX(calc(var(--x) + 40px)) skewX(-14deg); } to { opacity: 1; transform: translateX(var(--x)); } }
+    .gate-shine { position: absolute; left: 50%; top: 42%; width: min(60vw, 480px); aspect-ratio: 304 / 100; transform: translate(-50%, -50%); pointer-events: none; z-index: 2;
+      background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.95) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 130% 0;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20304%20100%22%3E%3Cpath%20d%3D%22M0%200H16V100H0zM78%200H94V100H78z%22/%3E%3Cpath%20d%3D%22M14%204L47%2047L80%204V16L47%2059L14%2016z%22/%3E%3Cpath%20d%3D%22M14%2023L47%2066L80%2023V35L47%2078L14%2035z%22/%3E%3Cpath%20d%3D%22M14%2042L47%2085L80%2042V54L47%2097L14%2054z%22/%3E%3Cpath%20transform%3D%22translate%28102%29%22%20d%3D%22M0%200H57V21H24V39H51V60H24V79H57V100H0z%22/%3E%3Cpath%20transform%3D%22translate%28167%29%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H44L57%206L64%2018V39L58%2051L47%2058L66%20100H41L27%2063H24V100H0zM24%2020V44H37L41%2039V25L37%2020z%22/%3E%3Cpath%20transform%3D%22translate%28241%29%22%20d%3D%22M0%200H63V21L29%2079H63V100H0V79L34%2021H0z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20304%20100%22%3E%3Cpath%20d%3D%22M0%200H16V100H0zM78%200H94V100H78z%22/%3E%3Cpath%20d%3D%22M14%204L47%2047L80%204V16L47%2059L14%2016z%22/%3E%3Cpath%20d%3D%22M14%2023L47%2066L80%2023V35L47%2078L14%2035z%22/%3E%3Cpath%20d%3D%22M14%2042L47%2085L80%2042V54L47%2097L14%2054z%22/%3E%3Cpath%20transform%3D%22translate%28102%29%22%20d%3D%22M0%200H57V21H24V39H51V60H24V79H57V100H0z%22/%3E%3Cpath%20transform%3D%22translate%28167%29%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H44L57%206L64%2018V39L58%2051L47%2058L66%20100H41L27%2063H24V100H0zM24%2020V44H37L41%2039V25L37%2020z%22/%3E%3Cpath%20transform%3D%22translate%28241%29%22%20d%3D%22M0%200H63V21L29%2079H63V100H0V79L34%2021H0z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: gShine .9s 2.05s ease-in-out forwards; }
+    @keyframes gShine { to { background-position: -30% 0; } }
+    #bellGate.lifting .gate-shine { opacity: 0; }
+    .gate-foot { animation-delay: 2.2s !important; }
+    @media (prefers-reduced-motion: reduce) { #gateMark path { animation: none; opacity: 1; } .gate-shine { display: none; } }
+
+    /* section titles: a gold strap wipes across, the title is behind it */
+    .chapter-header.rv h2 { transform: none !important; clip-path: none !important; position: relative; display: inline-block; color: transparent; }
+    .chapter-header.rv h2::after { content: ''; position: absolute; inset: 6% -10px 4% -10px; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+    .chapter-header.rv.in h2 { animation: strapText 0s .42s forwards; }
+    .chapter-header.rv.in h2::after { animation: strap .9s cubic-bezier(.7,0,.3,1) forwards; }
+    @keyframes strap { 0% { transform: scaleX(0); transform-origin: left; } 46% { transform: scaleX(1); transform-origin: left; } 54% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+    @keyframes strapText { to { color: #fff; } }
+
+    /* header progress line */
+    #progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--gold); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+
+    /* ticker: a news crawl along the bottom */
+    #ticker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 34px; display: flex; background: rgba(7,9,12,.94); border-top: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); transform: translateY(100%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    #ticker.on { transform: none; }
+    .tk-tab { flex: none; display: grid; place-items: center; padding: 0 14px; background: var(--gold); color: #07090c; font: 700 .8rem 'Oswald', sans-serif; letter-spacing: .12em; }
+    .tk-run { flex: 1; overflow: hidden; position: relative; -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+    .tk-line { display: flex; align-items: center; height: 34px; width: max-content; animation: tk 60s linear infinite; }
+    .tk-line span { font: 500 .78rem 'JetBrains Mono', monospace; color: #e2e8f0; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+    .tk-line i { width: 6px; height: 6px; background: var(--gold); margin: 0 22px; flex: none; }
+    @keyframes tk { to { transform: translateX(-50%); } }
+    #ticker:hover .tk-line { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .tk-line { animation: none; } }
+    body:has(#mSheet:not([hidden])) #ticker, body:has(.lb-overlay.open) #ticker, body:has(#focusLightbox.open) #ticker { display: none; }
+
+    /* results as broadcast chips */
+    #boutBody .chip { display: inline-block; padding: 3px 9px; border-radius: 3px; font-family: 'Oswald', sans-serif; letter-spacing: .05em; border: 1px solid rgba(255,255,255,.22); white-space: nowrap; }
+    #boutBody .res-w .chip { background: var(--gold); border-color: var(--gold); color: #07090c; }
+    #boutBody .res-d .chip { border-color: #fff; color: #fff; }
+    #boutBody .res-n .chip { border-style: dashed; color: var(--muted); }
+    #boutBody .res-l .chip { color: var(--muted); }
+    @media (min-width: 761px) { #boutBody tr:first-child td:first-child { box-shadow: inset 3px 0 0 var(--gold); } }
+
+    /* Ringside: lower thirds on the photos */
+    .show-shot .l3 { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: stretch; z-index: 2; transform: translateX(-12px); opacity: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .5s; }
+    .show-shot .l3 i { width: 5px; background: var(--gold); }
+    .show-shot .l3 b { background: rgba(7,9,12,.88); padding: 7px 12px; font: 600 .78rem 'Inter', sans-serif; color: #fff; text-transform: uppercase; letter-spacing: .05em; }
+    .show-shot.in .l3, .show-shot:hover .l3, body:not(.strip-on) .show-shot .l3 { transform: none; opacity: 1; transition-delay: .3s; }
+    .show-shot:not(:first-child)::after { display: none; }
+    /* wide screens: a sideways strip that moves while you scroll */
+    body.strip-on .strip-pin { position: relative; margin-bottom: 44px; }
+    body.strip-on .strip-stick { position: sticky; top: calc(var(--header-offset, 64px) + 16px); overflow: hidden; }
+    body.strip-on .dazn-shows-grid { display: flex; gap: 14px; aspect-ratio: auto; height: min(66vh, 600px); margin: 0; will-change: transform; }
+    body.strip-on .show-shot { flex: none; width: 46vw; height: 100%; }
+    body.strip-on .show-shot:first-child { width: 64vw; }
+    body.strip-on .show-shot img { width: 100%; height: 100%; object-fit: cover; will-change: transform; transform: scale(1.12); }
+    @media (max-width: 900px) {
+      .dazn-shows-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; aspect-ratio: auto !important; height: 62vw; gap: 10px; scrollbar-width: none; }
+      .dazn-shows-grid::-webkit-scrollbar { display: none; }
+      .show-shot { flex: none; width: 84vw; scroll-snap-align: start; }
+      .show-shot img { width: 100%; height: 100%; object-fit: cover; }
+      .show-shot:first-child .show-text { position: absolute !important; padding: 0 !important; left: 14px; right: 14px; bottom: 12px; }
+      .show-shot:first-child .show-text b { font-size: 1.7rem; }
+      .show-shot:first-child::after { display: block !important; }
+      #ticker { height: 30px; } .tk-line { height: 30px; } .tk-line span { font-size: .7rem; }
+    }
+    /* partners: plain wordmarks */
+    .sponsor-link svg text { letter-spacing: 3px; }
 </style>
 </head>
 <body class="gated no-glove">
@@ -1178,6 +1275,7 @@
   <div id="bellGate">
     <div class="gate-black"></div>
     <i class="g-rope"></i><i class="g-rope"></i><i class="g-rope"></i>
+    <i class="gate-shine" aria-hidden="true"></i>
     <svg id="gateMark" viewBox="0 0 304 100" aria-hidden="true"><path d="M0 0H16V100H0zM78 0H94V100H78z"/><path d="M14 4L47 47L80 4V16L47 59L14 16z"/><path d="M14 23L47 66L80 23V35L47 78L14 35z"/><path d="M14 42L47 85L80 42V54L47 97L14 54z"/><path transform="translate(102)" d="M0 0H57V21H24V39H51V60H24V79H57V100H0z"/><path transform="translate(167)" fill-rule="evenodd" d="M0 0H44L57 6L64 18V39L58 51L47 58L66 100H41L27 63H24V100H0zM24 20V44H37L41 39V25L37 20z"/><path transform="translate(241)" d="M0 0H63V21L29 79H63V100H0V79L34 21H0z"/></svg>
     <div class="gate-foot">
     <div class="gate-name">Marta Masini</div>
@@ -1192,12 +1290,12 @@
   <div id="focusLightbox" onclick="if(event.target===this) closeLightbox()">
     <div class="lb-top">
       <span id="lbCounter">01 / 04</span>
-      <button class="lb-close" onclick="closeLightbox()">ESC &times;</button>
+      <button class="lb-close" onclick="closeLightbox()" aria-label="Chiudi">ESC <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="lb-stage">
-      <button class="lb-nav" onclick="stepLightbox(-1)" aria-label="Previous">&larr;</button>
+      <button class="lb-nav" onclick="stepLightbox(-1)" aria-label="Previous"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="lb-frame" id="lbFrame"></div>
-      <button class="lb-nav" onclick="stepLightbox(1)" aria-label="Next">&rarr;</button>
+      <button class="lb-nav" onclick="stepLightbox(1)" aria-label="Next"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="lb-bottom">
     </div>
@@ -1242,7 +1340,7 @@
     <div id="mSheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
       <div class="ms-top">
         <svg viewBox="0 0 304 100" aria-hidden="true"><path d="M0 0H16V100H0zM78 0H94V100H78z"/><path d="M14 4L47 47L80 4V16L47 59L14 16z"/><path d="M14 23L47 66L80 23V35L47 78L14 35z"/><path d="M14 42L47 85L80 42V54L47 97L14 54z"/><path transform="translate(102)" d="M0 0H57V21H24V39H51V60H24V79H57V100H0z"/><path transform="translate(167)" fill-rule="evenodd" d="M0 0H44L57 6L64 18V39L58 51L47 58L66 100H41L27 63H24V100H0zM24 20V44H37L41 39V25L37 20z"/><path transform="translate(241)" d="M0 0H63V21L29 79H63V100H0V79L34 21H0z"/></svg>
-        <button type="button" class="ms-x" onclick="openSheet(false)" data-i18n-label="mClose" aria-label="Chiudi">✕</button>
+        <button type="button" class="ms-x" onclick="openSheet(false)" data-i18n-label="mClose" aria-label="Chiudi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <nav class="ms-links">
         <a href="#shows" onclick="sheetGo(event, 'shows')"><span data-i18n="navShows">Ringside</span><small data-i18n="msShows">Ultimi match e foto</small></a>
@@ -1298,11 +1396,11 @@
 
           <div class="hero-actions">
             <a href="#record" onclick="scrollToChapter(event, 'record')" class="btn-dazn-primary">
-              <span>&#9654;</span>
+<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
               <span data-i18n="recordBtn">Storico Match</span>
             </a>
             <a href="../game/index.html" class="btn-dazn-primary" style="background:var(--gold);color:#07090c;">
-              <span data-i18n="gameBtn">Play the game</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L15 16H9l-.7.6A3.5 3.5 0 0 1 2 14.5V13a4 4 0 0 1 4-4z"/><path d="M7 11.5v3M5.5 13h3"/><circle cx="16" cy="12.5" r=".6" fill="currentColor"/><circle cx="18" cy="14.5" r=".6" fill="currentColor"/></svg><span data-i18n="gameBtn">Play the game</span>
             </a>
           </div>
         </div>
@@ -1467,45 +1565,38 @@
         <div class="sponsors-row">
           <a class="sponsor-link" href="#profile" onclick="scrollToChapter(event, 'profile')" title="Clan Area Genova">
             <svg viewBox="0 0 210 36">
-              <polygon points="14,3 26,18 14,33 2,18" />
-              <text x="34" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">CLAN AREA</text>
+              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">CLAN AREA</text>
             </svg>
           </a>
 
           <a class="sponsor-link" href="#profile" onclick="scrollToChapter(event, 'profile')" title="Boccadasse Boxing Club">
             <svg viewBox="0 0 245 36">
-              <circle cx="16" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="3" />
-              <circle cx="16" cy="18" r="4" />
-              <text x="36" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="1.5">BOCCADASSE BC</text>
+              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="1.5">BOCCADASSE BC</text>
             </svg>
           </a>
 
           <a class="sponsor-link" href="https://www.leone1947.com/" target="_blank" rel="noopener noreferrer" title="Leone 1947">
             <svg viewBox="0 0 195 36">
-              <path d="M6 28 L14 8 L22 28 L14 23 Z" />
-              <text x="30" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">LEONE 1947</text>
+              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">LEONE 1947</text>
             </svg>
           </a>
 
           <a class="sponsor-link" href="https://www.fpi.it/" target="_blank" rel="noopener noreferrer" title="Federazione Pugilistica Italiana">
             <svg viewBox="0 0 185 36">
-              <rect x="4" y="7" width="6" height="22" />
-              <rect x="13" y="7" width="6" height="22" opacity="0.65" />
-              <rect x="22" y="7" width="6" height="22" opacity="0.35" />
-              <text x="36" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">FPI LIGURIA</text>
+              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">FPI LIGURIA</text>
             </svg>
           </a>
 
           <a class="sponsor-link" href="https://boxrec.com/" target="_blank" rel="noopener noreferrer" title="BoxRec Official Registry">
             <svg viewBox="0 0 175 36">
-              <polygon points="16,4 28,11 28,25 16,32 4,25 4,11" fill="none" stroke="currentColor" stroke-width="2.8" />
-              <text x="36" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">BOXREC</text>
+              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">BOXREC</text>
             </svg>
           </a>
         </div>
       </section>
     </main>
 
+    <div id="ticker" aria-hidden="true"><b class="tk-tab">MERZ</b><div class="tk-run"><div class="tk-line" id="tkLine"></div></div></div>
     <footer class="dazn-footer">
       <div>Marta "Merz" Masini · Pugilato 60 kg · Genova, Italia</div>
       <div class="footer-links">
@@ -1866,9 +1957,9 @@
     // First photo is the big one on Ringside. pos = which part stays in a square crop.
     const EVENT_PHOTOS = [
       { img: 'assets/diretto.jpg',   pos: '84% 50%', tile: '50% 50%', alt: 'Marta Masini e Mariana Hysolli, Aosta 2026' },
-      { img: 'assets/verdetto.jpg',  pos: '50% 12%', tile: '50% 21%', alt: 'Marta Masini vince ad Aosta, settembre 2026' },
-      { img: 'assets/pressione.jpg', pos: '46% 50%', tile: '50% 30%', alt: 'Marta Masini sul ring di Aosta' },
-      { img: 'assets/conquista.jpg', pos: '50% 30%', tile: '50% 52%', alt: 'Marta Masini conquista il match' }
+      { img: 'assets/verdetto.jpg',  pos: '50% 12%', tile: '50% 21%', alt: 'Marta Masini vince ad Aosta, settembre 2026', cap: { it: 'Il verdetto · Aosta', en: 'The verdict · Aosta' } },
+      { img: 'assets/pressione.jpg', pos: '46% 50%', tile: '50% 30%', alt: 'Marta Masini sul ring di Aosta', cap: { it: 'Pressione alle corde', en: 'Pressure on the ropes' } },
+      { img: 'assets/conquista.jpg', pos: '50% 30%', tile: '50% 52%', alt: 'Marta Masini conquista il match', cap: { it: 'Corta distanza', en: 'Close range' } }
     ];
 
     // Shown over the big Ringside photo. Change this after every fight.
@@ -1915,7 +2006,7 @@
       grid.innerHTML = EVENT_PHOTOS.map((p, idx) => `
         <button type="button" class="show-shot" onclick="openLightbox(${idx})">
           <img src="${p.img}" alt="${p.alt}" style="object-position:${p.tile}" />
-          ${idx ? '' : `<span class="show-text"><b>${LATEST[currentLang][0]}</b><span>${LATEST[currentLang][1]}</span></span>`}
+          ${idx ? `<span class="l3"><i></i><b>${p.cap ? p.cap[currentLang] : p.alt}</b></span>` : `<span class="show-text"><b>${LATEST[currentLang][0]}</b><span>${LATEST[currentLang][1]}</span></span>`}
         </button>`).join('');
     }
 
@@ -2099,7 +2190,7 @@
       ng.clearRect(0, 0, ncv.width, ncv.height);
       nameLetters.slice().sort((a, b) => a.sc - b.sc).forEach(l => {
         ng.save(); softPlace(ng, l, NS);
-        ng.fillStyle = l === nameHover ? '#facc15' : '#ffffff';
+        ng.fillStyle = (l.gold !== (l === nameHover)) ? '#facc15' : '#ffffff';
         softPath(ng, l, 0); ng.fill(); ng.restore();
       });
     }
@@ -2654,7 +2745,7 @@
           <td class="opp">${b.opp}</td>
           <td class="ev">${b.ev}</td>
           <td class="loc">${b.loc}</td>
-          <td class="${cls}">${b.res === 'TBC' ? (currentLang === 'en' ? 'TO CONFIRM' : 'DA CONFERMARE') : b.res}</td>
+          <td class="${cls}"><span class="chip">${b.res === 'TBC' ? (currentLang === 'en' ? 'TO CONFIRM' : 'DA CONFERMARE') : b.res}</span></td>
         </tr>`;
       }).join('');
       if (window.reveal) reveal(document.querySelectorAll('#boutBody tr'), 0.04);
@@ -2694,6 +2785,7 @@
         thLoc: 'Sede',
         thRes: 'Esito',
         partLbl: 'Partners',
+        tk: ['13.12 Albisola · Masini vs Maloé Teresi · cintura Kombat Tour Italia · esito da confermare', '12.09 Aosta · Masini batte Mariana Hysolli ai punti', 'Pro 60 kg · Genova', 'Clan Area · Boccadasse Boxing Club', 'Matchmaking e stampa: info@martamerzmasini.it', 'Il gioco di Merz: gioca ora'],
         mPlay: 'Gioca', mMenu: 'Menu', mClose: 'Chiudi', msShows: 'Ultimi match e foto', msProfile: 'Chi è Marta', msRecord: 'Storico match', msContact: 'Sponsor e contatti', msGame: 'Il gioco di Merz', msGameS: 'Gioca ora', msGloves: 'Guantoni', msLang: 'Lingua', msMusic: 'Musica',
         gK1: 'Ultimo match', gS1: '13.12 · Albisola', gK2: 'Storico', gV2: '13 match', gK3: 'Vittorie', gV3: '5 tra W e pari', gK5: 'Profilo', gK6: 'Foto', gS6: '4 scatti', gK7: 'Il gioco', gS7: 'Gioca ora',
         calM1: 'Dic 2026', calK1: 'Italia vs Francia · Cintura Kombat Tour Italia', calR1: 'Esito da confermare', calM2: 'Set 2026', calR2: 'Vittoria ai punti',
@@ -2730,6 +2822,7 @@
         thLoc: 'Venue',
         thRes: 'Result',
         partLbl: 'Partners',
+        tk: ['13.12 Albisola · Masini vs Maloé Teresi · Kombat Tour Italia belt · result to confirm', '12.09 Aosta · Masini beats Mariana Hysolli on points', 'Pro 60 kg · Genova, Italy', 'Clan Area · Boccadasse Boxing Club', 'Matchmaking and press: info@martamerzmasini.it', 'The Merz game: play now'],
         mPlay: 'Play', mMenu: 'Menu', mClose: 'Close', msShows: 'Latest fights and photos', msProfile: 'Who Marta is', msRecord: 'Fight record', msContact: 'Sponsors and contact', msGame: 'The Merz game', msGameS: 'Play now', msGloves: 'Gloves', msLang: 'Language', msMusic: 'Music',
         gK1: 'Last fight', gS1: '13.12 · Albisola', gK2: 'Record', gV2: '13 fights', gK3: 'Wins', gV3: '5 wins & draws', gK5: 'Profile', gK6: 'Photos', gS6: '4 shots', gK7: 'The game', gS7: 'Play now',
         calM1: 'Dec 2026', calK1: 'Italy vs France · Kombat Tour Italia belt', calR1: 'Result to confirm', calM2: 'Sep 2026', calR2: 'Points win',
@@ -2751,9 +2844,64 @@
       renderDaznShows();
       filterBouts(activeFilter);
       if (document.getElementById('focusLightbox').classList.contains('open')) updateLightbox();
+      if (window.renderTicker) renderTicker();
+      if (typeof renderDaznShows === 'function') renderDaznShows();
     }
 
 
+
+
+    // ------------------------------------------------------------------
+    // BROADCAST: ticker, header progress line, sideways photo strip, count-ups
+    // ------------------------------------------------------------------
+    (() => {
+      const tk = document.getElementById('ticker'), line = document.getElementById('tkLine');
+      window.renderTicker = () => {
+        const items = LANG[currentLang].tk.map(t => `<span>${t}</span><i></i>`).join('');
+        line.innerHTML = items + items;
+      };
+      renderTicker();
+      const bar = document.createElement('i'); bar.id = 'progress'; document.getElementById('stickyChrome').appendChild(bar);
+
+      // photo strip: on wide screens the Ringside photos move sideways while you scroll down
+      const grid = document.getElementById('daznShowsGrid');
+      const pinW = document.createElement('div'); pinW.className = 'strip-pin';
+      const stick = document.createElement('div'); stick.className = 'strip-stick';
+      grid.parentNode.insertBefore(pinW, grid); pinW.appendChild(stick); stick.appendChild(grid);
+      let wide = false, travel = 0;
+      const measure = () => {
+        wide = innerWidth > 900 && !CALM;
+        document.body.classList.toggle('strip-on', wide);
+        if (!wide) { pinW.style.height = ''; grid.style.transform = ''; return; }
+        travel = Math.max(0, grid.scrollWidth - stick.clientWidth);
+        pinW.style.height = (stick.offsetHeight + travel) + 'px';
+      };
+      addEventListener('resize', measure); addEventListener('load', measure); setTimeout(measure, 300);
+
+      const foot = document.querySelector('.dazn-footer'), heroT = document.getElementById('heroTrack');
+      const tick = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? (scrollY / max).toFixed(4) : 0})`;
+        const past = heroT.getBoundingClientRect().bottom < innerHeight * 0.6, atFoot = foot.getBoundingClientRect().top < innerHeight;
+        tk.classList.toggle('on', past && !atFoot);
+        if (wide) {
+          const r = pinW.getBoundingClientRect(), k = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - stick.offsetHeight)));
+          grid.style.transform = `translate3d(${(-k * travel).toFixed(1)}px,0,0)`;
+          grid.querySelectorAll('img').forEach((im, i) => { im.style.transform = `translate3d(${((k - i * 0.25) * -40).toFixed(1)}px,0,0) scale(1.12)`; });
+        }
+      };
+      addEventListener('scroll', tick, { passive: true }); tick();
+
+      // numbers in the guide bar count up when they arrive
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        const el = e.target, m = el.textContent.match(/^(\d+)(.*)$/); if (!m || CALM) return;
+        const n = +m[1], rest = m[2], t0 = performance.now();
+        const st = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + rest; if (k < 1) requestAnimationFrame(st); };
+        requestAnimationFrame(st);
+      }), { threshold: 0.6 });
+      document.querySelectorAll('.g-v').forEach(el => io.observe(el));
+    })();
 
     // Phone menu sheet
     function syncSheet() {
