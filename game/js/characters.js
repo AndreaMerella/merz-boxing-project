@@ -560,10 +560,10 @@ const Characters = (() => {
     scale: 1.15,   // she stands taller than Merz
     colors: {
       type: 'boxer',  // Merz's poses...
-      sprite: 'boss', // ...in her own colours: black hair, green, white, orange
-      skin: '#e8c4a0', hair: '#111111',
-      top: '#1a6b1a', shorts: '#ffffff', shortsAccent: '#ff8c00',
-      gloves: '#228b22', shoes: '#1a1a1a', headband: '#ff8c00'
+      sprite: 'boss', // ...repainted: brown hair, green and white kit, black gloves
+      skin: '#f0cfae', hair: '#4a2c1c',
+      top: '#0e5a2c', shorts: '#167a40', shortsAccent: '#ffffff',
+      gloves: '#22a35a', shoes: '#1a1a1a', headband: null
     },
     hurtboxes: {
       stand: [{ x: -18, y: -120, w: 36, h: 120 }],

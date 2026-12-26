@@ -10,12 +10,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body>
-  <!-- No landing screen — game loads straight into difficulty select -->
   <!-- Menu screen kept hidden for "quit to menu" flow -->
   <div id="menuScreen" class="overlay-screen" style="display:none;"></div>
+
+  <div id="titleScreen" class="overlay-screen">
+    <h1 class="sr-only">MERZ, the fighting game</h1>
+    <p class="title-press"><span class="kbd-only">Press any key</span><span class="touch-only">Tap to start</span></p>
+    <p class="title-skip"><span class="kbd-only">Any key to skip</span><span class="touch-only">Tap to skip</span></p>
+  </div>
 
   <div id="difficultyScreen" class="overlay-screen">
     <div class="menu-content">
@@ -76,6 +81,7 @@
 
   <div id="vsScreen" class="overlay-screen">
     <div class="vs-backdrop" id="vsBackdrop"></div>
+    <div class="vs-boss-title" aria-hidden="true">FINAL BOSS</div>
     <div class="vs-content">
       <div class="vs-fighter vs-left">
         <canvas id="vsP1Canvas" width="400" height="600"></canvas>
@@ -99,15 +105,32 @@
     <div class="menu-content">
       <h2 class="screen-title" id="matchEndTitle">K.O.</h2>
       <p class="match-end-sub" id="matchEndSub">MERZ WINS</p>
+      <dl class="match-stats" id="matchStats"></dl>
+      <ol class="match-ladder" id="matchLadder"></ol>
       <p class="match-ladder-info" id="matchLadderInfo"></p>
       <div class="menu-buttons">
         <button class="menu-btn" id="btnNextFight">NEXT OPPONENT</button>
         <button class="menu-btn" id="btnRematch" style="display:none;">RETRY</button>
-        <button class="menu-btn" id="btnCharSelect">NEW RUN</button>
+        <button class="menu-btn is-line" id="btnPoster">FIGHT POSTER</button>
+        <button class="menu-btn is-line" id="btnCharSelect">NEW RUN</button>
         <button class="menu-btn secondary" id="btnMainMenu">QUIT</button>
       </div>
       <button class="menu-btn install-btn" hidden>INSTALL THE GAME</button>
       <p class="install-tip" role="status"></p>
+    </div>
+  </div>
+
+  <div id="posterScreen" class="overlay-screen" role="dialog" aria-modal="true" aria-label="Fight poster">
+    <div class="poster-box">
+      <img id="posterImg" alt="" />
+      <div class="poster-side">
+        <h2 class="screen-title">YOUR POSTER</h2>
+        <label for="posterName">Your name on it</label>
+        <input id="posterName" type="text" maxlength="18" autocomplete="nickname" placeholder="Name" />
+        <button class="menu-btn" id="btnPosterShare" hidden>SHARE</button>
+        <button class="menu-btn" id="btnPosterSave">SAVE IMAGE</button>
+        <button class="menu-btn secondary" id="btnPosterClose">CLOSE</button>
+      </div>
     </div>
   </div>
 
@@ -146,20 +169,21 @@
       document.body.appendChild(d);
     };
   </script>
-  <script src="js/input.js?v=17"></script>
-  <script src="js/audio.js?v=17"></script>
-  <script src="js/characters.js?v=17"></script>
-  <script src="js/particles.js?v=17"></script>
-  <script src="js/fighter.js?v=17"></script>
-  <script src="js/ai.js?v=17"></script>
-  <script src="js/stage.js?v=17"></script>
-  <script src="js/stageprops.js?v=17"></script>
-  <script src="js/hud.js?v=17"></script>
-  <script src="js/sprites.js?v=17"></script>
-  <script src="js/renderer.js?v=17"></script>
-  <script src="js/engine.js?v=17"></script>
-  <script src="js/touch.js?v=17"></script>
-  <script src="js/install.js?v=17"></script>
-  <script src="js/main.js?v=17"></script>
+  <script src="js/input.js?v=18"></script>
+  <script src="js/audio.js?v=18"></script>
+  <script src="js/characters.js?v=18"></script>
+  <script src="js/particles.js?v=18"></script>
+  <script src="js/fighter.js?v=18"></script>
+  <script src="js/ai.js?v=18"></script>
+  <script src="js/stage.js?v=18"></script>
+  <script src="js/stageprops.js?v=18"></script>
+  <script src="js/hud.js?v=18"></script>
+  <script src="js/sprites.js?v=18"></script>
+  <script src="js/renderer.js?v=18"></script>
+  <script src="js/show.js?v=18"></script>
+  <script src="js/engine.js?v=18"></script>
+  <script src="js/touch.js?v=18"></script>
+  <script src="js/install.js?v=18"></script>
+  <script src="js/main.js?v=18"></script>
 </body>
 </html>

@@ -80,6 +80,8 @@ const Stage = (() => {
     return currentKey;
   }
 
+  const homeStage = type => CHAR_STAGE[type] || 'boccadasse';
+
   function getStageName(key) {
     return STAGE_NAMES[key || currentKey] || key || currentKey;
   }
@@ -179,7 +181,7 @@ const Stage = (() => {
 
   function getShake() { return { x: shakeX, y: shakeY }; }
 
-  return {
+  return { homeStage,
     loadBackgrounds, setStage, pickStageForMatch, getCurrentKey, getStageName, getStageBgKey,
     update, render, triggerShake, triggerFlash, getShake
   };

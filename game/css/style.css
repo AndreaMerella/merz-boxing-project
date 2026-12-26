@@ -868,3 +868,101 @@ body.touch-on .kbd-only { display: none; }
   .vs-stage-name { bottom: 34px !important; font-size: 11px !important; }
   .vs-skip-hint { bottom: 10px !important; font-size: 9px !important; }
 }
+
+/* ================= The show: titles, winner, belt, poster ================= */
+#showCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; display: none; background: #000; }
+body.show-on #showCanvas { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.touch-only { display: none; }
+body.touch-on .touch-only { display: inline; }
+#titleScreen { background: none; backdrop-filter: none; cursor: pointer; }
+.title-press, .title-skip { position: absolute; font-family: 'Oswald', sans-serif; font-weight: 700; color: #fff; }
+.title-press { left: 5.5vw; top: 62%; font-size: clamp(1.3rem, 5vh, 2.4rem); opacity: 0; }
+#titleScreen.ready .title-press { animation: pressBlink 1.4s .5s steps(1) infinite; }
+.title-skip { right: 24px; top: 20px; font-size: .95rem; font-weight: 600; opacity: .6; }
+#titleScreen.ready .title-skip { display: none; }
+@keyframes pressBlink { 0%, 65% { opacity: 1; } 66%, 100% { opacity: 0; } }
+body.show-on #difficultyScreen { background: none; backdrop-filter: none; justify-content: flex-start; }
+body.show-on #difficultyScreen .menu-content { width: auto; margin-left: 5.5vw; text-align: left; margin-top: 42vh; }
+body.show-on #difficultyScreen .menu-buttons { align-items: flex-start; }
+#difficultyScreen .screen-title { margin-bottom: 14px; color: #fff; font-size: 1.5rem; }
+
+.menu-btn.is-line { background: rgba(7,9,12,.5); color: #fff; border: 1px solid rgba(255,255,255,.6); }
+.menu-btn.is-line:hover { background: #fff; color: #07090c; }
+.menu-btn:focus-visible, #posterName:focus-visible { outline: 3px solid #facc15; outline-offset: 3px; }
+
+/* result panel: left side, the fighter has the right */
+#matchEndScreen { justify-content: flex-start; padding: 24px 0; overflow-y: auto; }
+body.show-on #matchEndScreen { background: linear-gradient(90deg, rgba(5,6,9,.93) 0, rgba(5,6,9,.82) 28%, rgba(5,6,9,0) 58%); backdrop-filter: none; }
+#matchEndScreen .menu-content { text-align: left; width: 38vw; max-width: 500px; min-width: 330px; margin: auto auto auto 5.5vw; }
+#matchEndScreen.is-loss { justify-content: center; }
+#matchEndScreen.is-loss .menu-content { margin: auto; }
+#matchEndScreen .screen-title { font-size: clamp(2.2rem, 5.4vw, 4.4rem); line-height: 1; letter-spacing: 0; margin-bottom: 10px; text-wrap: balance; }
+#matchEndScreen.is-champ .screen-title { font-size: clamp(2.6rem, 7vw, 6rem); }
+#matchEndScreen.is-loss .screen-title { color: #fff; }
+.match-end-sub { color: #fff; letter-spacing: 0; font-size: 1.25rem; font-weight: 600; margin-bottom: 14px; }
+.match-stats { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-bottom: 18px; }
+.match-stats dt { font: 600 .85rem 'Oswald', sans-serif; color: #a3b0c2; }
+.match-stats dd { font: 700 1.25rem 'Oswald', sans-serif; color: #fff; }
+.match-ladder { list-style: none; display: flex; gap: 6px; margin-bottom: 8px; }
+.match-ladder li { position: relative; flex: 1; max-width: 66px; aspect-ratio: 1; background: #131822; border: 2px solid #2d3647; }
+.match-ladder canvas { display: block; width: 100%; height: 100%; }
+.match-ladder span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.match-ladder .done canvas { filter: grayscale(1) brightness(.5); }
+.match-ladder .done::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 2.5px), #facc15 calc(50% - 2px), #facc15 calc(50% + 2px), transparent calc(50% + 2.5px)); }
+.match-ladder .next { border-color: #facc15; }
+.match-ladder-info { font: 600 1rem 'Oswald', sans-serif; letter-spacing: 0; text-transform: none; margin-bottom: 18px; }
+#matchEndScreen .menu-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#matchEndScreen .menu-btn { min-width: 0; padding: 13px 14px; }
+#matchEndScreen #btnNextFight, #matchEndScreen #btnRematch, #matchEndScreen.is-champ #btnPoster { grid-column: 1 / -1; }
+#matchEndScreen.is-champ #btnPoster { background: #facc15; color: #07090c; border-color: #facc15; }
+#matchEndScreen .menu-btn.secondary { color: #cbd5e1; border-color: #475569; }
+#matchEndScreen.is-win #btnMainMenu { grid-column: 1 / -1; }
+#matchEndScreen.is-win .menu-content { animation: panelIn .5s .55s cubic-bezier(.2,.8,.2,1) both; }
+#matchEndScreen.is-champ .menu-content { animation: panelIn .6s 3.3s cubic-bezier(.2,.8,.2,1) both; }
+#matchEndScreen.is-champ { background-size: 200% 100%; }
+@keyframes panelIn { from { opacity: 0; visibility: hidden; transform: translateX(-50px); } to { opacity: 1; visibility: visible; transform: none; } }
+
+#posterScreen { z-index: 160; background: rgba(5,6,9,.9); padding: 20px; }
+.poster-box { display: flex; align-items: center; justify-content: center; gap: 44px; max-height: 100%; }
+#posterImg { height: min(86vh, 860px); aspect-ratio: 4 / 5; box-shadow: 0 24px 80px rgba(0,0,0,.7); transform: rotate(-1.5deg); animation: posterIn .5s cubic-bezier(.2,1.3,.4,1); }
+@keyframes posterIn { from { transform: rotate(-9deg) scale(.7); opacity: 0; } }
+.poster-side { display: flex; flex-direction: column; gap: 10px; width: 250px; }
+.poster-side .screen-title { margin-bottom: 10px; letter-spacing: 0; }
+.poster-side label { font: 600 1rem 'Oswald', sans-serif; color: #cbd5e1; }
+#posterName { background: #131822; border: 1px solid #475569; color: #fff; font: 600 1.1rem 'Oswald', sans-serif; padding: 11px 14px; margin-bottom: 8px; width: 100%; border-radius: 4px; }
+.poster-side .menu-btn[hidden] { display: none; }
+
+/* the boss gets her own entrance */
+.vs-boss-title { display: none; }
+#vsScreen.is-boss .vs-boss-title { display: block; position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; font: 700 20vw/1 'Oswald', sans-serif; color: rgba(34,163,90,.2); white-space: nowrap; animation: bossTitle 4.5s linear both; }
+@keyframes bossTitle { from { transform: scale(1.5); } 12% { transform: scale(1.04); } to { transform: scale(.97); } }
+#vsScreen.is-boss::before { background: radial-gradient(ellipse at 76% 55%, rgba(34,163,90,.4), transparent 45%), linear-gradient(90deg, rgba(5,6,9,.75), transparent 45%); }
+#vsScreen.is-boss .vs-right { animation: bossIn 1s .7s cubic-bezier(.2,1,.3,1) both; }
+#vsScreen.is-boss .vs-right canvas { filter: drop-shadow(0 0 26px rgba(60,220,130,.55)); max-height: 88vh; }
+#vsScreen.is-boss .vs-right .vs-fighter-name { color: #4ade80; }
+#vsScreen.is-boss .vs-stage-name { font: 600 1.15rem 'Oswald', sans-serif; letter-spacing: 0; text-transform: none; color: #fff; }
+@keyframes bossIn { from { opacity: 0; transform: scale(1.5); filter: brightness(0); } 55% { opacity: 1; transform: none; filter: brightness(0); } to { filter: none; } }
+.cs-desc:first-child { padding-left: 116px; } .cs-desc:last-child { padding-right: 170px; }
+
+@media (max-height: 560px) {
+  body.show-on #difficultyScreen .menu-content { margin-top: 46vh; }
+  body.show-on #difficultyScreen .menu-buttons { flex-direction: row; }
+  body.show-on #difficultyScreen .menu-btn { min-width: 0; }
+  body.show-on #difficultyScreen .back-btn { margin-top: 10px; margin-left: 90px; }
+  #vsScreen.is-boss .vs-right canvas { max-height: 66vh; }
+  .title-press { top: 64%; }
+  #matchEndScreen { padding: 8px 0; }
+  #matchEndScreen .menu-content { width: 46vw; min-width: 0; }
+  #matchEndScreen .screen-title { font-size: 34px !important; margin-bottom: 2px !important; }
+  .match-end-sub { font-size: .95rem; margin-bottom: 6px; }
+  .match-stats { gap: 2px 18px; margin-bottom: 8px; } .match-stats dt { font-size: .7rem; } .match-stats dd { font-size: .95rem; line-height: 1.2; }
+  .match-ladder li { max-width: 40px; } .match-ladder { margin-bottom: 4px; } .match-ladder-info { font-size: .8rem; margin-bottom: 8px; }
+  #matchEndScreen .menu-buttons { gap: 6px !important; } #matchEndScreen .menu-btn { padding: 7px 8px !important; font-size: 13px !important; }
+  .poster-side { gap: 6px; } .poster-side .screen-title { margin-bottom: 0 !important; } #posterName { padding: 6px 10px; margin-bottom: 2px; }
+  body:has(#matchEndScreen.active) .back-to-site { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #titleScreen.ready .title-press { animation: none; opacity: 1; }
+  #matchEndScreen .menu-content, #posterImg, .vs-boss-title, #vsScreen.is-boss .vs-right { animation: none !important; }
+}

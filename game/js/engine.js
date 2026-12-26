@@ -35,6 +35,10 @@ const Engine = (() => {
   let pendingMatch = null;
   let vsSkipRequested = false;
 
+  // What the winner's screen and the poster tell about the match
+  let stats = null;
+  let slowMs = 0; // slow motion after the last punch, in real milliseconds
+
   function init() {
     InputManager.init();
     GameAudio.init();
@@ -75,6 +79,8 @@ const Engine = (() => {
     isVsAI = vsAI;
     projectiles = [];
     currentRound = 1;
+    stats = { combo: 0, lost: 0, seconds: 0, ko: false };
+    slowMs = 0;
     p1.roundsWon = 0;
     p2.roundsWon = 0;
     // Stage already picked by startMatch() before VS screen;
@@ -119,7 +125,9 @@ const Engine = (() => {
     if (!running) return;
     const dt = now - lastTime;
     lastTime = now;
-    accumulator += Math.min(dt, 100); // cap to prevent spiral
+    const step = Math.min(dt, 100); // cap to prevent spiral
+    if (slowMs > 0 && !isPaused) slowMs -= step;
+    accumulator += slowMs > 0 && !isPaused ? step * 0.3 : step;
 
     while (accumulator >= TICK_RATE) {
       fixedUpdate();
@@ -218,6 +226,7 @@ const Engine = (() => {
       p2.update(emptyInput(), p1);
       ParticleSystem.update();
       Stage.update();
+      HUD.update(p1, p2);
       InputManager.endFrame();
       return;
     }
@@ -291,6 +300,8 @@ const Engine = (() => {
         }
       }
     }
+
+    if (p2.comboTimer > 0) stats.combo = Math.max(stats.combo, p2.comboCount);
 
     // Round timer
     roundTimerFrames++;
@@ -427,6 +438,7 @@ const Engine = (() => {
             if (defender.state === FighterStates.KO) {
               ParticleSystem.koExplosion(impactX, impactY);
               Stage.triggerShake(10, 20);
+              slowMs = 1100;
               Stage.triggerFlash();
             }
           } else if (result === 'blocked') {
@@ -474,6 +486,9 @@ const Engine = (() => {
     if (state === GameState.ROUND_END || state === GameState.MATCH_END) return;
     state = GameState.ROUND_END;
     roundEndTimer = 120;
+    stats.lost += p1.maxHealth - Math.max(0, p1.health);
+    stats.seconds += 99 - roundTimer;
+    stats.ko = p2.health <= 0;
 
     if (p1.health <= 0 && p2.health > 0) {
       p2.roundsWon++;
@@ -595,6 +610,7 @@ const Engine = (() => {
   function getP2() { return p2; }
   function getRound() { return currentRound; }
   function getTimer() { return roundTimer; }
+  function getStats() { return stats; }
 
   function resumeGame() {
     isPaused = false;
@@ -610,7 +626,7 @@ const Engine = (() => {
 
   function enterVsScreen(c1, c2, vsAI, onReady) {
     pendingMatch = { c1, c2, vsAI, onReady };
-    vsTimer = 150; // 2.5 seconds at 60fps
+    vsTimer = c2.isBoss ? 270 : 150; // 2.5 seconds at 60fps, longer for the boss's entrance
     vsSkipRequested = false;
     state = GameState.VS_SCREEN;
   }
@@ -618,7 +634,7 @@ const Engine = (() => {
   return {
     init, start, setState, getState,
     setupMatch, startRound, resumeGame, quitToMenu, enterVsScreen, togglePause, isPaused: getPaused,
-    getP1, getP2, getRound, getTimer,
+    getP1, getP2, getRound, getTimer, getStats,
     GameState
   };
 })();

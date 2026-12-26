@@ -1,5 +1,5 @@
 // Paths are relative to this file, so it works on a domain root and in a subfolder (GitHub Pages).
-const CACHE_NAME = 'merz-v3';
+const CACHE_NAME = 'merz-v4';
 const ASSETS = [
   'game/index.html',
   'game/css/style.css',
@@ -14,6 +14,7 @@ const ASSETS = [
   'game/js/hud.js',
   'game/js/sprites.js',
   'game/js/renderer.js',
+  'game/js/show.js',
   'game/js/engine.js',
   'game/js/touch.js',
   'game/js/install.js',
@@ -23,7 +24,8 @@ const ASSETS = [
   'game/assets/sprites/maranza.webp',
   'game/assets/sprites/lawyer.webp',
   'game/assets/sprites/ultras.webp',
-  'game/assets/sprites/harbour.webp'
+  'game/assets/sprites/harbour.webp',
+  'game/assets/sprites/boss.webp'
 ];
 
 self.addEventListener('install', (e) => {

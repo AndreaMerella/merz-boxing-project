@@ -252,6 +252,42 @@ const GameAudio = (() => {
     crunchTone(150, 0.1, 0.1);
   }
 
+  // ========== SHOW: titles, wins, the belt ==========
+  const ready = () => !!ctx && ctx.state === 'running';
+
+  function note(freq, at, dur, type, vol) {
+    const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012);
+    g.gain.setValueAtTime(vol * 0.8, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(sfxGain); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function fanfare(big) {
+    ensureCtx();
+    const C = 523.25, E = 659.25, G = 783.99, A = 880, B = 987.77, C2 = 1046.5, D2 = 1174.7, E2 = 1318.5;
+    const line = big
+      ? [[C, 0, .16], [C, .18, .16], [C, .36, .16], [E, .54, .5], [C, 1.08, .16], [E, 1.26, .16], [G, 1.44, .8], [A, 2.3, .25], [B, 2.58, .25], [C2, 2.86, .5], [D2, 3.4, .25], [E2, 3.68, 1.6]]
+      : [[C, 0, .12], [E, .13, .12], [G, .26, .12], [C2, .39, .3], [G, .72, .12], [C2, .86, .7]];
+    line.forEach(([f, at, d]) => { note(f, at, d, 'square', 0.07); note(f / 2, at, d, 'sawtooth', 0.05); note(f * 0.749, at, d, 'square', 0.03); });
+  }
+  function cheer(seconds) {
+    ensureCtx();
+    const n = Math.floor(ctx.sampleRate * seconds), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = buf;
+    [[700, .11], [1500, .07], [2600, .03]].forEach(([f, v], i) => {
+      const b = ctx.createBiquadFilter(), g = ctx.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = 1.4;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.25);
+      for (let k = 1; k < seconds * 3; k++) g.gain.linearRampToValueAtTime(v * (0.7 + 0.3 * Math.sin(k * 1.7 + i)) * (1 - k / (seconds * 3)), t + 0.25 + k / 3.3);
+      g.gain.linearRampToValueAtTime(0.0001, t + seconds);
+      s.connect(b).connect(g).connect(sfxGain);
+    });
+    s.start();
+  }
+  function slam() { tone(90, 0.35, 'sine', 0.3, true, 30); noise(0.18, 0.22, 200, 2400); }
+  function riser() { tone(110, 1.9, 'sawtooth', 0.05, true, 880); tone(165, 1.9, 'triangle', 0.08, true, 1320); }
+  function firework() { noise(0.5, 0.12, 900, 5200); tone(140, 0.25, 'sine', 0.1, true, 45); }
+
   // ========== 8-BIT STAGE MUSIC ==========
   //
   // Each stage has a simple looping sequence of notes played with
@@ -427,6 +463,7 @@ const GameAudio = (() => {
     block, whiff, ko, roundBell,
     superActivate, menuSelect, menuConfirm,
     footstep, propPickup, propThrow, propBreak,
+    ready, fanfare, cheer, slam, riser, firework,
     startMusic, stopMusic, toggleMusic, toggleSfx,
     isMusicOn, isSfxOn
   };

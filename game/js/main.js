@@ -12,6 +12,7 @@ const Game = (() => {
   let arcadeOpponents = [];
   let arcadeIndex = 0;
   let arcadeWins = 0;
+  let level = 'medium';
 
   // Timers for staged selection flow
   let aiPickTimeout = null;
@@ -22,13 +23,36 @@ const Game = (() => {
   function init() {
     Engine.init();
     Engine.start();
+    Show.init();
     TouchControls.init();
     setupMenuListeners();
     buildCharGrid();
 
-    // Skip landing — go straight to difficulty select
     selectedMode = 'ai';
-    showScreen('difficultyScreen');
+    openTitle();
+  }
+
+  // ===== Title =====
+  // The opening plays once per visit. First press skips it, the next one goes to the difficulty menu.
+  let titleShow = null;
+  function openTitle() {
+    let seen = false; try { seen = sessionStorage.getItem('merz-intro') === '1'; sessionStorage.setItem('merz-intro', '1'); } catch (_) {}
+    showScreen('titleScreen');
+    titleShow = Show.title(seen);
+    const press = e => {
+      if (!document.getElementById('titleScreen').classList.contains('active')) return;
+      if (e.type === 'keydown' && (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab')) return;
+      if (e.target.closest && e.target.closest('#btnBackToSite, #audioToggle')) return;
+      if (e.type === 'keydown') e.preventDefault();
+      GameAudio.ensureCtx();
+      if (!titleShow.over()) { titleShow = titleShow.skip(); return; }
+      GameAudio.menuConfirm();
+      showScreen('difficultyScreen');
+    };
+    addEventListener('keydown', press);
+    document.addEventListener('click', press);
+    const hint = () => { document.getElementById('titleScreen').classList.toggle('ready', titleShow.over()); if (document.getElementById('titleScreen').classList.contains('active')) setTimeout(hint, 120); };
+    hint();
   }
 
   function buildArcadeLadder() {
@@ -57,6 +81,7 @@ const Game = (() => {
       btn.addEventListener('click', () => {
         GameAudio.menuConfirm();
         AIController.setDifficulty(btn.dataset.diff);
+        level = btn.dataset.diff;
         enterCharSelect();
       });
     });
@@ -76,20 +101,20 @@ const Game = (() => {
     // Match end buttons
     document.getElementById('btnRematch').addEventListener('click', () => {
       GameAudio.menuConfirm();
-      document.getElementById('matchEndScreen').classList.remove('active');
+      closeEndScreen();
       AIController.reset();
       Engine.setupMatch(p1Char, p2Char, selectedMode === 'ai');
     });
 
     document.getElementById('btnNextFight').addEventListener('click', () => {
       GameAudio.menuConfirm();
-      document.getElementById('matchEndScreen').classList.remove('active');
+      closeEndScreen();
       advanceArcade();
     });
 
     document.getElementById('btnCharSelect').addEventListener('click', () => {
       GameAudio.menuSelect();
-      document.getElementById('matchEndScreen').classList.remove('active');
+      closeEndScreen();
       enterCharSelect();
     });
 
@@ -97,6 +122,15 @@ const Game = (() => {
       GameAudio.menuSelect();
       window.location.href = '../site/index.html';
     });
+
+    document.getElementById('btnPoster').addEventListener('click', () => { GameAudio.menuConfirm(); openPoster(true); });
+    document.getElementById('btnPosterClose').addEventListener('click', () => { GameAudio.menuSelect(); openPoster(false); });
+    document.getElementById('btnPosterSave').addEventListener('click', savePoster);
+    const share = document.getElementById('btnPosterShare');
+    let canShare = false; try { canShare = !!navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }); } catch (_) {}
+    share.hidden = !canShare; share.addEventListener('click', sharePoster);
+    let nameT = 0; document.getElementById('posterName').addEventListener('input', () => { clearTimeout(nameT); nameT = setTimeout(drawPoster, 250); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('posterScreen').classList.contains('active')) openPoster(false); });
 
     // Audio toggle buttons
     document.getElementById('btnToggleMusic').addEventListener('click', () => {
@@ -137,21 +171,88 @@ const Game = (() => {
     startMatch();
   }
 
+  // ===== Result, ladder, poster =====
+
+  let result = null;
+  const LEVEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+
+  function buildResult(champion) {
+    const s = Engine.getStats(), round = Engine.getRound(), perfect = s.lost === 0;
+    result = {
+      char: p1Char, foe: p2Char, champion, stage: Stage.getCurrentKey(),
+      beaten: arcadeOpponents.slice(0, arcadeIndex + 1),
+      diff: LEVEL[level] + ' mode',
+      line: s.ko ? `K.O. in round ${round}${perfect ? ', without a scratch' : ''}` : 'On points'
+    };
+    const rows = [[s.ko ? 'K.O.' : 'Points', `Round ${round}`], ['Best combo', s.combo > 1 ? `${s.combo} hits` : 'None'], ['Time', `${s.seconds} s`]];
+    if (perfect) rows.push(['Perfect', 'No damage']);
+    document.getElementById('matchStats').innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  }
+
+  // The road to the belt: beaten, next, still to come
+  function buildLadder(done) {
+    const el = document.getElementById('matchLadder'); el.innerHTML = '';
+    arcadeOpponents.forEach((c, i) => {
+      const li = document.createElement('li'), cv = document.createElement('canvas');
+      cv.width = cv.height = 96;
+      const src = SpriteSystem.getSource(c.colors.sprite || c.colors.type), f = SpriteSystem.raw(c.colors.type, 0);
+      const side = f[3] * 0.36, cx = f[4] + (c.colors.type === 'boxer' ? 40 : 0);
+      if (src) cv.getContext('2d').drawImage(src, f[0] + Math.max(0, Math.min(f[2] - side, cx - side / 2)), f[1], side, side, 0, 0, 96, 96);
+      li.className = i < done ? 'done' : i === done ? 'next' : '';
+      li.title = c.name; li.append(cv);
+      const st = document.createElement('span'); st.textContent = `${c.name}: ${i < done ? 'beaten' : i === done ? 'next' : 'to come'}`; li.append(st);
+      el.append(li);
+    });
+  }
+
+  let posterCanvas = null;
+  function drawPoster() {
+    const name = document.getElementById('posterName').value.trim();
+    posterCanvas = Show.poster(result, name);
+    const img = document.getElementById('posterImg');
+    img.src = posterCanvas.toDataURL('image/jpeg', 0.9);
+    img.alt = result.champion ? `Poster: ${result.char.name}, undisputed champion` : `Poster: ${result.char.name} beats ${result.foe.name}`;
+  }
+  const posterFile = () => new Promise(ok => posterCanvas.toBlob(b => ok(new File([b], result.champion ? 'merz-champion.png' : 'merz-win.png', { type: 'image/png' })), 'image/png'));
+  async function savePoster() {
+    const f = await posterFile(), a = document.createElement('a');
+    a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  async function sharePoster() {
+    const f = await posterFile();
+    try { await navigator.share({ files: [f], title: 'MERZ' }); } catch (e) { if (e.name !== 'AbortError') savePoster(); }
+  }
+  function openPoster(open) {
+    document.getElementById('posterScreen').classList.toggle('active', open);
+    if (open) { drawPoster(); document.getElementById('btnPosterClose').focus(); }
+    else document.getElementById('btnPoster').focus();
+  }
+
+  function closeEndScreen() {
+    document.getElementById('matchEndScreen').classList.remove('active');
+    Show.stop();
+  }
+  function openEndScreen(kind) {
+    const el = document.getElementById('matchEndScreen');
+    el.classList.remove('is-win', 'is-champ', 'is-loss');
+    void el.offsetWidth; // restart the entrance
+    el.classList.add('active', 'is-' + kind);
+    document.getElementById('btnPoster').style.display = kind === 'loss' ? 'none' : '';
+  }
+
   function showChampionScreen() {
-    const endScreen = document.getElementById('matchEndScreen');
-    const title = document.getElementById('matchEndTitle');
-    const sub = document.getElementById('matchEndSub');
-    const ladder = document.getElementById('matchLadderInfo');
-    title.textContent = 'CHAMPION!';
-    sub.textContent = `${p1Char.name} IS THE UNDISPUTED P4P QUEEN!`;
-    if (ladder) ladder.textContent = `${arcadeWins} WINS — ALL OPPONENTS DEFEATED`;
+    document.getElementById('matchEndTitle').textContent = 'CHAMPION';
+    document.getElementById('matchEndSub').textContent = `${p1Char.name} takes the belt from Katy Tailor.`;
+    document.getElementById('matchLadderInfo').textContent = `${arcadeOpponents.length} fights, ${arcadeOpponents.length} wins`;
+    buildResult(true);
+    buildLadder(arcadeOpponents.length);
+    Show.champion(result);
     document.getElementById('btnNextFight').style.display = 'none';
     document.getElementById('btnRematch').style.display = 'none';
-    endScreen.classList.add('active');
+    openEndScreen('champ');
   }
 
   function handleMatchEnd(winnerIsP1) {
-    const endScreen = document.getElementById('matchEndScreen');
     const title = document.getElementById('matchEndTitle');
     const sub = document.getElementById('matchEndSub');
     const ladder = document.getElementById('matchLadderInfo');
@@ -161,7 +262,6 @@ const Game = (() => {
     if (winnerIsP1) {
       arcadeWins++;
       const isBossFight = p2Char.isBoss;
-      const isLastRegular = arcadeIndex >= arcadeOpponents.length - 1;
 
       if (isBossFight) {
         // Beat the boss!
@@ -169,33 +269,38 @@ const Game = (() => {
         return;
       }
 
-      title.textContent = 'K.O.!';
-      sub.textContent = `${p1Char.name} WINS!`;
+      title.textContent = `${p1Char.name} WINS`;
+      sub.textContent = `${p2Char.name} is beaten.`;
+      buildResult(false);
+      buildLadder(arcadeIndex + 1);
+      Show.victory(result);
       if (ladder) {
         const remaining = arcadeOpponents.length - arcadeIndex - 1;
         const nextName = arcadeOpponents[arcadeIndex + 1]
           ? arcadeOpponents[arcadeIndex + 1].name : '???';
         if (remaining === 1 && arcadeOpponents[arcadeIndex + 1].isBoss) {
-          ladder.textContent = `${arcadeWins} WIN${arcadeWins > 1 ? 'S' : ''} — FINAL BOSS: ${nextName}`;
+          ladder.textContent = `Last fight: ${nextName}, for the belt`;
         } else {
-          ladder.textContent = `${arcadeWins} WIN${arcadeWins > 1 ? 'S' : ''} — ${remaining} OPPONENT${remaining > 1 ? 'S' : ''} LEFT`;
+          ladder.textContent = `Next: ${nextName}. ${remaining} fights to the belt`;
         }
       }
       nextBtn.style.display = '';
       nextBtn.textContent = arcadeOpponents[arcadeIndex + 1] && arcadeOpponents[arcadeIndex + 1].isBoss
-        ? 'FINAL BOSS' : 'NEXT OPPONENT';
+        ? 'FACE KATY TAILOR' : 'NEXT OPPONENT';
       rematchBtn.style.display = 'none';
+      openEndScreen('win');
     } else {
       // Player lost
       title.textContent = 'DEFEATED';
-      sub.textContent = `${p2Char.name} WINS`;
-      if (ladder) ladder.textContent = `ARCADE RUN: ${arcadeWins} WIN${arcadeWins > 1 ? 'S' : ''}`;
+      sub.textContent = `${p2Char.name} wins this one.`;
+      if (ladder) ladder.textContent = 'Retry and keep your place on the ladder';
+      document.getElementById('matchStats').innerHTML = '';
+      buildLadder(arcadeIndex);
       nextBtn.style.display = 'none';
       rematchBtn.style.display = '';
       rematchBtn.textContent = 'RETRY';
+      openEndScreen('loss');
     }
-
-    endScreen.classList.add('active');
   }
 
   // ===== Character Select Screen =====
@@ -410,8 +515,10 @@ const Game = (() => {
     // Show match info on VS screen
     const stageNameEl = document.getElementById('vsStageName');
     const isBoss = p2Char.isBoss;
+    document.getElementById('vsScreen').classList.toggle('is-boss', !!isBoss);
+    if (isBoss) GameAudio.riser();
     if (isBoss) {
-      stageNameEl.textContent = 'FINAL BOSS — ' + Stage.getStageName(stageKey);
+      stageNameEl.textContent = p2Char.description;
     } else {
       stageNameEl.textContent = `FIGHT ${arcadeIndex + 1} OF ${arcadeOpponents.length} — ${Stage.getStageName(stageKey)}`;
     }
@@ -542,6 +649,10 @@ const Game = (() => {
     if (id) {
       document.getElementById(id).classList.add('active');
     }
+    // the title scene stays on behind the difficulty menu; everything else has its own background
+    document.body.classList.toggle('show-menu', id === 'difficultyScreen');
+    if (id !== 'titleScreen' && id !== 'difficultyScreen') Show.stop();
+    else if (!Show.active()) titleShow = Show.title(true);
   }
 
   // Start on DOM ready
