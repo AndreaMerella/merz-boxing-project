@@ -13,8 +13,9 @@ Static files, no build step. Serve the root (`python3 -m http.server 8000`) and 
 - Intro gate `#bellGate`: ropes + mark; `enterRingWithBell()` rings the bell, starts the music, flies the mark to `#brandMark`. Skipped only when coming back from the game.
 - Hero: WebGL rig (`rigMake`, `rigDraw`, body / arm / fist from `assets/hero-body.jpg`, `arm.webp`, `fist.webp`). Scroll drives `scrollK`; at contact `lensHit()` shakes `#siteShell`, splits colours (SVG filter `#caSplit`), flashes and draws hairline cracks.
 - Gloves: only through Red / Blue (`setFight`). Off by default; with gloves on, `#nameHit` and `#merzHit` take punches and she counters (`counterFist`).
-- Data: `BOUTS` (record, newest first, `res: 'TBC'` = result to confirm), `EVENT_PHOTOS`, `LATEST`, the guide bar `.guide` and calendar `.cal`.
-- Movement: wheel glide, `reveal()` on scroll, partners marquee, reel autoplay. Everything respects `prefers-reduced-motion` (`CALM`), except the scroll punch, which follows the visitor's own scrolling.
+- Photo sections: `.gaze` (two aligned studio portraits, `studio-giu` / `studio-su`; scroll toggles `.up`, she lifts her head), `.pro` (profile portrait), `.club` (Boccadasse fight night, credit Alessandro Valgimigli / FPI Liguria stays visible), `.play` (game banner), `.call` (contact).
+- Data: `BOUTS` (record, newest first, `res: 'TBC'` = result to confirm), `EVENT_PHOTOS` (`only: true` = viewer only, not in the Ringside strip; update the count in `gV6`), `LATEST`, the guide bar `.guide` and calendar `.cal`.
+- Movement: wheel glide, `reveal()` on scroll, partners marquee. Everything respects `prefers-reduced-motion` (`CALM`), except the scroll punch, which follows the visitor's own scrolling.
 - `site/assets/walkout.mp3` is not in the repo (licensed track); the music button simply stays silent without it.
 
 ## Game, the parts that matter
@@ -23,12 +24,14 @@ Static files, no build step. Serve the root (`python3 -m http.server 8000`) and 
 - Hitboxes scale with the drawn size (`Fighter.getHitboxScale`). Speeds and AI distances are in view pixels.
 - `touch.js` presses virtual keys (`InputManager.setVirtual`, codes `TouchUp`... `TouchI`); taps shorter than a frame still register.
 - `stage.js`: `CHAR_STAGE` picks the opponent's home stage. Il Camallo = `harbour` (docks), Il Maranza = `vicoli` (alleys).
-- Katy Tailor (boss) uses Merz's poses with her own sheet `boss.webp` (`colors.sprite: 'boss'`).
+- `show.js`: opening titles, winner scene, belt ceremony and the 1080x1350 fight poster, on `#showCanvas` behind the menus. `main.js` feeds it (`buildResult`, `buildLadder`), `Engine.getStats()` has combo / damage / time.
+- Katy Tailor (boss) uses Merz's poses with her own sheet `boss.webp` (`colors.sprite: 'boss'`), painted by `tools/sprites/boss.py` (brown hair, green kit, hand-marked areas per pose).
 
 ## Open items
 - Results to confirm: Masini vs Maloé Teresi, Albisola 13.12.2026; Masini vs Lucrezia Capuzzi, Nov 2024; the March 2021 Bellusci draw.
-- Katy Tailor would look best with her own drawn sheet; the recolour leaves a few light strands in the ponytail.
-- Photos: the site waits for Marta's own selection.
+- Boccadasse fight night photos: opponent, date and place to confirm, then name the bout on `.club`.
+- Studio portraits: photographer's name to add as credit.
+- Katy Tailor still shares Merz's poses; her own drawn sheet would be the next step.
 
 ## Testing
 Headless Chrome via Playwright works well: serve the root, open the page, take screenshots. For WebGL use `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.

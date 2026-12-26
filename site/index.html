@@ -616,91 +616,6 @@
     .smart-pill:hover .sp-title { color: var(--gold); }
 
     /* Sticky stage takeover inside Event Gallery & Tale of the Tape */
-    .broadcast-split {
-      display: grid;
-      grid-template-columns: 0.96fr 1.04fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .reel-box {
-      position: sticky;
-      top: calc(var(--header-offset) + 18px);
-      background: var(--surface);
-      border: 1px solid var(--border-hi);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .event-stage-media { cursor: zoom-in; }
-    .event-stage-media {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background: #07090c;
-      overflow: hidden;
-    }
-    .event-stage-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 20%;
-      display: block;
-    }
-    .event-thumbs-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 12px 16px;
-      background: var(--surface-2);
-      border-top: 1px solid var(--border);
-    }
-    .event-thumb-btn {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: 4px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      background: #07090c;
-      cursor: pointer;
-      padding: 0;
-      opacity: 0.65;
-      transition: opacity 0.2s, border-color 0.2s, transform 0.15s;
-    }
-    .event-thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 20%;
-      display: block;
-    }
-    .event-thumb-btn:hover { opacity: 0.95; transform: translateY(-1px); }
-    .event-thumb-btn.is-active {
-      opacity: 1;
-      border-color: var(--gold);
-    }
-    .reel-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    .reel-footer button {
-      background: none;
-      border: none;
-      color: var(--gold);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
     .profile-panel {
       background: var(--surface);
       border: 1px solid var(--border-hi);
@@ -874,8 +789,6 @@
     .chapter-header.rv { opacity: 1; transform: none; }
     .chapter-header.rv h2 { transform: translate3d(0, 105%, 0); clip-path: inset(0 0 100% 0); }
     .chapter-header.rv.in h2 { transform: none; clip-path: inset(0 0 -10% 0); transition: transform 1s cubic-bezier(.2,.7,.2,1), clip-path 1s cubic-bezier(.2,.7,.2,1); }
-    .event-stage-media img { transition: opacity .5s; animation: slowZoom 14s ease-in-out infinite alternate; }
-    @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
     .sponsors-row.marquee { display: block; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
     .spx { display: flex; gap: 20px; width: max-content; animation: spx 38s linear infinite; }
     .spx .sponsor-link { width: 240px; flex: none; }
@@ -883,7 +796,7 @@
     @keyframes spx { to { transform: translateX(calc(-50% - 10px)); } }
     @media (prefers-reduced-motion: reduce) {
       .rv, .chapter-header.rv h2 { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-      .event-stage-media img, .spx { animation: none; }
+      .spx { animation: none; }
     }
     .sponsors-row {
       display: grid;
@@ -1045,8 +958,6 @@
     @media (max-width: 760px) { #merzHit { left: 20%; right: 0; top: 0; bottom: auto; height: 32svh; } }
 
     @media (max-width: 1024px) {
-      .broadcast-split { grid-template-columns: 1fr; }
-      .reel-box { position: static; }
       .smart-pills-grid { grid-template-columns: repeat(2, 1fr); }
       .chapter-nav { display: none; }
     }
@@ -1100,8 +1011,6 @@
     .hero-actions a[href*="game"]:hover { border-color: var(--gold); color: var(--gold) !important; }
     .ht-v em { color: inherit; opacity: .6; }
     .chapter-tag { color: var(--muted); }
-    .event-thumb-btn.is-active { border-color: #fff; }
-    .reel-footer button { color: var(--muted); }
     .show-text b em { color: #fff; }
     .d-row a:hover { color: #fff; }
     .f-btn.active { background: #fff; border-color: #fff; color: #07090c; }
@@ -1171,7 +1080,6 @@
     .hero-inner h1 em { color: var(--gold); }
     .chapter-nav a.active-chap { color: #fff; background: none; box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; }
     .f-btn.active { background: var(--gold); border-color: var(--gold); color: #07090c; }
-    .event-thumb-btn.is-active { border-color: var(--gold); }
     .chapter-header::after { background: var(--gold); width: 48px; height: 3px; }
     .g-tile::before { background: var(--gold); }
     .music-btn.on .bars i { background: var(--gold); }
@@ -1256,6 +1164,87 @@
     }
     /* partners: plain wordmarks */
     .sponsor-link svg text { letter-spacing: 3px; }
+    /* ================= Studio: head down, head up. The lights come up with her eyes. ================= */
+    .gaze { position: relative; height: 230vh; height: 230svh; background: #0b0706; margin-top: 56px; }
+    .gaze-stage { position: sticky; top: var(--header-offset); height: calc(100vh - var(--header-offset)); height: calc(100svh - var(--header-offset)); overflow: hidden; background: #0b0706; }
+    .gaze-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 90% at 50% 42%, #473b37 0, #2c2422 45%, #120d0c 100%); opacity: 0; transition: opacity .45s; }
+    .gaze.up .gaze-stage::before { opacity: 1; }
+    .gaze-pic { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 1067 / 1540; transform: translateX(-50%) scale(var(--gz, 1)); transform-origin: 50% 30%; }
+    .gaze-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); transition: opacity .22s; }
+    .gaze-pic img + img { opacity: 0; }
+    .gaze.up .gaze-pic img + img { opacity: 1; }
+    .gaze.up .gaze-pic img:first-child { opacity: 0; transition-delay: .12s; }
+    .gaze-line { position: absolute; z-index: 2; bottom: 13%; font: 700 clamp(2.4rem, 4.9vw, 5.8rem)/1.02 'Oswald', sans-serif; text-transform: uppercase; color: #fff; transition: opacity .3s, transform .5s cubic-bezier(.2,.8,.2,1); }
+    .gaze-line.a { left: max(28px, calc(50vw - 612px)); }
+    .gaze-line.b { right: max(28px, calc(50vw - 612px)); text-align: right; opacity: 0; transform: translateY(26px); }
+    .gaze.up .gaze-line.a { opacity: .3; }
+    .gaze.up .gaze-line.b { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .gaze { height: 200svh; }
+      .gaze-stage::after { content: ''; position: absolute; inset: 48% 0 0; background: linear-gradient(transparent, rgba(7,5,4,.92) 78%); }
+      .gaze-line { bottom: 64px; font-size: 14vw; }
+      .gaze-line.a, .gaze-line.b { left: 20px; right: 20px; text-align: left; }
+      .gaze.up .gaze-line.a { opacity: 0; transform: translateY(-20px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .gaze { height: auto; } .gaze-stage { position: relative; } }
+
+    /* Profile: the portrait on the stool carries it */
+    .pro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 88px); align-items: end; }
+    .pro-pic { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
+    .pro-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 42%; }
+    .pro .profile-panel { background: none; border: 0; padding: 0; }
+    .pro .bio-copy p { font: 600 clamp(1.5rem, 2.5vw, 2.3rem)/1.28 'Oswald', sans-serif; color: #fff; text-wrap: pretty; }
+    .pro .d-row { padding: 16px 0; }
+    .pro .d-row strong { font-size: 1.1rem; }
+
+    /* Boccadasse: one photo edge to edge, three under it */
+    .club { background: #000; margin-top: 40px; }
+    .club-main { position: relative; display: block; width: 100%; height: min(92vh, 62vw); padding: 0; border: 0; background: #000; overflow: hidden; cursor: zoom-in; text-align: left; }
+    .club-main img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; object-position: 50% 20%; transform: translateY(var(--cy, 0)); }
+    .club-main::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.88)); }
+    .club-title { position: absolute; z-index: 2; left: max(28px, calc(50vw - 612px)); right: 28px; bottom: 34px; font: 700 clamp(2.6rem, 7.4vw, 7.4rem)/.98 'Oswald', sans-serif; text-transform: uppercase; color: #fff; text-wrap: balance; }
+    .club-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding-top: 6px; }
+    .club-row button { padding: 0; border: 0; background: #000; overflow: hidden; cursor: zoom-in; aspect-ratio: 5 / 4; }
+    .club-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .club-row button:hover img { transform: scale(1.04); }
+    .credit { color: var(--muted); font-size: .85rem; padding: 12px 28px 0; max-width: 1280px; margin: 0 auto; }
+    .club button:focus-visible, .pro-pic:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+
+    /* The game */
+    .play { position: relative; display: block; overflow: hidden; height: clamp(440px, 48vw, 700px); margin-top: 40px; color: #fff; text-decoration: none; background: #07090c; }
+    .play-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: brightness(.62); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+    .play::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5,6,9,.9), rgba(5,6,9,.35) 48%, transparent 70%); }
+    .play-f { position: absolute; z-index: 2; bottom: 4%; height: 82%; width: auto; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+    .play-f.m { right: 27%; }
+    .play-f.k { right: 3%; height: 90%; transform: scaleX(-1); }
+    .play:hover .play-bg { transform: scale(1.04); }
+    .play:hover .play-f.m { transform: translateX(22px) rotate(1.5deg); }
+    .play:hover .play-f.k { transform: scaleX(-1) translateX(22px) rotate(1.5deg); }
+    .play-copy { position: absolute; z-index: 3; left: max(28px, calc(50vw - 612px)); top: 50%; transform: translateY(-50%); max-width: 500px; }
+    .play-copy strong { display: block; font: 700 clamp(2.8rem, 6.4vw, 6rem)/1 'Oswald', sans-serif; text-transform: uppercase; }
+    .play-p { display: block; margin: 16px 0 24px; font-size: 1.1rem; max-width: 34ch; color: #e2e8f0; }
+    .play-btn { display: inline-block; background: var(--gold); color: #07090c; font: 700 1.15rem 'Oswald', sans-serif; padding: 14px 34px; border-radius: 4px; }
+    .play:hover .play-btn { background: #fff; }
+    .play:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+
+    /* Contact */
+    .call { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; padding: 84px 0 90px; }
+    .call h2 { font: 700 clamp(2.4rem, 5.4vw, 5rem)/1.04 'Oswald', sans-serif; text-transform: uppercase; text-wrap: balance; }
+    .call p { color: #cbd5e1; font-size: 1.1rem; max-width: 46ch; margin-top: 14px; }
+    .call a { display: inline-block; background: var(--gold); color: #07090c; font: 700 1.15rem 'Oswald', sans-serif; padding: 16px 30px; border-radius: 4px; text-decoration: none; }
+    .call a:hover, .call a:focus-visible { background: #fff; }
+    @media (max-width: 900px) {
+      .pro { grid-template-columns: 1fr; align-items: start; }
+      .club-main { height: 118vw; max-height: 86svh; } .club-main img { object-position: 22% 20%; }
+      .club-title { left: 20px; right: 20px; bottom: 22px; }
+      .club-row { grid-template-columns: 1fr 1fr; } .club-row button:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+      .credit { padding: 10px 20px 0; }
+      .play { height: 620px; } .play::before { background: linear-gradient(rgba(5,6,9,.88), rgba(5,6,9,.5) 48%, transparent 70%); }
+      .play-copy { left: 20px; right: 20px; top: 30px; transform: none; }
+      .play-f { height: 48%; bottom: 3%; } .play-f.m { right: auto; left: 2%; } .play-f.k { right: 2%; height: 53%; }
+      .call { grid-template-columns: 1fr; padding: 52px 0 60px; }
+    }
+    @media (max-width: 500px) { .play-f { height: 40%; } .play-f.k { height: 44%; } }
 </style>
 </head>
 <body class="gated no-glove">
@@ -1435,7 +1424,7 @@
         <a class="g-tile" href="#record" onclick="filterBouts('win', document.querySelectorAll('.f-btn')[1]); scrollToChapter(event, 'record')"><span class="g-k" data-i18n="gK3">Vittorie</span><span class="g-v" data-i18n="gV3">5 tra W e pari</span><span class="g-s">Aosta 2026</span></a>
         <a class="g-tile" href="#record" onclick="filterBouts('nat', document.querySelectorAll('.f-btn')[2]); scrollToChapter(event, 'record')"><span class="g-k">Assoluti FPI</span><span class="g-v">Elite 57 kg</span><span class="g-s">2021 – 2023</span></a>
         <a class="g-tile" href="#profile" onclick="scrollToChapter(event, 'profile')"><span class="g-k" data-i18n="gK5">Profilo</span><span class="g-v">60 kg</span><span class="g-s">Clan Area, Genova</span></a>
-        <a class="g-tile" href="#shows" onclick="event.preventDefault(); openLightbox(0)"><span class="g-k" data-i18n="gK6">Foto</span><span class="g-v">Aosta</span><span class="g-s" data-i18n="gS6">4 scatti</span></a>
+        <a class="g-tile" href="#shows" onclick="event.preventDefault(); openLightbox(0)"><span class="g-k" data-i18n="gK6">Foto</span><span class="g-v" data-i18n="gV6">11 scatti</span><span class="g-s" data-i18n="gS6">Ring e studio</span></a>
         <a class="g-tile is-game" href="../game/index.html"><span class="g-k" data-i18n="gK7">Il gioco</span><span class="g-v">Merz</span><span class="g-s" data-i18n="gS7">Gioca ora</span></a>
       </div>
     </nav>
@@ -1466,6 +1455,20 @@
 
       </section>
 
+    </main>
+
+    <section class="gaze" id="gaze" aria-label="Marta Masini">
+      <div class="gaze-stage">
+        <div class="gaze-pic">
+          <img src="assets/studio-giu.webp" width="1067" height="1540" alt="Marta Masini in studio, sguardo basso sui guantoni" />
+          <img src="assets/studio-su.webp" width="1067" height="1540" alt="Marta Masini in studio, sguardo dritto in camera" />
+        </div>
+        <p class="gaze-line a" data-i18n="gzA">Testa bassa,<br>si lavora.</p>
+        <p class="gaze-line b" data-i18n="gzB">Testa alta,<br>si combatte.</p>
+      </div>
+    </section>
+
+    <div class="container">
       <section class="chapter-section" id="profile">
         <div class="chapter-header">
           <div>
@@ -1473,17 +1476,10 @@
           </div>
         </div>
 
-        <div class="broadcast-split">
-          <div class="reel-box">
-            <div class="event-stage-media" role="button" tabindex="0" aria-label="Apri la foto" onclick="openLightbox(currentEventPhotoIdx)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(currentEventPhotoIdx)}">
-              <img id="eventStageImg" src="assets/verdetto.jpg" alt="Marta Masini sul ring" onerror="this.style.opacity='0.15';" />
-            </div>
-            <div class="event-thumbs-bar" id="eventThumbsBar"></div>
-            <div class="reel-footer">
-              <span id="eventCaptionLabel">02 / 04</span>
-            </div>
-          </div>
-
+        <div class="pro">
+          <button type="button" class="pro-pic" onclick="openLightbox(photoAt('studio-sgabello'))">
+            <img src="assets/studio-sgabello.webp" width="1067" height="1600" alt="Marta Masini seduta sullo sgabello, guantoni verdi sulle ginocchia" loading="lazy" />
+          </button>
           <div class="profile-panel">
             <div class="bio-copy">
               <p data-i18n="bioP1">
@@ -1526,6 +1522,22 @@
         </div>
       </section>
 
+    </div>
+
+    <section class="club" aria-label="Boccadasse Boxing Club">
+      <button type="button" class="club-main" id="clubMain" onclick="openLightbox(photoAt('boccadasse-verdetto'))">
+        <img src="assets/boccadasse-verdetto.webp" width="1600" height="1066" alt="L'arbitro alza il braccio di Marta Masini: vittoria con la maglia del Boccadasse Boxing Club" loading="lazy" />
+        <span class="club-title" data-i18n="clubT">Con la maglia<br>del Boccadasse</span>
+      </button>
+      <div class="club-row">
+        <button type="button" onclick="openLightbox(photoAt('boccadasse-diretto'))"><img src="assets/boccadasse-diretto.webp" alt="Marta Masini porta un colpo all'avversaria" style="object-position:70% 50%" loading="lazy" /></button>
+        <button type="button" onclick="openLightbox(photoAt('boccadasse-guardia'))"><img src="assets/boccadasse-guardia.webp" alt="Marta Masini in guardia davanti all'avversaria" style="object-position:78% 50%" loading="lazy" /></button>
+        <button type="button" onclick="openLightbox(photoAt('boccadasse-sguardo'))"><img src="assets/boccadasse-sguardo.webp" alt="Marta Masini guarda l'avversaria, guantoni bassi" style="object-position:30% 50%" loading="lazy" /></button>
+      </div>
+      <p class="credit" data-i18n="clubC">Foto: Alessandro Valgimigli, FPI Liguria</p>
+    </section>
+
+    <div class="container">
       <section class="chapter-section" id="record">
         <div class="chapter-header">
           <div>
@@ -1555,6 +1567,16 @@
           <button type="button" id="boutMore" class="bout-more" hidden onclick="boutsOpen = !boutsOpen; boutsMore(); if (!boutsOpen) document.getElementById('record').scrollIntoView({behavior:'smooth'})"></button>
       </section>
 
+    </div>
+
+    <a class="play" href="../game/index.html">
+      <img class="play-bg" src="assets/gioco-sfondo.webp" alt="" loading="lazy" />
+      <img class="play-f k" src="assets/gioco-katy.webp" alt="" loading="lazy" />
+      <img class="play-f m" src="assets/gioco-merz.webp" alt="" loading="lazy" />
+      <span class="play-copy"><strong data-i18n="plT">Sei match.<br>Una cintura.</strong><span class="play-p" data-i18n="plP">Il picchiaduro di Merz: Genova come ring, Katy Tailor in finale.</span><span class="play-btn" data-i18n="plB">Gioca ora</span></span>
+    </a>
+
+    <div class="container">
       <section class="chapter-section" id="contact">
         <div class="chapter-header">
           <div>
@@ -1594,7 +1616,14 @@
           </a>
         </div>
       </section>
-    </main>
+      <section class="call">
+        <div>
+          <h2 data-i18n="coT">Un match, uno sponsor, un&rsquo;intervista?</h2>
+          <p data-i18n="coP">Organizzatori, aziende e stampa scrivono qui.</p>
+        </div>
+        <a href="mailto:info@martamerzmasini.it">info@martamerzmasini.it</a>
+      </section>
+    </div>
 
     <div id="ticker" aria-hidden="true"><b class="tk-tab">MERZ</b><div class="tk-run"><div class="tk-line" id="tkLine"></div></div></div>
     <footer class="dazn-footer">
@@ -1959,8 +1988,17 @@
       { img: 'assets/diretto.jpg',   pos: '84% 50%', tile: '50% 50%', alt: 'Marta Masini e Mariana Hysolli, Aosta 2026' },
       { img: 'assets/verdetto.jpg',  pos: '50% 12%', tile: '50% 21%', alt: 'Marta Masini vince ad Aosta, settembre 2026', cap: { it: 'Il verdetto · Aosta', en: 'The verdict · Aosta' } },
       { img: 'assets/pressione.jpg', pos: '46% 50%', tile: '50% 30%', alt: 'Marta Masini sul ring di Aosta', cap: { it: 'Pressione alle corde', en: 'Pressure on the ropes' } },
-      { img: 'assets/conquista.jpg', pos: '50% 30%', tile: '50% 52%', alt: 'Marta Masini conquista il match', cap: { it: 'Corta distanza', en: 'Close range' } }
+      { img: 'assets/conquista.jpg', pos: '50% 30%', tile: '50% 52%', alt: 'Marta Masini conquista il match', cap: { it: 'Corta distanza', en: 'Close range' } },
+      // from here on: only in the full-size viewer and in their own sections, not in the Ringside strip
+      { img: 'assets/boccadasse-verdetto.webp', only: true, alt: 'Vittoria con la maglia del Boccadasse Boxing Club' },
+      { img: 'assets/boccadasse-diretto.webp', only: true, alt: "Marta Masini porta un colpo all'avversaria" },
+      { img: 'assets/boccadasse-guardia.webp', only: true, alt: "Marta Masini in guardia davanti all'avversaria" },
+      { img: 'assets/boccadasse-sguardo.webp', only: true, alt: "Marta Masini guarda l'avversaria" },
+      { img: 'assets/studio-sgabello.webp', only: true, alt: 'Marta Masini in studio, seduta' },
+      { img: 'assets/studio-giu.webp', only: true, alt: 'Marta Masini in studio, sguardo basso' },
+      { img: 'assets/studio-su.webp', only: true, alt: 'Marta Masini in studio, sguardo in camera' }
     ];
+    const photoAt = name => Math.max(0, EVENT_PHOTOS.findIndex(p => p.img.includes('/' + name + '.')));
 
     // Shown over the big Ringside photo. Change this after every fight.
     const LATEST = {
@@ -1969,48 +2007,17 @@
     };
 
     let currentLang = 'it';
-    let currentEventPhotoIdx = 1;
     let activeLbIndex = 0;
-
-    function selectEventPhoto(idx) {
-      currentEventPhotoIdx = idx;
-      const item = EVENT_PHOTOS[idx];
-      const stageImg = document.getElementById('eventStageImg');
-      const capLabel = document.getElementById('eventCaptionLabel');
-      stageImg.style.opacity = '1';
-      stageImg.src = item.img;
-      stageImg.style.objectPosition = item.pos;
-      stageImg.alt = item.alt;
-      capLabel.textContent = `0${idx + 1} / 0${EVENT_PHOTOS.length}`;
-
-      document.querySelectorAll('.event-thumb-btn').forEach((btn, bIdx) => {
-        btn.classList.toggle('is-active', bIdx === idx);
-      });
-    }
-
-    function renderEventThumbs() {
-      const bar = document.getElementById('eventThumbsBar');
-      bar.innerHTML = EVENT_PHOTOS.map((p, idx) => {
-        const label = p.alt;
-        return `
-          <button type="button" class="event-thumb-btn ${idx === currentEventPhotoIdx ? 'is-active' : ''}" onclick="selectEventPhoto(${idx})">
-            <img src="${p.img}" alt="${label}" style="object-position:${p.pos}" onerror="this.style.opacity='0.15';" />
-          </button>
-        `;
-      }).join('');
-      selectEventPhoto(currentEventPhotoIdx);
-    }
 
     function renderDaznShows() {
       const grid = document.getElementById('daznShowsGrid');
-      grid.innerHTML = EVENT_PHOTOS.map((p, idx) => `
+      grid.innerHTML = EVENT_PHOTOS.filter(p => !p.only).map((p, idx) => `
         <button type="button" class="show-shot" onclick="openLightbox(${idx})">
           <img src="${p.img}" alt="${p.alt}" style="object-position:${p.tile}" />
           ${idx ? `<span class="l3"><i></i><b>${p.cap ? p.cap[currentLang] : p.alt}</b></span>` : `<span class="show-text"><b>${LATEST[currentLang][0]}</b><span>${LATEST[currentLang][1]}</span></span>`}
         </button>`).join('');
     }
 
-    renderEventThumbs();
     renderDaznShows();
 
     function openLightbox(idx) {
@@ -2042,7 +2049,7 @@
     function updateLightbox() {
       const item = EVENT_PHOTOS[activeLbIndex];
       document.getElementById('lbFrame').classList.remove('poster');
-      document.getElementById('lbCounter').textContent = `0${activeLbIndex + 1} / 0${EVENT_PHOTOS.length}`;
+      document.getElementById('lbCounter').textContent = `${activeLbIndex + 1} / ${EVENT_PHOTOS.length}`;
       document.getElementById('lbFrame').innerHTML = `<img src="${item.img}" alt="${item.alt}" onerror="this.style.opacity='0.15';" />`;
     }
 
@@ -2787,8 +2794,11 @@
         partLbl: 'Partners',
         tk: ['13.12 Albisola · Masini vs Maloé Teresi · cintura Kombat Tour Italia · esito da confermare', '12.09 Aosta · Masini batte Mariana Hysolli ai punti', 'Pro 60 kg · Genova', 'Clan Area · Boccadasse Boxing Club', 'Matchmaking e stampa: info@martamerzmasini.it', 'Il gioco di Merz: gioca ora'],
         mPlay: 'Gioca', mMenu: 'Menu', mClose: 'Chiudi', msShows: 'Ultimi match e foto', msProfile: 'Chi è Marta', msRecord: 'Storico match', msContact: 'Sponsor e contatti', msGame: 'Il gioco di Merz', msGameS: 'Gioca ora', msGloves: 'Guantoni', msLang: 'Lingua', msMusic: 'Musica',
-        gK1: 'Ultimo match', gS1: '13.12 · Albisola', gK2: 'Storico', gV2: '13 match', gK3: 'Vittorie', gV3: '5 tra W e pari', gK5: 'Profilo', gK6: 'Foto', gS6: '4 scatti', gK7: 'Il gioco', gS7: 'Gioca ora',
+        gK1: 'Ultimo match', gS1: '13.12 · Albisola', gK2: 'Storico', gV2: '13 match', gK3: 'Vittorie', gV3: '5 tra W e pari', gK5: 'Profilo', gK6: 'Foto', gV6: '11 scatti', gS6: 'Ring e studio', gK7: 'Il gioco', gS7: 'Gioca ora',
         calM1: 'Dic 2026', calK1: 'Italia vs Francia · Cintura Kombat Tour Italia', calR1: 'Esito da confermare', calM2: 'Set 2026', calR2: 'Vittoria ai punti',
+        gzA: 'Testa bassa,<br>si lavora.', gzB: 'Testa alta,<br>si combatte.', clubT: 'Con la maglia<br>del Boccadasse', clubC: 'Foto: Alessandro Valgimigli, FPI Liguria',
+        plT: 'Sei match.<br>Una cintura.', plP: 'Il picchiaduro di Merz: Genova come ring, Katy Tailor in finale.', plB: 'Gioca ora',
+        coT: 'Un match, uno sponsor, un’intervista?', coP: 'Organizzatori, aziende e stampa scrivono qui.',
         gameBtn: 'Play the game', installBtn: 'Installa il gioco'
       },
       en: {
@@ -2824,8 +2834,11 @@
         partLbl: 'Partners',
         tk: ['13.12 Albisola · Masini vs Maloé Teresi · Kombat Tour Italia belt · result to confirm', '12.09 Aosta · Masini beats Mariana Hysolli on points', 'Pro 60 kg · Genova, Italy', 'Clan Area · Boccadasse Boxing Club', 'Matchmaking and press: info@martamerzmasini.it', 'The Merz game: play now'],
         mPlay: 'Play', mMenu: 'Menu', mClose: 'Close', msShows: 'Latest fights and photos', msProfile: 'Who Marta is', msRecord: 'Fight record', msContact: 'Sponsors and contact', msGame: 'The Merz game', msGameS: 'Play now', msGloves: 'Gloves', msLang: 'Language', msMusic: 'Music',
-        gK1: 'Last fight', gS1: '13.12 · Albisola', gK2: 'Record', gV2: '13 fights', gK3: 'Wins', gV3: '5 wins & draws', gK5: 'Profile', gK6: 'Photos', gS6: '4 shots', gK7: 'The game', gS7: 'Play now',
+        gK1: 'Last fight', gS1: '13.12 · Albisola', gK2: 'Record', gV2: '13 fights', gK3: 'Wins', gV3: '5 wins & draws', gK5: 'Profile', gK6: 'Photos', gV6: '11 shots', gS6: 'Ring and studio', gK7: 'The game', gS7: 'Play now',
         calM1: 'Dec 2026', calK1: 'Italy vs France · Kombat Tour Italia belt', calR1: 'Result to confirm', calM2: 'Sep 2026', calR2: 'Points win',
+        gzA: 'Head down,<br>work.', gzB: 'Head up,<br>fight.', clubT: 'In Boccadasse<br>colours', clubC: 'Photos: Alessandro Valgimigli, FPI Liguria',
+        plT: 'Six fights.<br>One belt.', plP: 'The Merz fighting game: Genoa is the ring, Katy Tailor waits in the final.', plB: 'Play now',
+        coT: 'A fight, a sponsorship, an interview?', coP: 'Promoters, companies and press write here.',
         gameBtn: 'Play the game', installBtn: 'Install the game'
       }
     };
@@ -2840,7 +2853,6 @@
         const k = el.getAttribute('data-i18n');
         if (d[k]) el.innerHTML = d[k];
       });
-      renderEventThumbs();
       renderDaznShows();
       filterBouts(activeFilter);
       if (document.getElementById('focusLightbox').classList.contains('open')) updateLightbox();
@@ -2890,7 +2902,16 @@
           grid.querySelectorAll('img').forEach((im, i) => { im.style.transform = `translate3d(${((k - i * 0.25) * -40).toFixed(1)}px,0,0) scale(1.12)`; });
         }
       };
-      addEventListener('scroll', tick, { passive: true }); tick();
+      // studio: she lifts her head partway through; the Boccadasse photo drifts a little
+      const gaze = document.getElementById('gaze'), club = document.getElementById('clubMain');
+      const look = () => {
+        const r = gaze.getBoundingClientRect(), k = Math.max(0, Math.min(1, -(r.top - 66) / Math.max(1, r.height - innerHeight)));
+        gaze.classList.toggle('up', CALM || k > 0.42);
+        if (CALM) return;
+        gaze.style.setProperty('--gz', (1 + k * 0.07).toFixed(4));
+        const c = club.getBoundingClientRect(); if (c.top < innerHeight && c.bottom > 0) club.style.setProperty('--cy', ((c.top + c.height / 2 - innerHeight / 2) / innerHeight * -5).toFixed(2) + '%');
+      };
+      addEventListener('scroll', () => { tick(); look(); }, { passive: true }); tick(); look();
 
       // numbers in the guide bar count up when they arrive
       const io = new IntersectionObserver(es => es.forEach(e => {
@@ -2930,7 +2951,7 @@
       b.textContent = boutsOpen ? (currentLang === 'en' ? 'Show fewer' : 'Mostra meno') : (currentLang === 'en' ? `Show all (${n})` : `Mostra tutti (${n})`);
     }
     // ------------------------------------------------------------------
-    // MOVEMENT: smoother wheel scrolling, blocks that rise in as you reach them, the reel turns on its own
+    // MOVEMENT: smoother wheel scrolling, blocks that rise in as you reach them
     // ------------------------------------------------------------------
     (() => {
       // Wheel: glide to where the wheel points instead of jumping in steps. Touch and keyboards keep the native scroll.
@@ -2961,17 +2982,12 @@
       reveal(document.querySelectorAll('.cal-row'), 0.12);
       reveal(document.querySelectorAll('.g-tile'), 0.05);
       reveal(document.querySelectorAll('.show-shot'), 0.08);
-            reveal(document.querySelectorAll('.reel-box, .bio-copy'), 0.1);
+      reveal(document.querySelectorAll('.pro-pic, .bio-copy, .club-row button, .call > *'), 0.1);
       reveal(document.querySelectorAll('.tape-table .d-row'), 0.06);
       reveal(document.querySelectorAll('#boutBody tr'), 0.04);
       // Partners slide past, slowly
       const row = document.querySelector('.sponsors-row');
       if (row && !CALM) { const t = document.createElement('div'); t.className = 'spx'; const items = [...row.children]; items.forEach(c => t.append(c)); items.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; t.append(k); }); row.append(t); row.classList.add('marquee'); }
-      // The profile reel turns every six seconds while it is on screen; a click on a photo stops it
-      let reelOn = false, reelStop = false;
-      new IntersectionObserver(es => { reelOn = es[0].isIntersecting; }).observe(document.querySelector('.reel-box'));
-      document.getElementById('eventThumbsBar').addEventListener('click', () => { reelStop = true; });
-      if (!CALM) setInterval(() => { if (reelOn && !reelStop && !document.hidden) selectEventPhoto((currentEventPhotoIdx + 1) % EVENT_PHOTOS.length); }, 6000);
     })();
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
   </script>
