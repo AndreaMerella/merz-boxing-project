@@ -966,3 +966,26 @@ body.show-on #matchEndScreen { background: linear-gradient(90deg, rgba(5,6,9,.93
   #titleScreen.ready .title-press { animation: none; opacity: 1; }
   #matchEndScreen .menu-content, #posterImg, .vs-boss-title, #vsScreen.is-boss .vs-right { animation: none !important; }
 }
+
+/* Phone on its side with the browser bars showing: about 260px of height */
+@media (max-height: 340px) {
+  body.show-on #difficultyScreen { align-items: flex-start; }
+  body.show-on #difficultyScreen .menu-content { margin-top: 48vh; }
+  #difficultyScreen .screen-title { font-size: 18px !important; margin-bottom: 7px !important; }
+  body.show-on #difficultyScreen .back-btn { margin-top: 8px; padding: 6px 18px !important; }
+  #matchEndScreen .screen-title { font-size: 28px !important; }
+  .match-end-sub { font-size: .85rem; margin-bottom: 3px; }
+  .match-stats { margin-bottom: 5px; } .match-stats dt { font-size: .62rem; } .match-stats dd { font-size: .85rem; }
+  .match-ladder li { max-width: 32px; } .match-ladder-info { margin-bottom: 5px; }
+  #matchEndScreen .menu-buttons { grid-template-columns: repeat(6, 1fr); }
+  #matchEndScreen .menu-btn { grid-column: span 3; padding: 5px 4px !important; font-size: 12px !important; letter-spacing: .04em; }
+  #matchEndScreen.is-win .menu-btn, #matchEndScreen.is-win #btnMainMenu { grid-column: span 2; white-space: nowrap; }
+  #matchEndScreen.is-win #btnNextFight, #matchEndScreen.is-loss #btnRematch { grid-column: 1 / -1; padding: 8px !important; }
+  .vs-stage-name, #vsScreen.is-boss .vs-stage-name { top: 14px; bottom: auto !important; }
+  .cs-header { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .cs-header .cs-timer { font-size: 18px; margin: 0; }
+  .char-cell { height: 66px !important; } .char-cell-icon { width: 48px !important; height: 50px !important; }
+  .cs-badge { display: none !important; } .char-name { font-size: 14px !important; letter-spacing: 0 !important; }
+  .cs-side-left, .cs-side-right { padding-bottom: 46px !important; }
+  .poster-side .menu-btn { padding: 7px 12px !important; }
+}

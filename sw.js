@@ -1,5 +1,5 @@
 // Paths are relative to this file, so it works on a domain root and in a subfolder (GitHub Pages).
-const CACHE_NAME = 'merz-v4';
+const CACHE_NAME = 'merz-v5';
 const ASSETS = [
   'game/index.html',
   'game/css/style.css',

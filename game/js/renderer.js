@@ -19,8 +19,11 @@ const Renderer = (() => {
     SpriteSystem.load();
   }
 
+  // the page's real size; window.innerWidth can be stale after a phone turns
+  const root = document.documentElement;
+  let seenW = 0, seenH = 0;
   function resize() {
-    const W = window.innerWidth, H = window.innerHeight;
+    const W = seenW = root.clientWidth, H = seenH = root.clientHeight;
     canvasH = VH;
     canvasW = Math.round(Math.max(960, Math.min(1280, VH * W / H)));
     cssScale = Math.min(W / canvasW, H / canvasH);
@@ -43,6 +46,7 @@ const Renderer = (() => {
   function getWidth() { return canvasW; }
   function getHeight() { return canvasH; }
   function clear() {
+    if (root.clientWidth !== seenW || root.clientHeight !== seenH) resize();
     ctx.setTransform(pxScale, 0, 0, pxScale, 0, 0);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';

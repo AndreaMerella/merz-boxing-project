@@ -24,12 +24,14 @@ const Show = (() => {
   function init() {
     cv = document.createElement('canvas'); cv.id = 'showCanvas'; cv.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(cv, document.body.firstChild); g = cv.getContext('2d');
-    addEventListener('resize', size); size();
   }
+  // Measured from the canvas on the page, every frame: phones report a stale window size after turning
+  // or when the browser bar moves, and the picture would stretch.
   function size() {
-    const d = Math.min(2, devicePixelRatio || 1);
-    cv.width = innerWidth * d; cv.height = innerHeight * d;
-    k = cv.height / 720; H = 720; W = cv.width / k;
+    const d = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+    if (!w || !h || (cv.width === w && cv.height === h)) return;
+    cv.width = w; cv.height = h;
+    k = h / 720; H = 720; W = w / k;
   }
   function play(fn, cueList) {
     scene = fn; t0 = last = performance.now(); bits = []; sparks = []; cues = (cueList || []).map(c => ({ at: c[0], run: c[1] }));
@@ -41,7 +43,7 @@ const Show = (() => {
     if (!scene) return;
     const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
     while (cues.length && cues[0].at <= t) cues.shift().run();
-    g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    size(); g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     scene(t, dt);
     if (scene) raf = requestAnimationFrame(loop);
   }
