@@ -9,10 +9,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/hero.webp" imagesrcset="assets/hero-m.webp 1200w, assets/hero.webp 1760w" imagesizes="(max-width: 760px) 800px, 100vw" fetchpriority="high" />
   <style>
+    @font-face { font-family: 'Oswald'; font-weight: 600 700; font-display: swap; src: url(assets/fonts/oswald.woff2) format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 400 800; font-display: swap; src: url(assets/fonts/inter.woff2) format('woff2'); }
     :root {
       --bg: #07090c;
       --nav-bg: #0b0e13;
@@ -108,7 +109,7 @@
     #gateMark { position: absolute; left: 50%; top: 42%; width: min(60vw, 480px); transform: translate(-50%, -50%); fill: var(--gold); clip-path: inset(0 100% 0 0); animation: gWipe .9s .9s cubic-bezier(.6,0,.2,1) forwards; }
     @keyframes gWipe { to { clip-path: inset(0 0 0 0); } }
     #gateMark.flying { animation: none; clip-path: none; transition: transform .85s cubic-bezier(.7,0,.15,1); }
-    .gate-foot { opacity: 0; animation: gFade .6s 1.6s forwards; }
+    .gate-foot { opacity: 0; animation: gFade .3s .5s forwards; }
     @keyframes gFade { to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .g-rope, #gateMark, .gate-foot { animation-duration: .01s; animation-delay: 0s; } }
     .gate-foot {
@@ -157,7 +158,7 @@
       background: #ffffff; color: #07090c;
     }
     .bell-btn kbd {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.68rem;
       background: rgba(255, 255, 255, 0.12);
       padding: 3px 8px;
@@ -168,8 +169,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 14, 19, 0.94);
-      backdrop-filter: blur(12px);
+      background: #0b0e13;
       border-bottom: 1px solid var(--border);
     }
     .dazn-header-inner {
@@ -199,7 +199,7 @@
     .chapter-nav a {
       color: var(--muted);
       text-decoration: none;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -248,7 +248,7 @@
       border: 1px solid var(--border-hi);
       border-radius: 4px;
       padding: 4px 10px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.66rem;
     }
     .deck-btn {
@@ -257,7 +257,7 @@
       border: 1px solid rgba(250, 204, 21, 0.35);
       padding: 2px 8px;
       border-radius: 3px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.64rem;
       font-weight: 700;
       cursor: pointer;
@@ -350,7 +350,7 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 22px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.72rem;
       color: var(--muted);
     }
@@ -476,7 +476,7 @@
       padding: 16px 14px 14px 0;
     }
     .ht-k {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.75rem;
       color: var(--muted);
       text-transform: uppercase;
@@ -497,179 +497,17 @@
       padding: 72px 0;
       border-top: 1px solid var(--border);
     }
-    .chapter-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-    .chapter-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 5px;
-    }
-    .chapter-header h2 {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(2.3rem, 5vw, 3.6rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      line-height: 1.05;
-    }
-    .chapter-header p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 6px;
-    }
-
-    .dazn-shows-grid {
-      display: grid;
-      grid-template-columns: 2.35fr 1fr;
-      grid-template-rows: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 44px;
-      aspect-ratio: 1224 / 570;
-    }
-    .show-shot {
-      position: relative;
-      overflow: hidden;
-      border: 0;
-      padding: 0;
-      background: var(--surface-2);
-      color: #ffffff;
-      text-align: left;
-      cursor: pointer;
-      font: inherit;
-    }
-    .show-shot:first-child { grid-row: 1 / -1; }
-    .show-shot img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .show-shot:focus-visible, .f-btn:focus-visible, .bell-btn:focus-visible, a:focus-visible, button:focus-visible {
+    .f-btn:focus-visible, .bell-btn:focus-visible, a:focus-visible, button:focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 2px;
     }
-    .show-shot::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 52%, rgba(7, 9, 12, 0.88) 100%);
-    }
-    .show-shot:first-child::after { background: linear-gradient(180deg, transparent 38%, rgba(7, 9, 12, 0.78) 72%, rgba(7, 9, 12, 0.96) 100%); }
-    .show-shot:not(:first-child)::after { display: none; }
-    .show-shot:not(:first-child) img { transition: opacity 0.15s; }
-    .show-shot:not(:first-child):hover img { opacity: 0.8; }
-    .show-shot.x:hover::after { background: linear-gradient(180deg, transparent 70%, rgba(7, 9, 12, 0.8) 100%); }
-    .show-text {
-      position: absolute;
-      z-index: 2;
-      left: 16px;
-      right: 16px;
-      bottom: 12px;
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-    .show-shot:first-child .show-text { left: clamp(16px, 2.4vw, 30px); bottom: clamp(14px, 2.2vw, 26px); }
-    .show-text b { display: block; font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: 1; }
-    .show-text b em { font-style: normal; color: var(--gold); }
-    .show-text span { display: block; font: 500 1rem/1.45 'Inter', sans-serif; text-transform: none; margin-top: 8px; color: #e2e8f0; }
-
-    .smart-pills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .smart-pill {
-      border: 1px solid var(--border-hi);
-      padding: 20px 22px;
-      cursor: pointer;
-      transition: background 0.12s, color 0.12s;
-    }
-    .smart-pill:hover { background: var(--gold); }
-    .smart-pill:hover .sp-title { color: #07090c !important; }
     .sp-kicker {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.7rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.1em;
     }
-    .sp-title {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.28rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #ffffff;
-      letter-spacing: 0.02em;
-    }
-    .smart-pill:hover .sp-title { color: var(--gold); }
-
-    /* Sticky stage takeover inside Event Gallery & Tale of the Tape */
-    .profile-panel {
-      background: var(--surface);
-      border: 1px solid var(--border-hi);
-      border-radius: 8px;
-      padding: 38px 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 32px;
-    }
-    .bio-copy p {
-      color: #e2e8f0;
-      font-size: 1rem;
-      line-height: 1.78;
-    }
-    .bio-copy p + p {
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .tape-table {
-      border-top: 1px solid var(--border-hi);
-      padding-top: 24px;
-      display: grid;
-      gap: 16px;
-    }
-    .d-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .d-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .d-row span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .d-row strong {
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-align: right;
-    }
-    .d-row a {
-      color: #ffffff;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .d-row a:hover { color: var(--gold); }
 
     .form-badges { display: inline-flex; gap: 6px; }
     .f-pip {
@@ -679,7 +517,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.7rem;
       font-weight: 700;
     }
@@ -716,7 +554,7 @@
     th, td { padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
     th {
       background: var(--surface-2);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.72rem;
       text-transform: uppercase;
       color: var(--muted);
@@ -733,101 +571,7 @@
     .res-d { color: var(--gold); font-weight: 800; }
     .res-l { color: var(--muted); font-weight: 600; }
     .res-n { color: var(--muted); font-weight: 600; font-size: .95rem !important; letter-spacing: .04em; }
-
-
-
-    /* Broadcast guide: one row of tiles, like a channel's programme bar */
-    .guide { border-top: 1px solid var(--border-hi); border-bottom: 1px solid var(--border); background: #0b0e13; position: relative; z-index: 5; }
-    .guide-row { display: grid; grid-template-columns: repeat(7, 1fr); }
-    .g-tile { display: flex; flex-direction: column; gap: 2px; padding: 18px 16px 16px; text-decoration: none; color: inherit; border-left: 1px solid var(--border); position: relative; transition: background .2s; min-width: 0; }
-    .g-tile:last-child { border-right: 1px solid var(--border); }
-    .g-tile::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-    .g-tile:hover { background: #121722; }
-    .g-tile:hover::before, .g-tile:focus-visible::before { transform: none; }
-    .g-tile.is-live::before { transform: none; background: var(--corner); }
-    .g-tile.is-game { background: var(--gold); color: #07090c; }
-    .g-tile.is-game .g-k, .g-tile.is-game .g-s { color: rgba(7,9,12,.7); }
-    .g-tile.is-game:hover { background: #ffd84a; }
-    .g-k { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .g-v { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .g-s { font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    @media (max-width: 1000px) {
-      .guide-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0; }
-      .guide-row::-webkit-scrollbar { display: none; }
-      .g-tile { flex: 0 0 auto; width: 150px; scroll-snap-align: start; }
-    }
-    /* Fight calendar, like a federation list: date, bout, venue, result */
-    .cal { display: flex; flex-direction: column; border-top: 1px solid var(--border); margin-bottom: 34px; }
-    .cal-row { display: grid; grid-template-columns: 92px 1fr auto 120px; gap: 24px; align-items: center; padding: 20px 4px; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; transition: background .25s, padding .3s cubic-bezier(.2,.7,.2,1); }
-    .cal-row:hover { background: rgba(255,255,255,.03); padding-left: 14px; }
-    .cal-date { display: flex; flex-direction: column; font-family: 'Oswald', sans-serif; text-transform: uppercase; color: var(--muted); font-size: .9rem; letter-spacing: .06em; }
-    .cal-date b { font-size: 2.8rem; line-height: 1; color: #fff; letter-spacing: 0; }
-    .cal-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .cal-kind { color: var(--gold); font-size: .85rem; font-weight: 600; }
-    .cal-main strong { font-family: 'Oswald', sans-serif; font-size: clamp(1.3rem, 2.4vw, 1.9rem); text-transform: uppercase; line-height: 1.1; }
-    .cal-where { color: var(--muted); font-size: .92rem; }
-    .cal-where b { color: #e2e8f0; }
-    .cal-res { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: .95rem; letter-spacing: .05em; padding: 6px 12px; border-radius: 4px; white-space: nowrap; }
-    .cal-res.w { background: var(--gold); color: #07090c; font-weight: 700; }
-    .cal-res.n { border: 1px dashed rgba(255,255,255,.3); color: var(--muted); }
-    .cal-thumb { width: 120px; height: 80px; object-fit: cover; object-position: 50% 30%; border-radius: 4px; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-    .cal-row:hover .cal-thumb { transform: scale(1.06); }
-    @media (max-width: 760px) {
-      .cal-row { grid-template-columns: 64px 1fr 72px; gap: 14px; }
-      .cal-res { grid-column: 2; justify-self: start; }
-      .cal-thumb { grid-column: 3; grid-row: 1 / span 2; width: 72px; height: 96px; }
-      .cal-date b { font-size: 2.1rem; }
-    }
-
-    /* Movement: each block comes up once as it enters, headings rise out of a mask, the gold rule draws */
-    .rv { opacity: 0; transform: translate3d(0, 34px, 0); }
-    .rv.in { opacity: 1; transform: none; transition: opacity .9s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .9s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
-    .chapter-header { position: relative; }
-    .chapter-header::after { content: ''; position: absolute; left: 0; bottom: -14px; height: 2px; width: 64px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 1s .2s cubic-bezier(.7,0,.2,1); }
-    .chapter-header.in::after { transform: none; }
-    .chapter-header h2 { clip-path: inset(0 0 0 0); }
-    .chapter-header.rv { opacity: 1; transform: none; }
-    .chapter-header.rv h2 { transform: translate3d(0, 105%, 0); clip-path: inset(0 0 100% 0); }
-    .chapter-header.rv.in h2 { transform: none; clip-path: inset(0 0 -10% 0); transition: transform 1s cubic-bezier(.2,.7,.2,1), clip-path 1s cubic-bezier(.2,.7,.2,1); }
-    .sponsors-row.marquee { display: block; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .spx { display: flex; gap: 20px; width: max-content; animation: spx 38s linear infinite; }
-    .spx .sponsor-link { width: 240px; flex: none; }
-    .sponsors-row.marquee:hover .spx { animation-play-state: paused; }
     @keyframes spx { to { transform: translateX(calc(-50% - 10px)); } }
-    @media (prefers-reduced-motion: reduce) {
-      .rv, .chapter-header.rv h2 { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-      .spx { animation: none; }
-    }
-    .sponsors-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 20px;
-      padding-top: 4px;
-    }
-    .sponsor-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 24px 22px;
-      min-height: 86px;
-      background: var(--surface);
-      border: 1px solid var(--border-hi);
-      border-radius: 8px;
-      color: #8c97ab;
-      text-decoration: none;
-      transition: color 0.22s ease, transform 0.2s ease, filter 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-    .sponsor-link:hover {
-      color: var(--gold);
-      background: var(--surface-2);
-      border-color: var(--gold);
-    }
-    .sponsor-link svg {
-      height: 32px;
-      width: auto;
-      fill: currentColor;
-    }
 
     .dazn-footer {
       padding: 36px 28px;
@@ -854,7 +598,6 @@
       inset: 0;
       z-index: 9500;
       background: rgba(5, 6, 9, 0.96);
-      backdrop-filter: blur(14px);
       display: none;
       flex-direction: column;
       justify-content: space-between;
@@ -865,7 +608,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.76rem;
       color: var(--muted);
     }
@@ -875,7 +618,7 @@
       color: #ffffff;
       padding: 7px 14px;
       border-radius: 4px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.74rem;
       cursor: pointer;
     }
@@ -929,8 +672,6 @@
     .live-badge-row { flex-wrap: wrap; white-space: nowrap; gap: 6px 12px; }
     .deck-title:empty { display: none; }
 
-    .page-body { position: relative; z-index: 5; background: var(--bg); }
-
     /* Scroll throws the punch: the hero stays pinned while her fist comes at the screen */
     #heroTrack { position: relative; }
     #heroTrack .hero-banner { position: sticky; top: var(--hero-top, 0px); }
@@ -958,7 +699,6 @@
     @media (max-width: 760px) { #merzHit { left: 20%; right: 0; top: 0; bottom: auto; height: 32svh; } }
 
     @media (max-width: 1024px) {
-      .smart-pills-grid { grid-template-columns: repeat(2, 1fr); }
       .chapter-nav { display: none; }
     }
     @media (max-width: 760px) {
@@ -972,15 +712,6 @@
       .hero-telemetry { grid-template-columns: repeat(2, 1fr); }
       .ht-cell { padding: 10px 10px 4px 0; }
       .ht-v { font-size: 1.05rem; }
-      .dazn-shows-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; aspect-ratio: auto; gap: 8px; }
-      .show-shot { aspect-ratio: 4 / 5; }
-      .show-shot:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: auto; background: none; }
-      .show-shot:first-child img { position: static; display: block; height: auto; aspect-ratio: 5 / 4; }
-      .show-shot:first-child::after { display: none; }
-      .show-shot:first-child .show-text { position: static; display: block; padding: 14px 0 12px; }
-      .show-shot:not(:first-child) .show-text { display: none; }
-      .show-shot:not(:first-child)::after { display: none; }
-      .profile-panel { padding: 24px 20px; }
       /* record: every fight reads as a block, result always on screen */
       .table-wrap { overflow: visible; padding: 0; }
       thead { display: none; }
@@ -991,11 +722,7 @@
       td[class^="res"] { order: 2; text-align: right; }
       td.when, td.ev, td.loc { order: 3; grid-column: 1 / -1; color: #cbd5e1; }
       td.loc { color: var(--muted); }
-      .sponsors-row { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .sponsor-link { padding: 14px 10px; min-height: 64px; }
-      .sponsor-link svg { height: auto; width: 100%; max-height: 28px; }
     }
-    @media (max-width: 420px) { .smart-pill { padding: 16px 14px; } .sp-title { font-size: 1.05rem; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -1010,19 +737,8 @@
     .hero-actions a[href*="game"] { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.45); }
     .hero-actions a[href*="game"]:hover { border-color: var(--gold); color: var(--gold) !important; }
     .ht-v em { color: inherit; opacity: .6; }
-    .chapter-tag { color: var(--muted); }
-    .show-text b em { color: #fff; }
-    .d-row a:hover { color: #fff; }
     .f-btn.active { background: #fff; border-color: #fff; color: #07090c; }
     .res-d { color: #fff; }
-    .g-tile::before { background: #fff; }
-    .g-tile.is-game { background: transparent; color: inherit; }
-    .g-tile.is-game .g-k { color: var(--muted); } .g-tile.is-game .g-s { color: var(--gold); }
-    .g-tile.is-game:hover { background: #121722; }
-    .cal-kind { color: var(--muted); font-weight: 500; }
-    .cal-res.w { background: transparent; color: var(--gold); border: 1px solid rgba(250,204,21,.6); }
-    .chapter-header::after { background: rgba(255,255,255,.35); }
-    .sponsor-link:hover { color: #fff; border-color: rgba(255,255,255,.5); }
     .footer-links a:hover, .lb-close:hover, .lb-nav:hover { color: #fff; border-color: #fff; }
     .music-btn.on .bars i { background: #fff; }
 
@@ -1051,7 +767,7 @@
     .ms-links a small { color: var(--muted); font-size: .85rem; }
     .ms-links a.ms-game span { color: var(--gold); }
     .ms-opts { margin-top: auto; padding-top: 22px; display: flex; flex-direction: column; gap: 12px; }
-    .ms-row { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font: 500 .72rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+    .ms-row { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font: 500 .72rem 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .1em; }
     .ms-seg { display: flex; gap: 6px; }
     .ms-seg button { min-width: 56px; height: 36px; border-radius: 30px; border: 1px solid rgba(255,255,255,.25); background: none; color: #cbd5e1; font: 600 .8rem 'Inter', sans-serif; }
     .ms-seg button.on { background: #fff; color: #07090c; border-color: #fff; }
@@ -1064,8 +780,6 @@
       body.bouts-short #boutBody tr:nth-child(n+6) { display: none; }
       .bout-more { display: block; width: 100%; margin-top: 12px; height: 46px; border-radius: 8px; border: 1px solid var(--border-hi); background: none; color: #fff; font: 600 .9rem 'Inter', sans-serif; }
       .bout-more[hidden] { display: none; }
-      .g-tile { width: 168px; }
-      .g-v, .g-s { white-space: normal; overflow: visible; }
       .hero-telemetry { margin-top: 18px; }
     }
 
@@ -1080,8 +794,6 @@
     .hero-inner h1 em { color: var(--gold); }
     .chapter-nav a.active-chap { color: #fff; background: none; box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; }
     .f-btn.active { background: var(--gold); border-color: var(--gold); color: #07090c; }
-    .chapter-header::after { background: var(--gold); width: 48px; height: 3px; }
-    .g-tile::before { background: var(--gold); }
     .music-btn.on .bars i { background: var(--gold); }
     .seg-control button#cRed::before, .seg-control button#cBlue::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #dc2626; }
     .seg-control button#cBlue::before { background: #2563eb; }
@@ -1089,29 +801,23 @@
     /* intro ident: bars rise, the chevrons drop in, E R Z slide in, a light runs across */
     #gateMark { clip-path: none !important; animation: none !important; }
     #gateMark path { transform-box: fill-box; opacity: 0; animation: gIn .5s cubic-bezier(.2,.8,.2,1) forwards; }
-    #gateMark path:nth-child(1) { transform-origin: 50% 100%; animation-name: gBars; animation-delay: .85s; }
-    #gateMark path:nth-child(2) { animation-name: gDrop; animation-delay: 1.15s; }
-    #gateMark path:nth-child(3) { animation-name: gDrop; animation-delay: 1.25s; }
-    #gateMark path:nth-child(4) { animation-name: gDrop; animation-delay: 1.35s; }
-    #gateMark path:nth-child(5) { --x: 102px; transform: translateX(var(--x)); animation-name: gSlide; animation-delay: 1.5s; }
-    #gateMark path:nth-child(6) { --x: 167px; transform: translateX(var(--x)); animation-name: gSlide; animation-delay: 1.6s; }
-    #gateMark path:nth-child(7) { --x: 241px; transform: translateX(var(--x)); animation-name: gSlide; animation-delay: 1.7s; }
+    #gateMark path:nth-child(1) { transform-origin: 50% 100%; animation-name: gBars; animation-delay: 0.24s; }
+    #gateMark path:nth-child(2) { animation-name: gDrop; animation-delay: 0.32s; }
+    #gateMark path:nth-child(3) { animation-name: gDrop; animation-delay: 0.35s; }
+    #gateMark path:nth-child(4) { animation-name: gDrop; animation-delay: 0.38s; }
+    #gateMark path:nth-child(5) { --x: 102px; transform: translateX(var(--x)); animation-name: gSlide; animation-delay: 0.42s; }
+    #gateMark path:nth-child(6) { --x: 167px; transform: translateX(var(--x)); animation-name: gSlide; animation-delay: 0.45s; }
+    #gateMark path:nth-child(7) { --x: 241px; transform: translateX(var(--x)); animation-name: gSlide; animation-delay: 0.48s; }
     @keyframes gBars { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: none; } }
     @keyframes gDrop { from { opacity: 0; transform: translateY(-70%); } 70% { opacity: 1; transform: translateY(6%); } to { opacity: 1; transform: none; } }
     @keyframes gSlide { from { opacity: 0; transform: translateX(calc(var(--x) + 40px)) skewX(-14deg); } to { opacity: 1; transform: translateX(var(--x)); } }
     .gate-shine { position: absolute; left: 50%; top: 42%; width: min(60vw, 480px); aspect-ratio: 304 / 100; transform: translate(-50%, -50%); pointer-events: none; z-index: 2;
       background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.95) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 130% 0;
-      -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20304%20100%22%3E%3Cpath%20d%3D%22M0%200H16V100H0zM78%200H94V100H78z%22/%3E%3Cpath%20d%3D%22M14%204L47%2047L80%204V16L47%2059L14%2016z%22/%3E%3Cpath%20d%3D%22M14%2023L47%2066L80%2023V35L47%2078L14%2035z%22/%3E%3Cpath%20d%3D%22M14%2042L47%2085L80%2042V54L47%2097L14%2054z%22/%3E%3Cpath%20transform%3D%22translate%28102%29%22%20d%3D%22M0%200H57V21H24V39H51V60H24V79H57V100H0z%22/%3E%3Cpath%20transform%3D%22translate%28167%29%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H44L57%206L64%2018V39L58%2051L47%2058L66%20100H41L27%2063H24V100H0zM24%2020V44H37L41%2039V25L37%2020z%22/%3E%3Cpath%20transform%3D%22translate%28241%29%22%20d%3D%22M0%200H63V21L29%2079H63V100H0V79L34%2021H0z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20304%20100%22%3E%3Cpath%20d%3D%22M0%200H16V100H0zM78%200H94V100H78z%22/%3E%3Cpath%20d%3D%22M14%204L47%2047L80%204V16L47%2059L14%2016z%22/%3E%3Cpath%20d%3D%22M14%2023L47%2066L80%2023V35L47%2078L14%2035z%22/%3E%3Cpath%20d%3D%22M14%2042L47%2085L80%2042V54L47%2097L14%2054z%22/%3E%3Cpath%20transform%3D%22translate%28102%29%22%20d%3D%22M0%200H57V21H24V39H51V60H24V79H57V100H0z%22/%3E%3Cpath%20transform%3D%22translate%28167%29%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H44L57%206L64%2018V39L58%2051L47%2058L66%20100H41L27%2063H24V100H0zM24%2020V44H37L41%2039V25L37%2020z%22/%3E%3Cpath%20transform%3D%22translate%28241%29%22%20d%3D%22M0%200H63V21L29%2079H63V100H0V79L34%2021H0z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: gShine .9s 2.05s ease-in-out forwards; }
+      -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20304%20100%22%3E%3Cpath%20d%3D%22M0%200H16V100H0zM78%200H94V100H78z%22/%3E%3Cpath%20d%3D%22M14%204L47%2047L80%204V16L47%2059L14%2016z%22/%3E%3Cpath%20d%3D%22M14%2023L47%2066L80%2023V35L47%2078L14%2035z%22/%3E%3Cpath%20d%3D%22M14%2042L47%2085L80%2042V54L47%2097L14%2054z%22/%3E%3Cpath%20transform%3D%22translate%28102%29%22%20d%3D%22M0%200H57V21H24V39H51V60H24V79H57V100H0z%22/%3E%3Cpath%20transform%3D%22translate%28167%29%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H44L57%206L64%2018V39L58%2051L47%2058L66%20100H41L27%2063H24V100H0zM24%2020V44H37L41%2039V25L37%2020z%22/%3E%3Cpath%20transform%3D%22translate%28241%29%22%20d%3D%22M0%200H63V21L29%2079H63V100H0V79L34%2021H0z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20304%20100%22%3E%3Cpath%20d%3D%22M0%200H16V100H0zM78%200H94V100H78z%22/%3E%3Cpath%20d%3D%22M14%204L47%2047L80%204V16L47%2059L14%2016z%22/%3E%3Cpath%20d%3D%22M14%2023L47%2066L80%2023V35L47%2078L14%2035z%22/%3E%3Cpath%20d%3D%22M14%2042L47%2085L80%2042V54L47%2097L14%2054z%22/%3E%3Cpath%20transform%3D%22translate%28102%29%22%20d%3D%22M0%200H57V21H24V39H51V60H24V79H57V100H0z%22/%3E%3Cpath%20transform%3D%22translate%28167%29%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H44L57%206L64%2018V39L58%2051L47%2058L66%20100H41L27%2063H24V100H0zM24%2020V44H37L41%2039V25L37%2020z%22/%3E%3Cpath%20transform%3D%22translate%28241%29%22%20d%3D%22M0%200H63V21L29%2079H63V100H0V79L34%2021H0z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: gShine .6s .6s ease-in-out forwards; }
     @keyframes gShine { to { background-position: -30% 0; } }
     #bellGate.lifting .gate-shine { opacity: 0; }
-    .gate-foot { animation-delay: 2.2s !important; }
+    .gate-foot { animation-delay: 0.62s !important; }
     @media (prefers-reduced-motion: reduce) { #gateMark path { animation: none; opacity: 1; } .gate-shine { display: none; } }
-
-    /* section titles: a gold strap wipes across, the title is behind it */
-    .chapter-header.rv h2 { transform: none !important; clip-path: none !important; position: relative; display: inline-block; color: transparent; }
-    .chapter-header.rv h2::after { content: ''; position: absolute; inset: 6% -10px 4% -10px; background: var(--gold); transform: scaleX(0); transform-origin: left; }
-    .chapter-header.rv.in h2 { animation: strapText 0s .42s forwards; }
-    .chapter-header.rv.in h2::after { animation: strap .9s cubic-bezier(.7,0,.3,1) forwards; }
     @keyframes strap { 0% { transform: scaleX(0); transform-origin: left; } 46% { transform: scaleX(1); transform-origin: left; } 54% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
     @keyframes strapText { to { color: #fff; } }
 
@@ -1119,12 +825,12 @@
     #progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--gold); transform-origin: left; transform: scaleX(0); pointer-events: none; }
 
     /* ticker: a news crawl along the bottom */
-    #ticker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 34px; display: flex; background: rgba(7,9,12,.94); border-top: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); transform: translateY(100%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    #ticker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 34px; display: flex; background: rgba(7,9,12,.94); border-top: 1px solid rgba(255,255,255,.12); transform: translateY(100%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
     #ticker.on { transform: none; }
     .tk-tab { flex: none; display: grid; place-items: center; padding: 0 14px; background: var(--gold); color: #07090c; font: 700 .8rem 'Oswald', sans-serif; letter-spacing: .12em; }
     .tk-run { flex: 1; overflow: hidden; position: relative; -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
     .tk-line { display: flex; align-items: center; height: 34px; width: max-content; animation: tk 60s linear infinite; }
-    .tk-line span { font: 500 .78rem 'JetBrains Mono', monospace; color: #e2e8f0; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+    .tk-line span { font: 500 .78rem 'Inter', sans-serif; color: #e2e8f0; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
     .tk-line i { width: 6px; height: 6px; background: var(--gold); margin: 0 22px; flex: none; }
     @keyframes tk { to { transform: translateX(-50%); } }
     #ticker:hover .tk-line { animation-play-state: paused; }
@@ -1138,77 +844,10 @@
     #boutBody .res-n .chip { border-style: dashed; color: var(--muted); }
     #boutBody .res-l .chip { color: var(--muted); }
     @media (min-width: 761px) { #boutBody tr:first-child td:first-child { box-shadow: inset 3px 0 0 var(--gold); } }
-
-    /* Ringside: lower thirds on the photos */
-    .show-shot .l3 { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: stretch; z-index: 2; transform: translateX(-12px); opacity: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .5s; }
-    .show-shot .l3 i { width: 5px; background: var(--gold); }
-    .show-shot .l3 b { background: rgba(7,9,12,.88); padding: 7px 12px; font: 600 .78rem 'Inter', sans-serif; color: #fff; text-transform: uppercase; letter-spacing: .05em; }
-    .show-shot.in .l3, .show-shot:hover .l3, body:not(.strip-on) .show-shot .l3 { transform: none; opacity: 1; transition-delay: .3s; }
-    .show-shot:not(:first-child)::after { display: none; }
-    /* wide screens: a sideways strip that moves while you scroll */
-    body.strip-on .strip-pin { position: relative; margin-bottom: 44px; }
-    body.strip-on .strip-stick { position: sticky; top: calc(var(--header-offset, 64px) + 16px); overflow: hidden; }
-    body.strip-on .dazn-shows-grid { display: flex; gap: 14px; aspect-ratio: auto; height: min(66vh, 600px); margin: 0; will-change: transform; }
-    body.strip-on .show-shot { flex: none; width: 46vw; height: 100%; }
-    body.strip-on .show-shot:first-child { width: 64vw; }
-    body.strip-on .show-shot img { width: 100%; height: 100%; object-fit: cover; will-change: transform; transform: scale(1.12); }
     @media (max-width: 900px) {
-      .dazn-shows-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; aspect-ratio: auto !important; height: 62vw; gap: 10px; scrollbar-width: none; }
-      .dazn-shows-grid::-webkit-scrollbar { display: none; }
-      .show-shot { flex: none; width: 84vw; scroll-snap-align: start; }
-      .show-shot img { width: 100%; height: 100%; object-fit: cover; }
-      .show-shot:first-child .show-text { position: absolute !important; padding: 0 !important; left: 14px; right: 14px; bottom: 12px; }
-      .show-shot:first-child .show-text b { font-size: 1.7rem; }
-      .show-shot:first-child::after { display: block !important; }
       #ticker { height: 30px; } .tk-line { height: 30px; } .tk-line span { font-size: .7rem; }
     }
-    /* partners: plain wordmarks */
-    .sponsor-link svg text { letter-spacing: 3px; }
-    /* ================= Studio: head down, head up. The lights come up with her eyes. ================= */
-    .gaze { position: relative; height: 230vh; height: 230svh; background: #0b0706; margin-top: 56px; }
-    .gaze-stage { position: sticky; top: var(--header-offset); height: calc(100vh - var(--header-offset)); height: calc(100svh - var(--header-offset)); overflow: hidden; background: #0b0706; }
-    .gaze-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 90% at 50% 42%, #473b37 0, #2c2422 45%, #120d0c 100%); opacity: 0; transition: opacity .45s; }
-    .gaze.up .gaze-stage::before { opacity: 1; }
-    .gaze-pic { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 1067 / 1540; transform: translateX(-50%) scale(var(--gz, 1)); transform-origin: 50% 30%; }
-    .gaze-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); transition: opacity .22s; }
-    .gaze-pic img + img { opacity: 0; }
-    .gaze.up .gaze-pic img + img { opacity: 1; }
-    .gaze.up .gaze-pic img:first-child { opacity: 0; transition-delay: .12s; }
-    .gaze-line { position: absolute; z-index: 2; bottom: 13%; font: 700 clamp(2.4rem, 4.9vw, 5.8rem)/1.02 'Oswald', sans-serif; text-transform: uppercase; color: #fff; transition: opacity .3s, transform .5s cubic-bezier(.2,.8,.2,1); }
-    .gaze-line.a { left: max(28px, calc(50vw - 612px)); }
-    .gaze-line.b { right: max(28px, calc(50vw - 612px)); text-align: right; opacity: 0; transform: translateY(26px); }
-    .gaze.up .gaze-line.a { opacity: .3; }
-    .gaze.up .gaze-line.b { opacity: 1; transform: none; }
-    @media (max-width: 760px) {
-      .gaze { height: 200svh; }
-      .gaze-stage::after { content: ''; position: absolute; inset: 48% 0 0; background: linear-gradient(transparent, rgba(7,5,4,.92) 78%); }
-      .gaze-line { bottom: 64px; font-size: 14vw; }
-      .gaze-line.a, .gaze-line.b { left: 20px; right: 20px; text-align: left; }
-      .gaze.up .gaze-line.a { opacity: 0; transform: translateY(-20px); }
-    }
-    @media (prefers-reduced-motion: reduce) { .gaze { height: auto; } .gaze-stage { position: relative; } }
-
-    /* Profile: the portrait on the stool carries it */
-    .pro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 88px); align-items: end; }
-    .pro-pic { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
-    .pro-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 42%; }
-    .pro .profile-panel { background: none; border: 0; padding: 0; }
-    .pro .bio-copy p { font: 600 clamp(1.5rem, 2.5vw, 2.3rem)/1.28 'Oswald', sans-serif; color: #fff; text-wrap: pretty; }
-    .pro .d-row { padding: 16px 0; }
-    .pro .d-row strong { font-size: 1.1rem; }
-
-    /* Boccadasse: one photo edge to edge, three under it */
-    .club { background: #000; margin-top: 40px; }
-    .club-main { position: relative; display: block; width: 100%; height: min(92vh, 62vw); padding: 0; border: 0; background: #000; overflow: hidden; cursor: zoom-in; text-align: left; }
-    .club-main img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; object-position: 50% 20%; transform: translateY(var(--cy, 0)); }
-    .club-main::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.88)); }
-    .club-title { position: absolute; z-index: 2; left: max(28px, calc(50vw - 612px)); right: 28px; bottom: 34px; font: 700 clamp(2.6rem, 7.4vw, 7.4rem)/.98 'Oswald', sans-serif; text-transform: uppercase; color: #fff; text-wrap: balance; }
-    .club-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding-top: 6px; }
-    .club-row button { padding: 0; border: 0; background: #000; overflow: hidden; cursor: zoom-in; aspect-ratio: 5 / 4; }
-    .club-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-    .club-row button:hover img { transform: scale(1.04); }
     .credit { color: var(--muted); font-size: .85rem; padding: 12px 28px 0; max-width: 1280px; margin: 0 auto; }
-    .club button:focus-visible, .pro-pic:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
 
     /* The game */
     .play { position: relative; display: block; overflow: hidden; height: clamp(440px, 48vw, 700px); margin-top: 40px; color: #fff; text-decoration: none; background: #07090c; }
@@ -1226,26 +865,125 @@
     .play-btn { display: inline-block; background: var(--gold); color: #07090c; font: 700 1.15rem 'Oswald', sans-serif; padding: 14px 34px; border-radius: 4px; }
     .play:hover .play-btn { background: #fff; }
     .play:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
-
-    /* Contact */
-    .call { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; padding: 84px 0 90px; }
-    .call h2 { font: 700 clamp(2.4rem, 5.4vw, 5rem)/1.04 'Oswald', sans-serif; text-transform: uppercase; text-wrap: balance; }
-    .call p { color: #cbd5e1; font-size: 1.1rem; max-width: 46ch; margin-top: 14px; }
-    .call a { display: inline-block; background: var(--gold); color: #07090c; font: 700 1.15rem 'Oswald', sans-serif; padding: 16px 30px; border-radius: 4px; text-decoration: none; }
-    .call a:hover, .call a:focus-visible { background: #fff; }
     @media (max-width: 900px) {
-      .pro { grid-template-columns: 1fr; align-items: start; }
-      .club-main { height: 118vw; max-height: 86svh; } .club-main img { object-position: 22% 20%; }
-      .club-title { left: 20px; right: 20px; bottom: 22px; }
-      .club-row { grid-template-columns: 1fr 1fr; } .club-row button:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
       .credit { padding: 10px 20px 0; }
       .play { height: 620px; } .play::before { background: linear-gradient(rgba(5,6,9,.88), rgba(5,6,9,.5) 48%, transparent 70%); }
       .play-copy { left: 20px; right: 20px; top: 30px; transform: none; }
       .play-f { height: 48%; bottom: 3%; } .play-f.m { right: auto; left: 2%; } .play-f.k { right: 2%; height: 53%; }
-      .call { grid-template-columns: 1fr; padding: 52px 0 60px; }
     }
     @media (max-width: 500px) { .play-f { height: 40%; } .play-f.k { height: 44%; } }
-</style>
+
+    /* ================= Fight night: card, replay, record, contact ================= */
+    .page-body { position: relative; z-index: 5; pointer-events: none; }
+    .page-body > * { pointer-events: auto; }
+    .page-rest { position: relative; background: var(--bg); }
+    .chapter-section { border-top: 0; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    /* Fighter card. Waits behind the hero; the moment the punch lands the picture cuts to it. */
+    .fc { position: relative; overflow: hidden; visibility: hidden; display: grid; grid-template-rows: 1fr auto; min-height: calc(100vh - var(--header-offset)); min-height: calc(100svh - var(--header-offset)); background: var(--corner); color: #fff; }
+    body.landed .fc { visibility: visible; }
+    .fc-pic { position: relative; min-height: 0; }
+    .fc-mark { position: absolute; left: 0; right: 0; margin: 0 auto; top: clamp(14px, 4vh, 44px); width: min(92vw, calc((100svh - var(--header-offset) - 90px) * 1.72)); height: auto; fill: #fff; clip-path: inset(0 100% 0 0); }
+    .fc-cut { position: absolute; left: 50%; bottom: 0; height: 97%; width: auto; transform: translate(-50%, 9%); opacity: 0; filter: drop-shadow(-26px 0 0 rgba(0,0,0,.22)); }
+    .fc-bio { position: absolute; left: 4vw; bottom: clamp(22px, 5vh, 52px); max-width: min(27vw, 430px); font: 600 clamp(1.15rem, 1.75vw, 1.85rem)/1.28 'Oswald', sans-serif; text-wrap: pretty; opacity: 0; }
+    .fc-rec { position: absolute; right: 4vw; bottom: clamp(22px, 5vh, 52px); text-align: right; opacity: 0; }
+    .fc-rec b { display: block; font: 700 min(11vw, 17vh, 12rem)/.9 'Oswald', sans-serif; }
+    .fc-rec span { font: 600 clamp(1.1rem, 1.5vw, 1.6rem)/1.2 'Oswald', sans-serif; }
+    body.landed .fc-mark { clip-path: inset(0); transition: clip-path .55s .08s cubic-bezier(.7,0,.15,1); }
+    body.landed .fc-cut { transform: translate(-50%, 0); opacity: 1; transition: transform .6s .16s cubic-bezier(.15,.9,.25,1), opacity .12s .16s; }
+    body.landed .fc-bio, body.landed .fc-rec { opacity: 1; transition: opacity .3s .5s; }
+    .fc-tape { position: relative; z-index: 2; display: grid; grid-template-columns: 1.5fr .8fr 1fr 1.5fr 1.2fr; background: #07090c; padding: 0 4vw; transform: translateY(100%); }
+    body.landed .fc-tape { transform: none; transition: transform .45s .34s cubic-bezier(.15,.9,.25,1); }
+    .fc-tape > div { padding: 18px 16px 20px 0; min-width: 0; }
+    .fc-tape dt { color: #a3b0c2; font-size: .88rem; }
+    .fc-tape dd { font: 700 clamp(1.15rem, 1.75vw, 1.7rem)/1.2 'Oswald', sans-serif; }
+    .fc-name { background: var(--gold); color: #07090c; margin-left: -4vw; padding-left: 4vw !important; margin-right: 26px; clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
+    .fc-name dt { color: #07090c; }
+    .form-badges { display: flex; gap: 5px; padding-top: 3px; }
+
+    /* Replay: the photos play like highlights, the fights are the running order */
+    .rep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 34vw); background: #07090c; }
+    .rep-screen { position: relative; overflow: hidden; height: min(calc(100svh - var(--header-offset) - 34px), 840px); background: #000; }
+    .rep-screen .shot { position: absolute; inset: 0; padding: 0; border: 0; background: #000; cursor: zoom-in; width: 100%; height: 100%; overflow: hidden; }
+    .rep-screen .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rep-screen .shot.fit img { object-fit: contain; }
+    .rep-wipe { position: absolute; z-index: 3; top: -10%; bottom: -10%; left: 0; width: 20%; background: var(--gold); transform: translateX(-160%) skewX(-14deg); pointer-events: none; }
+    .rep-screen::after { content: ''; position: absolute; z-index: 2; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.86)); pointer-events: none; }
+    .rep-low { position: absolute; z-index: 4; left: 4vw; right: 100px; bottom: 44px; pointer-events: none; }
+    .rep-low b { display: block; font: 700 clamp(1.9rem, 3.8vw, 3.9rem)/1.04 'Oswald', sans-serif; text-transform: uppercase; text-wrap: balance; }
+    .rep-low span { display: block; margin-top: 8px; font-size: 1.05rem; color: #e2e8f0; min-height: 1.6em; }
+    .rep-screen.poster .rep-low, .rep-screen.poster::after { opacity: 0; }
+    .rep-bar { position: absolute; z-index: 4; left: 4vw; right: 28px; bottom: 20px; display: flex; gap: 5px; pointer-events: none; }
+    .rep-bar i { flex: 1; height: 4px; background: rgba(255,255,255,.3); overflow: hidden; }
+    .rep-bar i::after { content: ''; display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+    .rep-bar i.was::after { transform: none; }
+    .rep-pause { position: absolute; z-index: 5; right: 24px; bottom: 42px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(7,9,12,.75); color: #fff; display: grid; place-items: center; cursor: pointer; }
+    .rep-pause:hover { background: #fff; color: #07090c; }
+    .rep-pause svg { width: 20px; height: 20px; fill: currentColor; }
+    .rep-list { display: flex; flex-direction: column; justify-content: center; padding: 28px 0; }
+    .rep-list h2 { font: 700 clamp(2.3rem, 4vw, 3.8rem)/1 'Oswald', sans-serif; text-transform: uppercase; padding: 0 4vw 24px 34px; }
+    .rep-item { position: relative; display: grid; grid-template-columns: 74px 1fr; gap: 4px 18px; width: 100%; padding: 22px 4vw 22px 34px; border: 0; border-top: 1px solid var(--border-hi); background: none; color: #fff; text-align: left; font: inherit; cursor: pointer; }
+    .rep-item:last-of-type { border-bottom: 1px solid var(--border-hi); }
+    .rep-item:hover { background: #10141b; }
+    .rep-item.on { background: #161b24; }
+    .rep-item.on::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--gold); }
+    .rep-d { grid-row: 1 / span 3; color: #a3b0c2; font: 600 .95rem/1.25 'Oswald', sans-serif; }
+    .rep-d b { display: block; font-size: 2.5rem; line-height: 1; color: #fff; }
+    .rep-item strong { font: 700 clamp(1.3rem, 1.75vw, 1.75rem)/1.12 'Oswald', sans-serif; text-transform: uppercase; }
+    .rep-item small { font-size: .95rem; color: #a3b0c2; line-height: 1.45; }
+    .rep-item em { font: 600 1.02rem 'Oswald', sans-serif; color: #cbd5e1; }
+    .rep-item em.w { color: var(--gold); }
+
+    /* Record opens on the raised arm */
+    .rec-top { position: relative; height: min(78svh, 50vw); min-height: 420px; overflow: hidden; background: #000; }
+    .rec-top > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+    .rec-top::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--bg)); }
+    .rec-in { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; }
+    .rec-in .container { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 18px 30px; padding-bottom: 26px; }
+    .rec-in h2 { font: 700 clamp(3.2rem, 9.4vw, 9rem)/.92 'Oswald', sans-serif; text-transform: uppercase; }
+    .rec-body { padding: 0 28px 64px; }
+    .credit { color: #a3b0c2; font-size: .9rem; margin-top: 18px; }
+
+    /* Lights up: contact */
+    .end { position: relative; overflow: hidden; background: #e8ebef; color: #07090c; }
+    .end-grid { max-width: 1280px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 40px; align-items: end; }
+    .end-copy { padding: clamp(56px, 8vw, 110px) 0 clamp(48px, 6vw, 84px); align-self: center; }
+    .end h2 { font: 700 clamp(2.7rem, 6vw, 5.9rem)/1 'Oswald', sans-serif; text-transform: uppercase; text-wrap: balance; }
+    .end p { font-size: 1.15rem; margin: 18px 0 28px; max-width: 40ch; }
+    .end-mail { display: inline-block; background: #07090c; color: #fff; font: 700 clamp(1.1rem, 1.6vw, 1.45rem) 'Oswald', sans-serif; padding: 18px 30px; border-radius: 4px; text-decoration: none; }
+    .end-mail:hover { background: var(--corner); }
+    .end-pic { align-self: end; display: block; width: 100%; max-width: 620px; height: auto; justify-self: end; }
+    .end-par { border-top: 2px solid #07090c; }
+    .end-par ul { list-style: none; max-width: 1280px; margin: 0 auto; padding: 22px 28px 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 34px; }
+    .end-par a, .end-par li { font: 700 1.3rem 'Oswald', sans-serif; color: #07090c; text-decoration: none; text-transform: uppercase; }
+    .end-par a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+    .end-par li.lbl { text-transform: none; font-weight: 600; color: #475569; }
+
+    @media (max-width: 900px) {
+      .fc { min-height: calc(100svh - var(--header-offset)); }
+      .fc-pic { min-height: 56svh; }
+      .fc-mark { width: 90vw; top: 16px; }
+      .fc-cut { height: calc(100% - 15vw); }
+      .fc-bio { display: none; }
+      .fc-rec { right: 14px; bottom: 16px; text-align: right; max-width: 24vw; } .fc-rec b { font-size: 19vw; } .fc-rec span { font-size: 1rem; display: block; }
+      .fc-tape { grid-template-columns: 1fr 1fr; padding: 0 20px 14px; }
+      .fc-tape > div { padding: 12px 10px 2px 0; }
+      .fc-name { grid-column: 1 / -1; margin: 0 -20px 4px; padding: 10px 20px !important; clip-path: none; }
+      .fc-name dd { font-size: 1.6rem; }
+      .rep { grid-template-columns: minmax(0, 1fr); }
+      .rep-screen { height: 112vw; max-height: 74svh; }
+      .rep-low { left: 20px; right: 84px; bottom: 40px; } .rep-bar { left: 20px; right: 20px; } .rep-pause { right: 16px; bottom: 38px; }
+      .rep-list { padding: 0 0 10px; } .rep-list h2 { order: -1; padding: 30px 20px 18px; }
+      .rep-item { padding: 18px 20px; grid-template-columns: 62px 1fr; gap: 4px 14px; }
+      .rec-top { height: 118vw; max-height: 78svh; margin-top: 34px; } .rec-top > img { object-position: 21% 20%; }
+      .rec-in .container { padding-bottom: 20px; } .rec-body { padding: 0 20px 48px; }
+      .end-grid { grid-template-columns: minmax(0, 1fr); padding: 0 20px; gap: 0; } .end-copy { padding: 52px 0 26px; }
+      .end-pic { justify-self: center; max-width: 440px; }
+      .end-par ul { padding: 18px 20px 22px; flex-direction: column; }
+    }
+    @media (min-width: 901px) and (max-height: 620px) { .fc-tape > div { padding: 10px 14px 12px 0; } }
+  </style>
 </head>
 <body class="gated no-glove">
 
@@ -1297,8 +1035,8 @@
           <a href="#top" class="merz-brand" aria-label="Merz" onclick="scrollToChapter(event, 'top')"><svg id="brandMark" viewBox="0 0 304 100" aria-hidden="true"><path d="M0 0H16V100H0zM78 0H94V100H78z"/><path d="M14 4L47 47L80 4V16L47 59L14 16z"/><path d="M14 23L47 66L80 23V35L47 78L14 35z"/><path d="M14 42L47 85L80 42V54L47 97L14 54z"/><path transform="translate(102)" d="M0 0H57V21H24V39H51V60H24V79H57V100H0z"/><path transform="translate(167)" fill-rule="evenodd" d="M0 0H44L57 6L64 18V39L58 51L47 58L66 100H41L27 63H24V100H0zM24 20V44H37L41 39V25L37 20z"/><path transform="translate(241)" d="M0 0H63V21L29 79H63V100H0V79L34 21H0z"/></svg></a>
           <nav class="chapter-nav" id="chapterNav">
             <a href="#top" data-target="top" onclick="scrollToChapter(event, 'top')" class="active-chap" data-i18n="navHome">Home</a>
-            <a href="#shows" data-target="shows" onclick="scrollToChapter(event, 'shows')" data-i18n="navShows">Ringside</a>
             <a href="#profile" data-target="profile" onclick="scrollToChapter(event, 'profile')" data-i18n="navProfile">Profilo</a>
+            <a href="#shows" data-target="shows" onclick="scrollToChapter(event, 'shows')" data-i18n="navShows">Ringside</a>
             <a href="#record" data-target="record" onclick="scrollToChapter(event, 'record')" data-i18n="navRecord">Match</a>
             <a href="#contact" data-target="contact" onclick="scrollToChapter(event, 'contact')" data-i18n="navPartners">Partners</a>
           </nav>
@@ -1332,8 +1070,8 @@
         <button type="button" class="ms-x" onclick="openSheet(false)" data-i18n-label="mClose" aria-label="Chiudi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <nav class="ms-links">
-        <a href="#shows" onclick="sheetGo(event, 'shows')"><span data-i18n="navShows">Ringside</span><small data-i18n="msShows">Ultimi match e foto</small></a>
         <a href="#profile" onclick="sheetGo(event, 'profile')"><span data-i18n="navProfile">Profilo</span><small data-i18n="msProfile">Chi è Marta</small></a>
+        <a href="#shows" onclick="sheetGo(event, 'shows')"><span data-i18n="navShows">Ringside</span><small data-i18n="msShows">Ultimi match e foto</small></a>
         <a href="#record" onclick="sheetGo(event, 'record')"><span data-i18n="msRecord">Storico match</span><small>2021 – 2026</small></a>
         <a href="#contact" onclick="sheetGo(event, 'contact')"><span data-i18n="navPartners">Partners</span><small data-i18n="msContact">Sponsor e contatti</small></a>
         <a href="../game/index.html" class="ms-game"><span data-i18n="msGame">Il gioco di Merz</span><small data-i18n="msGameS">Gioca ora</small></a>
@@ -1350,7 +1088,7 @@
       <div class="hero-bg-layer"><div id="heroCam">
         <img
           id="heroBgImg"
-          src="assets/hero.jpg"
+          src="assets/hero.webp" srcset="assets/hero-m.webp 1200w, assets/hero.webp 1760w" sizes="(max-width: 760px) 800px, 100vw" fetchpriority="high"
           alt="Marta Merz Masini in guardia"
           onerror="this.style.display='none';"
         />
@@ -1417,139 +1155,46 @@
     </section>
     </div>
     <div class="page-body">
-    <nav class="guide" aria-label="Guida">
-      <div class="container guide-row">
-        <a class="g-tile is-live" href="assets/albisola.jpg" onclick="openPoster(event)"><span class="g-k" data-i18n="gK1">Ultimo match</span><span class="g-v">Vs Teresi</span><span class="g-s" data-i18n="gS1">13.12 · Albisola</span></a>
-        <a class="g-tile" href="#record" onclick="filterBouts('all', document.querySelector('.f-btn')); scrollToChapter(event, 'record')"><span class="g-k" data-i18n="gK2">Storico</span><span class="g-v" data-i18n="gV2">13 match</span><span class="g-s">2021 – 2026</span></a>
-        <a class="g-tile" href="#record" onclick="filterBouts('win', document.querySelectorAll('.f-btn')[1]); scrollToChapter(event, 'record')"><span class="g-k" data-i18n="gK3">Vittorie</span><span class="g-v" data-i18n="gV3">5 tra W e pari</span><span class="g-s">Aosta 2026</span></a>
-        <a class="g-tile" href="#record" onclick="filterBouts('nat', document.querySelectorAll('.f-btn')[2]); scrollToChapter(event, 'record')"><span class="g-k">Assoluti FPI</span><span class="g-v">Elite 57 kg</span><span class="g-s">2021 – 2023</span></a>
-        <a class="g-tile" href="#profile" onclick="scrollToChapter(event, 'profile')"><span class="g-k" data-i18n="gK5">Profilo</span><span class="g-v">60 kg</span><span class="g-s">Clan Area, Genova</span></a>
-        <a class="g-tile" href="#shows" onclick="event.preventDefault(); openLightbox(0)"><span class="g-k" data-i18n="gK6">Foto</span><span class="g-v" data-i18n="gV6">11 scatti</span><span class="g-s" data-i18n="gS6">Ring e studio</span></a>
-        <a class="g-tile is-game" href="../game/index.html"><span class="g-k" data-i18n="gK7">Il gioco</span><span class="g-v">Merz</span><span class="g-s" data-i18n="gS7">Gioca ora</span></a>
+    <section class="fc" id="profile" aria-label="Marta Masini">
+      <div class="fc-pic">
+        <svg class="fc-mark" viewBox="0 0 304 100" aria-hidden="true"><path d="M0 0H16V100H0zM78 0H94V100H78z"/><path d="M14 4L47 47L80 4V16L47 59L14 16z"/><path d="M14 23L47 66L80 23V35L47 78L14 35z"/><path d="M14 42L47 85L80 42V54L47 97L14 54z"/><path transform="translate(102)" d="M0 0H57V21H24V39H51V60H24V79H57V100H0z"/><path transform="translate(167)" fill-rule="evenodd" d="M0 0H44L57 6L64 18V39L58 51L47 58L66 100H41L27 63H24V100H0zM24 20V44H37L41 39V25L37 20z"/><path transform="translate(241)" d="M0 0H63V21L29 79H63V100H0V79L34 21H0z"/></svg>
+        <img class="fc-cut" src="assets/merz-cut.webp" width="742" height="1477" alt="Marta Masini, canotta gialla e guantoni verdi, sguardo in camera" fetchpriority="low" />
+        <p class="fc-bio" data-i18n="bioP1">Genovese, cresciuta tra Clan Area e Boccadasse Boxing Club. Dagli Assoluti FPI nei 57 kg ai 60 kg da pro.</p>
+        <p class="fc-rec"><b>13</b><span data-i18n="fcN">match dal 2021</span></p>
       </div>
-    </nav>
-    <main class="container">
-      <section class="chapter-section" id="shows">
-        <div class="chapter-header">
-          <div>
-            <h2 data-i18n="rail1Title">Ringside</h2>
-          </div>
-        </div>
-
-        <div class="cal" id="calendar">
-          <a class="cal-row" href="assets/albisola.jpg" onclick="openPoster(event)">
-            <span class="cal-date"><b>13</b><span data-i18n="calM1">Dic 2026</span></span>
-            <span class="cal-main"><span class="cal-kind" data-i18n="calK1">Italia vs Francia · Cintura Kombat Tour Italia</span><strong>Masini vs Maloé Teresi</strong><span class="cal-where"><b>PalaBesio</b>, Albisola Superiore (SV) · 3 x 3 round</span></span>
-            <span class="cal-res n" data-i18n="calR1">Esito da confermare</span>
-            <img class="cal-thumb" src="assets/albisola.jpg" alt="Locandina Italia vs Francia, Albisola, 13 dicembre 2026" loading="lazy" />
-          </a>
-          <a class="cal-row" href="#record" onclick="scrollToChapter(event, 'record')">
-            <span class="cal-date"><b>12</b><span data-i18n="calM2">Set 2026</span></span>
-            <span class="cal-main"><span class="cal-kind">Aosta Boxing Night IV · Pro 60 kg</span><strong>Masini vs Mariana Hysolli</strong><span class="cal-where"><b>Aosta</b></span></span>
-            <span class="cal-res w" data-i18n="calR2">Vittoria ai punti</span>
-            <img class="cal-thumb" src="assets/verdetto.jpg" alt="Marta Masini vince ad Aosta" loading="lazy" style="object-position:50% 15%" />
-          </a>
-        </div>
-
-        <div class="dazn-shows-grid" id="daznShowsGrid"></div>
-
-      </section>
-
-    </main>
-
-    <section class="gaze" id="gaze" aria-label="Marta Masini">
-      <div class="gaze-stage">
-        <div class="gaze-pic">
-          <img src="assets/studio-giu.webp" width="1067" height="1540" alt="Marta Masini in studio, sguardo basso sui guantoni" />
-          <img src="assets/studio-su.webp" width="1067" height="1540" alt="Marta Masini in studio, sguardo dritto in camera" />
-        </div>
-        <p class="gaze-line a" data-i18n="gzA">Testa bassa,<br>si lavora.</p>
-        <p class="gaze-line b" data-i18n="gzB">Testa alta,<br>si combatte.</p>
-      </div>
+      <dl class="fc-tape">
+        <div class="fc-name"><dt data-i18n="fcT">Pugile Pro / Elite</dt><dd>Marta "Merz" Masini</dd></div>
+        <div><dt data-i18n="rDiv">Categoria</dt><dd>60 kg</dd></div>
+        <div><dt data-i18n="rStance">Guardia</dt><dd data-i18n="rStanceV">Ortodossa</dd></div>
+        <div><dt data-i18n="rTeam">Palestra</dt><dd>Clan Area, Genova</dd></div>
+        <div><dt data-i18n="rForm">Ultimi 5 match</dt><dd class="form-badges" title="Ultimo match a sinistra: W, L, L, L, W"><span class="f-pip w">W</span><span class="f-pip l">L</span><span class="f-pip l">L</span><span class="f-pip l">L</span><span class="f-pip w">W</span></dd></div>
+      </dl>
     </section>
 
-    <div class="container">
-      <section class="chapter-section" id="profile">
-        <div class="chapter-header">
-          <div>
-            <h2 data-i18n="profTitle">Profilo</h2>
-          </div>
-        </div>
-
-        <div class="pro">
-          <button type="button" class="pro-pic" onclick="openLightbox(photoAt('studio-sgabello'))">
-            <img src="assets/studio-sgabello.webp" width="1067" height="1600" alt="Marta Masini seduta sullo sgabello, guantoni verdi sulle ginocchia" loading="lazy" />
-          </button>
-          <div class="profile-panel">
-            <div class="bio-copy">
-              <p data-i18n="bioP1">
-                Genovese, cresciuta tra Clan Area e Boccadasse Boxing Club. Dagli Assoluti FPI nei 57 kg ai 60 kg da pro.
-              </p>
-            </div>
-
-            <div class="tape-table">
-              <div class="d-row">
-                <span data-i18n="rDiv">Categoria</span>
-                <strong>60 kg · Pro / Elite</strong>
-              </div>
-              <div class="d-row">
-                <span data-i18n="rStance">Guardia</span>
-                <strong data-i18n="rStanceV">Ortodossa</strong>
-              </div>
-              <div class="d-row">
-                <span data-i18n="rTeam">Palestra</span>
-                <strong>
-                  <a href="#profile" onclick="scrollToChapter(event, 'profile')">Clan Area</a> ·
-                  <a href="#profile" onclick="scrollToChapter(event, 'profile')">Boccadasse BC</a>
-                </strong>
-              </div>
-              <div class="d-row">
-                <span data-i18n="rCity">Città</span>
-                <strong>Genova, Italia</strong>
-              </div>
-              <div class="d-row">
-                <span data-i18n="rForm">Ultimi 5 Match</span>
-                <div class="form-badges" title="Ultimo match a sinistra: W, L, L, L, W">
-                  <span class="f-pip w">W</span>
-                  <span class="f-pip l">L</span>
-                  <span class="f-pip l">L</span>
-                  <span class="f-pip l">L</span>
-                  <span class="f-pip w">W</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-    <section class="club" aria-label="Boccadasse Boxing Club">
-      <button type="button" class="club-main" id="clubMain" onclick="openLightbox(photoAt('boccadasse-verdetto'))">
-        <img src="assets/boccadasse-verdetto.webp" width="1600" height="1066" alt="L'arbitro alza il braccio di Marta Masini: vittoria con la maglia del Boccadasse Boxing Club" loading="lazy" />
-        <span class="club-title" data-i18n="clubT">Con la maglia<br>del Boccadasse</span>
-      </button>
-      <div class="club-row">
-        <button type="button" onclick="openLightbox(photoAt('boccadasse-diretto'))"><img src="assets/boccadasse-diretto.webp" alt="Marta Masini porta un colpo all'avversaria" style="object-position:70% 50%" loading="lazy" /></button>
-        <button type="button" onclick="openLightbox(photoAt('boccadasse-guardia'))"><img src="assets/boccadasse-guardia.webp" alt="Marta Masini in guardia davanti all'avversaria" style="object-position:78% 50%" loading="lazy" /></button>
-        <button type="button" onclick="openLightbox(photoAt('boccadasse-sguardo'))"><img src="assets/boccadasse-sguardo.webp" alt="Marta Masini guarda l'avversaria, guantoni bassi" style="object-position:30% 50%" loading="lazy" /></button>
+    <div class="page-rest">
+    <section class="rep" id="shows" aria-label="Ringside">
+      <div class="rep-screen" id="repScreen">
+        <i class="rep-wipe" id="repWipe" aria-hidden="true"></i>
+        <div class="rep-low" aria-live="off"><b id="repT"></b><span id="repC"></span></div>
+        <div class="rep-bar" id="repBar" aria-hidden="true"></div>
+        <button type="button" class="rep-pause" id="repPause"></button>
       </div>
-      <p class="credit" data-i18n="clubC">Foto: Alessandro Valgimigli, FPI Liguria</p>
+      <div class="rep-list"><h2 data-i18n="rail1Title">Ringside</h2><div id="repList"></div></div>
     </section>
 
-    <div class="container">
-      <section class="chapter-section" id="record">
-        <div class="chapter-header">
-          <div>
-            <h2 data-i18n="recTitle">Storico Match</h2>
-          </div>
+    <section id="record">
+      <div class="rec-top">
+        <img src="assets/boccadasse-verdetto.webp" width="1600" height="1066" alt="L'arbitro alza il braccio di Marta Masini: vittoria con la maglia del Boccadasse Boxing Club" loading="lazy" decoding="async" />
+        <div class="rec-in"><div class="container">
+          <h2 data-i18n="recTitle">Storico Match</h2>
           <div class="filter-row">
             <button class="f-btn active" onclick="filterBouts('all', this)" data-i18n="tAll">Tutti (13)</button>
             <button class="f-btn" onclick="filterBouts('win', this)" data-i18n="tWin">Vittorie &amp; Pari (5)</button>
             <button class="f-btn" onclick="filterBouts('nat', this)" data-i18n="tNat">Assoluti FPI</button>
           </div>
-        </div>
-
+        </div></div>
+      </div>
+      <div class="container rec-body">
         <div class="table-wrap">
           <table>
             <thead>
@@ -1565,9 +1210,9 @@
           </table>
         </div>
           <button type="button" id="boutMore" class="bout-more" hidden onclick="boutsOpen = !boutsOpen; boutsMore(); if (!boutsOpen) document.getElementById('record').scrollIntoView({behavior:'smooth'})"></button>
-      </section>
-
-    </div>
+        <p class="credit" data-i18n="clubC">Foto: Alessandro Valgimigli, FPI Liguria</p>
+      </div>
+    </section>
 
     <a class="play" href="../game/index.html">
       <img class="play-bg" src="assets/gioco-sfondo.webp" alt="" loading="lazy" />
@@ -1576,54 +1221,22 @@
       <span class="play-copy"><strong data-i18n="plT">Sei match.<br>Una cintura.</strong><span class="play-p" data-i18n="plP">Il picchiaduro di Merz: Genova come ring, Katy Tailor in finale.</span><span class="play-btn" data-i18n="plB">Gioca ora</span></span>
     </a>
 
-    <div class="container">
-      <section class="chapter-section" id="contact">
-        <div class="chapter-header">
-          <div>
-            <h2 data-i18n="partLbl">Partners</h2>
-          </div>
-        </div>
-
-        <div class="sponsors-row">
-          <a class="sponsor-link" href="#profile" onclick="scrollToChapter(event, 'profile')" title="Clan Area Genova">
-            <svg viewBox="0 0 210 36">
-              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">CLAN AREA</text>
-            </svg>
-          </a>
-
-          <a class="sponsor-link" href="#profile" onclick="scrollToChapter(event, 'profile')" title="Boccadasse Boxing Club">
-            <svg viewBox="0 0 245 36">
-              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="1.5">BOCCADASSE BC</text>
-            </svg>
-          </a>
-
-          <a class="sponsor-link" href="https://www.leone1947.com/" target="_blank" rel="noopener noreferrer" title="Leone 1947">
-            <svg viewBox="0 0 195 36">
-              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">LEONE 1947</text>
-            </svg>
-          </a>
-
-          <a class="sponsor-link" href="https://www.fpi.it/" target="_blank" rel="noopener noreferrer" title="Federazione Pugilistica Italiana">
-            <svg viewBox="0 0 185 36">
-              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">FPI LIGURIA</text>
-            </svg>
-          </a>
-
-          <a class="sponsor-link" href="https://boxrec.com/" target="_blank" rel="noopener noreferrer" title="BoxRec Official Registry">
-            <svg viewBox="0 0 175 36">
-              <text x="2" y="24" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="2">BOXREC</text>
-            </svg>
-          </a>
-        </div>
-      </section>
-      <section class="call">
-        <div>
+    <section class="end" id="contact">
+      <div class="end-grid">
+        <div class="end-copy">
           <h2 data-i18n="coT">Un match, uno sponsor, un&rsquo;intervista?</h2>
           <p data-i18n="coP">Organizzatori, aziende e stampa scrivono qui.</p>
+          <a class="end-mail" href="mailto:info@martamerzmasini.it">info@martamerzmasini.it</a>
         </div>
-        <a href="mailto:info@martamerzmasini.it">info@martamerzmasini.it</a>
-      </section>
-    </div>
+        <img class="end-pic" src="assets/merz-stool.webp" width="807" height="992" alt="Marta Masini seduta sullo sgabello, guantoni sulle ginocchia" loading="lazy" decoding="async" />
+      </div>
+      <div class="end-par"><ul>
+        <li class="lbl" data-i18n="partLbl">Partners</li><li>Clan Area</li><li>Boccadasse Boxing Club</li>
+        <li><a href="https://www.leone1947.com/" target="_blank" rel="noopener noreferrer">Leone 1947</a></li>
+        <li><a href="https://www.fpi.it/" target="_blank" rel="noopener noreferrer">FPI Liguria</a></li>
+        <li><a href="https://boxrec.com/" target="_blank" rel="noopener noreferrer">BoxRec</a></li>
+      </ul></div>
+    </section>
 
     <div id="ticker" aria-hidden="true"><b class="tk-tab">MERZ</b><div class="tk-run"><div class="tk-line" id="tkLine"></div></div></div>
     <footer class="dazn-footer">
@@ -1637,6 +1250,7 @@
         <a href="../game/index.html">Play the game</a>
       </div>
     </footer>
+    </div>
     </div>
   </div>
 
@@ -1874,7 +1488,7 @@
     }
     // Coming back from the game, or already seen this visit: straight to the page.
     let gateSeen = false; try { gateSeen = sessionStorage.getItem('merz-in') === '1'; } catch (_) {}
-    if (/\/game\//.test(document.referrer)) enterRingWithBell(true);
+    if (gateSeen || /\/game\//.test(document.referrer)) enterRingWithBell(true);
     else document.getElementById('brandMark').style.visibility = 'hidden';
 
     window.addEventListener('keydown', (e) => {
@@ -1893,13 +1507,13 @@
       const chromeH = document.getElementById('stickyChrome').offsetHeight;
       const topPos = id === 'top'
         ? 0
-        : target.getBoundingClientRect().top + window.scrollY - chromeH;
+        : target.getBoundingClientRect().top + window.scrollY - chromeH + (id === 'profile' ? 4 : 0);
       window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
     }
 
     // Scroll-driven depth & chapter takeover
     const chapterLinks = document.querySelectorAll('#chapterNav a');
-    const chapterIds = ['top', 'shows', 'profile', 'record', 'contact'];
+    const chapterIds = ['top', 'profile', 'shows', 'record', 'contact'];
     function updateScrollTakeover() {
       const hero = document.getElementById('top');
       const heroH = hero ? hero.offsetHeight : 600;
@@ -1984,54 +1598,29 @@
     }
 
     // First photo is the big one on Ringside. pos = which part stays in a square crop.
+    // Everything the full-size viewer steps through
     const EVENT_PHOTOS = [
-      { img: 'assets/diretto.jpg',   pos: '84% 50%', tile: '50% 50%', alt: 'Marta Masini e Mariana Hysolli, Aosta 2026' },
-      { img: 'assets/verdetto.jpg',  pos: '50% 12%', tile: '50% 21%', alt: 'Marta Masini vince ad Aosta, settembre 2026', cap: { it: 'Il verdetto · Aosta', en: 'The verdict · Aosta' } },
-      { img: 'assets/pressione.jpg', pos: '46% 50%', tile: '50% 30%', alt: 'Marta Masini sul ring di Aosta', cap: { it: 'Pressione alle corde', en: 'Pressure on the ropes' } },
-      { img: 'assets/conquista.jpg', pos: '50% 30%', tile: '50% 52%', alt: 'Marta Masini conquista il match', cap: { it: 'Corta distanza', en: 'Close range' } },
-      // from here on: only in the full-size viewer and in their own sections, not in the Ringside strip
-      { img: 'assets/boccadasse-verdetto.webp', only: true, alt: 'Vittoria con la maglia del Boccadasse Boxing Club' },
-      { img: 'assets/boccadasse-diretto.webp', only: true, alt: "Marta Masini porta un colpo all'avversaria" },
-      { img: 'assets/boccadasse-guardia.webp', only: true, alt: "Marta Masini in guardia davanti all'avversaria" },
-      { img: 'assets/boccadasse-sguardo.webp', only: true, alt: "Marta Masini guarda l'avversaria" },
-      { img: 'assets/studio-sgabello.webp', only: true, alt: 'Marta Masini in studio, seduta' },
-      { img: 'assets/studio-giu.webp', only: true, alt: 'Marta Masini in studio, sguardo basso' },
-      { img: 'assets/studio-su.webp', only: true, alt: 'Marta Masini in studio, sguardo in camera' }
+      { img: "assets/diretto.webp", alt: "Marta Masini e Mariana Hysolli, Aosta 2026" },
+      { img: "assets/pressione.webp", alt: "Marta Masini sul ring di Aosta" },
+      { img: "assets/conquista.webp", alt: "Marta Masini a corta distanza, Aosta 2026" },
+      { img: "assets/verdetto.webp", alt: "Marta Masini vince ad Aosta, settembre 2026" },
+      { img: "assets/boccadasse-verdetto.webp", alt: "Vittoria con la maglia del Boccadasse Boxing Club" },
+      { img: "assets/boccadasse-diretto.webp", alt: "Marta Masini porta un colpo all'avversaria" },
+      { img: "assets/boccadasse-guardia.webp", alt: "Marta Masini in guardia davanti all'avversaria" },
+      { img: "assets/boccadasse-sguardo.webp", alt: "Marta Masini guarda l'avversaria" },
+      { img: "assets/studio-su.webp", alt: "Marta Masini in studio" },
+      { img: "assets/studio-giu.webp", alt: "Marta Masini in studio, di profilo" },
+      { img: "assets/studio-sgabello.webp", alt: "Marta Masini in studio, seduta" },
+      { img: "assets/albisola.webp", alt: "Locandina Italia vs Francia, Albisola, 13 dicembre 2026" }
     ];
     const photoAt = name => Math.max(0, EVENT_PHOTOS.findIndex(p => p.img.includes('/' + name + '.')));
-
-    // Shown over the big Ringside photo. Change this after every fight.
-    const LATEST = {
-      it: ['<em>Vince</em> contro<br>Mariana Hysolli', 'Aosta, 12 settembre 2026'],
-      en: ['<em>Beat</em><br>Mariana Hysolli', 'Aosta, 12 September 2026']
-    };
 
     let currentLang = 'it';
     let activeLbIndex = 0;
 
-    function renderDaznShows() {
-      const grid = document.getElementById('daznShowsGrid');
-      grid.innerHTML = EVENT_PHOTOS.filter(p => !p.only).map((p, idx) => `
-        <button type="button" class="show-shot" onclick="openLightbox(${idx})">
-          <img src="${p.img}" alt="${p.alt}" style="object-position:${p.tile}" />
-          ${idx ? `<span class="l3"><i></i><b>${p.cap ? p.cap[currentLang] : p.alt}</b></span>` : `<span class="show-text"><b>${LATEST[currentLang][0]}</b><span>${LATEST[currentLang][1]}</span></span>`}
-        </button>`).join('');
-    }
-
-    renderDaznShows();
-
     function openLightbox(idx) {
       activeLbIndex = idx;
       updateLightbox();
-      document.getElementById('focusLightbox').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function openPoster(e) {
-      if (e) e.preventDefault();
-      document.getElementById('lbCounter').textContent = '13.12.2026';
-      document.getElementById('lbFrame').classList.add('poster');
-      document.getElementById('lbFrame').innerHTML = '<img src="assets/albisola.jpg" alt="Italia vs Francia, Albisola, 13 dicembre 2026" />';
       document.getElementById('focusLightbox').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -2485,8 +2074,9 @@
     let rigA = null, rigB = null, tA = {}, tB = {}, fistClean = true;
     (async () => {
       try {
+        if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true })); // the page first, her arm after
         const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-        const [body, arm, fist] = await Promise.all(['assets/hero-body.jpg', 'assets/arm.webp', 'assets/fist.webp'].map(load));
+        const [body, arm, fist] = await Promise.all(['assets/hero-body.webp', 'assets/arm.webp', 'assets/fist.webp'].map(load));
         rigA = rigMake(bodyCv); rigB = rigMake(fistCv); if (!rigA || !rigB) return;
         tA = { body: rigA.tex(body), arm: rigA.tex(arm), fist: rigA.tex(fist) }; tB = { fist: rigB.tex(fist) };
         rigPhoto = heroImg; rigOn = true; rigSize(); rigWake();
@@ -2667,14 +2257,15 @@
     // ------------------------------------------------------------------
     const track = document.getElementById('heroTrack'), heroInner = document.querySelector('.hero-inner'), heroTele = document.querySelector('.hero-telemetry');
     const pageBody = document.querySelector('.page-body');
+    const LAND = 0.77;
     let pin = 1, scrollGoal = 0, scrubOn = false, landed = false, lastY = scrollY;
     function pinSize() {
       const head = document.getElementById('stickyChrome').offsetHeight, H = hero.offsetHeight, V = innerHeight;
       R0.setProperty('--hero-top', Math.min(head, V - H) + 'px');
-      pin = V * 0.95;
-      const lap = V * 0.55;
-      track.style.height = H + pin + lap * 0.45 + 'px';
-      pageBody.style.marginTop = -lap + 'px';
+      pin = V * 0.8;
+      const extra = Math.max(0, H + head - V);
+      track.style.height = H + pin + 'px';
+      pageBody.style.marginTop = Math.round(extra + LAND * pin - H - pin) + 'px'; // the card is exactly in place when the punch lands
       measureFist(); scrub(true);
     }
     const R0 = document.documentElement.style;
@@ -2690,13 +2281,13 @@
       heroInner.style.opacity = heroTele.style.opacity = Math.max(0, 1 - k * 2).toFixed(3);
       heroInner.style.visibility = k > 0.55 ? 'hidden' : '';
       placeFist();
-      if (k > 0.77 && !landed) {
-        landed = true;
+      if (k >= LAND - 0.002 && !landed) {
+        landed = true; document.body.classList.add('landed');
         if (Date.now() > jumpUntil && !document.body.classList.contains('gated')) {
           lensHit(1, innerWidth / 2, innerHeight * 0.45, ringEntered && !!audioCtx);
         }
       }
-      if (k < 0.6) landed = false;
+      if (k < 0.7 && landed) { landed = false; document.body.classList.remove('landed'); }
     }
     function scrubLoop() {
       scrollK += (scrollGoal - scrollK) * 0.22;
@@ -2714,10 +2305,77 @@
       scrub();
     }, { passive: true });
     pinSize();
-    addEventListener('resize', pinSize);
+    // Phones fire resize each time the browser bar hides: only a new width (or a real change of height) re-measures
+    let sizeW = innerWidth, sizeH = innerHeight;
+    addEventListener('resize', () => { if (innerWidth === sizeW && Math.abs(innerHeight - sizeH) < 140) return; sizeW = innerWidth; sizeH = innerHeight; pinSize(); });
     document.fonts && document.fonts.ready.then(pinSize);
 
     document.fonts && document.fonts.ready.then(nameSize);
+
+    // ------------------------------------------------------------------
+    // REPLAY: the fights are the running order, their photos play like highlights.
+    // New fight: add it on top here and in BOUTS. res: w = win, n = to confirm.
+    // ------------------------------------------------------------------
+    const REPLAY = [
+      { day: '13', m: { it: 'Dic 2026', en: 'Dec 2026' }, name: 'Masini vs Maloé Teresi',
+        info: { it: 'Cintura Kombat Tour Italia, Italia vs Francia. PalaBesio, Albisola Superiore', en: 'Kombat Tour Italia belt, Italy vs France. PalaBesio, Albisola Superiore' }, cls: 'n', res: { it: 'Esito da confermare', en: 'Result to confirm' },
+        shots: [{ n: 'albisola', fit: true, cap: { it: 'La locandina', en: 'The fight poster' } }] },
+      { day: '12', m: { it: 'Set 2026', en: 'Sep 2026' }, name: 'Masini vs Mariana Hysolli',
+        info: { it: 'Aosta Boxing Night IV, pro 60 kg', en: 'Aosta Boxing Night IV, pro 60 kg' }, cls: 'w', res: { it: 'Vittoria ai punti', en: 'Win on points' },
+        shots: [{ n: 'diretto', pos: '40% 50%', cap: { it: 'Il diretto che arriva', en: 'The straight lands' } }, { n: 'pressione', pos: '46% 50%', cap: { it: 'Pressione alle corde', en: 'Pressure on the ropes' } }, { n: 'conquista', pos: '50% 45%', cap: { it: 'Corta distanza', en: 'Close range' } }, { n: 'verdetto', pos: '50% 14%', cap: { it: 'Il verdetto', en: 'The verdict' } }] },
+      { day: '', m: { it: 'Archivio', en: 'Archive' }, name: 'Boccadasse Boxing Club',
+        info: { it: 'Una serata in maglia rossa. Foto: Alessandro Valgimigli, FPI Liguria', en: 'A night in the red vest. Photos: Alessandro Valgimigli, FPI Liguria' }, cls: 'w', res: { it: 'Vittoria', en: 'Win' },
+        shots: [{ n: 'boccadasse-diretto', pos: '70% 50%', cap: { it: 'All’attacco', en: 'On the attack' } }, { n: 'boccadasse-guardia', pos: '72% 50%', cap: { it: 'Guardia chiusa', en: 'Tight guard' } }, { n: 'boccadasse-sguardo', pos: '28% 50%', cap: { it: 'Occhi sull’avversaria', en: 'Eyes on the opponent' } }] }
+    ];
+    const Rep = (() => {
+      const $ = id => document.getElementById(id), scr = $('repScreen'), list = $('repList'), bar = $('repBar'), wipe = $('repWipe'), btn = $('repPause');
+      const HOLD = 4200; let f = 1, s = 0, cur = null, left = HOLD, t0 = 0, timer = 0, seen = false, held = CALM, fill = null, busy = 0;
+      const url = x => `assets/${x.n}.webp`;
+      function text() {
+        const a = REPLAY[f], l = currentLang;
+        $('repT').textContent = a.name; $('repC').textContent = a.shots[s].cap[l];
+        list.innerHTML = REPLAY.map((x, i) => `<button type="button" class="rep-item${i === f ? ' on' : ''}" aria-pressed="${i === f}" data-i="${i}"><span class="rep-d">${x.day ? `<b>${x.day}</b>` : ''}${x.m[l]}</span><strong>${x.name}</strong><small>${x.info[l]}</small><em class="${x.cls}">${x.res[l]}</em></button>`).join('');
+        btn.innerHTML = held ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+        btn.setAttribute('aria-label', held ? (l === 'en' ? 'Play' : 'Riproduci') : (l === 'en' ? 'Pause' : 'Pausa'));
+      }
+      function segs() { bar.innerHTML = REPLAY[f].shots.map((_, i) => `<i class="${i < s || (i === s && held) ? 'was' : ''}"></i>`).join(''); }
+      function run() {   // one timer, only while the screen is visible
+        clearTimeout(timer); if (fill) { fill.cancel(); fill = null; }
+        if (held || !seen || document.hidden) return;
+        fill = bar.children[s].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: HOLD, pseudoElement: '::after', fill: 'forwards' });
+        timer = setTimeout(() => step(1), HOLD);
+      }
+      async function show(nf, ns, cut) {
+        const id = ++busy, a = REPLAY[nf], x = a.shots[ns], im = new Image();
+        clearTimeout(timer);
+        im.src = url(x); im.alt = `${a.name}, ${x.cap[currentLang]}`; if (x.pos) im.style.objectPosition = x.pos;
+        try { await im.decode(); } catch (_) {}
+        if (id !== busy) return;
+        const el = document.createElement('button'); el.type = 'button'; el.className = 'shot' + (x.fit ? ' fit' : ''); el.append(im);
+        el.onclick = () => openLightbox(photoAt(x.n));
+        const old = cur; cur = el; f = nf; s = ns;
+        scr.insertBefore(el, wipe); scr.classList.toggle('poster', !!x.fit); text(); segs();
+        if (!CALM && !cut) {   // the strap crosses, the next picture is behind it
+          const o = { duration: 620, easing: 'cubic-bezier(.65,0,.2,1)' };
+          el.animate([{ clipPath: 'polygon(0 0, 0 0, -30% 100%, 0 100%)' }, { clipPath: 'polygon(0 0, 130% 0, 100% 100%, 0 100%)' }], o);
+          wipe.animate([{ transform: 'translateX(-160%) skewX(-14deg)' }, { transform: 'translateX(620%) skewX(-14deg)' }], o);
+        }
+        if (!CALM && !x.fit) im.animate([{ transform: 'scale(1.09)' }, { transform: 'scale(1)' }], { duration: HOLD + 900, easing: 'ease-out' });
+        setTimeout(() => old && old.remove(), 640);
+        run();
+        const nx = next(1); new Image().src = url(REPLAY[nx[0]].shots[nx[1]]);
+      }
+      function next(d) { let a = f, b = s + d; if (b >= REPLAY[a].shots.length) { a = (a + 1) % REPLAY.length; b = 0; } else if (b < 0) { a = (a + REPLAY.length - 1) % REPLAY.length; b = REPLAY[a].shots.length - 1; } return [a, b]; }
+      function step(d) { show(...next(d)); }
+      list.addEventListener('click', e => { const b = e.target.closest('.rep-item'); if (!b) return; if (innerWidth <= 900) scrollToChapter(null, 'shows'); show(+b.dataset.i, 0).then(() => list.children[f].focus({ preventScroll: true })); });
+      btn.addEventListener('click', () => { held = !held; text(); segs(); run(); });
+      document.addEventListener('visibilitychange', run);
+      let sx = null; scr.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+      scr.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 45) { e.preventDefault(); step(d < 0 ? 1 : -1); } });
+      text(); segs();
+      new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen && !cur) show(1, 0, true); else run(); }, { rootMargin: '80px' }).observe(scr);
+      return { text };
+    })();
 
     const BOUTS = [
       { date: 'Dic 2026', opp: 'Maloé Teresi (FRA)', ev: 'Kombat Tour Italia, Italia vs Francia · Cintura in palio, 3x3', loc: 'Albisola Superiore', res: 'TBC', tag: 'pro' },
@@ -2755,7 +2413,6 @@
           <td class="${cls}"><span class="chip">${b.res === 'TBC' ? (currentLang === 'en' ? 'TO CONFIRM' : 'DA CONFERMARE') : b.res}</span></td>
         </tr>`;
       }).join('');
-      if (window.reveal) reveal(document.querySelectorAll('#boutBody tr'), 0.04);
       if (typeof boutsMore === 'function') boutsMore();
     }
     filterBouts('all');
@@ -2781,7 +2438,7 @@
         rStanceV: 'Ortodossa',
         rTeam: 'Palestra',
         rCity: 'Città',
-        rForm: 'Ultimi 5 Match',
+        rForm: 'Ultimi 5 match', fcN: 'match dal 2021', fcT: 'Pugile Pro / Elite',
         recTitle: 'Storico Match',
         tAll: 'Tutti (13)',
         tWin: 'Vittorie & Pari (5)',
@@ -2794,9 +2451,7 @@
         partLbl: 'Partners',
         tk: ['13.12 Albisola · Masini vs Maloé Teresi · cintura Kombat Tour Italia · esito da confermare', '12.09 Aosta · Masini batte Mariana Hysolli ai punti', 'Pro 60 kg · Genova', 'Clan Area · Boccadasse Boxing Club', 'Matchmaking e stampa: info@martamerzmasini.it', 'Il gioco di Merz: gioca ora'],
         mPlay: 'Gioca', mMenu: 'Menu', mClose: 'Chiudi', msShows: 'Ultimi match e foto', msProfile: 'Chi è Marta', msRecord: 'Storico match', msContact: 'Sponsor e contatti', msGame: 'Il gioco di Merz', msGameS: 'Gioca ora', msGloves: 'Guantoni', msLang: 'Lingua', msMusic: 'Musica',
-        gK1: 'Ultimo match', gS1: '13.12 · Albisola', gK2: 'Storico', gV2: '13 match', gK3: 'Vittorie', gV3: '5 tra W e pari', gK5: 'Profilo', gK6: 'Foto', gV6: '11 scatti', gS6: 'Ring e studio', gK7: 'Il gioco', gS7: 'Gioca ora',
-        calM1: 'Dic 2026', calK1: 'Italia vs Francia · Cintura Kombat Tour Italia', calR1: 'Esito da confermare', calM2: 'Set 2026', calR2: 'Vittoria ai punti',
-        gzA: 'Testa bassa,<br>si lavora.', gzB: 'Testa alta,<br>si combatte.', clubT: 'Con la maglia<br>del Boccadasse', clubC: 'Foto: Alessandro Valgimigli, FPI Liguria',
+        clubC: 'Foto: Alessandro Valgimigli, FPI Liguria',
         plT: 'Sei match.<br>Una cintura.', plP: 'Il picchiaduro di Merz: Genova come ring, Katy Tailor in finale.', plB: 'Gioca ora',
         coT: 'Un match, uno sponsor, un’intervista?', coP: 'Organizzatori, aziende e stampa scrivono qui.',
         gameBtn: 'Play the game', installBtn: 'Installa il gioco'
@@ -2821,7 +2476,7 @@
         rStanceV: 'Orthodox',
         rTeam: 'Gym / Team',
         rCity: 'City',
-        rForm: 'Last 5 Bouts',
+        rForm: 'Last 5 fights', fcN: 'fights since 2021', fcT: 'Pro / Elite boxer',
         recTitle: 'Fight Record',
         tAll: 'All (13)',
         tWin: 'Wins & Draws (5)',
@@ -2834,9 +2489,7 @@
         partLbl: 'Partners',
         tk: ['13.12 Albisola · Masini vs Maloé Teresi · Kombat Tour Italia belt · result to confirm', '12.09 Aosta · Masini beats Mariana Hysolli on points', 'Pro 60 kg · Genova, Italy', 'Clan Area · Boccadasse Boxing Club', 'Matchmaking and press: info@martamerzmasini.it', 'The Merz game: play now'],
         mPlay: 'Play', mMenu: 'Menu', mClose: 'Close', msShows: 'Latest fights and photos', msProfile: 'Who Marta is', msRecord: 'Fight record', msContact: 'Sponsors and contact', msGame: 'The Merz game', msGameS: 'Play now', msGloves: 'Gloves', msLang: 'Language', msMusic: 'Music',
-        gK1: 'Last fight', gS1: '13.12 · Albisola', gK2: 'Record', gV2: '13 fights', gK3: 'Wins', gV3: '5 wins & draws', gK5: 'Profile', gK6: 'Photos', gV6: '11 shots', gS6: 'Ring and studio', gK7: 'The game', gS7: 'Play now',
-        calM1: 'Dec 2026', calK1: 'Italy vs France · Kombat Tour Italia belt', calR1: 'Result to confirm', calM2: 'Sep 2026', calR2: 'Points win',
-        gzA: 'Head down,<br>work.', gzB: 'Head up,<br>fight.', clubT: 'In Boccadasse<br>colours', clubC: 'Photos: Alessandro Valgimigli, FPI Liguria',
+        clubC: 'Photos: Alessandro Valgimigli, FPI Liguria',
         plT: 'Six fights.<br>One belt.', plP: 'The Merz fighting game: Genoa is the ring, Katy Tailor waits in the final.', plB: 'Play now',
         coT: 'A fight, a sponsorship, an interview?', coP: 'Promoters, companies and press write here.',
         gameBtn: 'Play the game', installBtn: 'Install the game'
@@ -2853,11 +2506,10 @@
         const k = el.getAttribute('data-i18n');
         if (d[k]) el.innerHTML = d[k];
       });
-      renderDaznShows();
+      Rep.text();
       filterBouts(activeFilter);
       if (document.getElementById('focusLightbox').classList.contains('open')) updateLightbox();
       if (window.renderTicker) renderTicker();
-      if (typeof renderDaznShows === 'function') renderDaznShows();
     }
 
 
@@ -2875,53 +2527,15 @@
       renderTicker();
       const bar = document.createElement('i'); bar.id = 'progress'; document.getElementById('stickyChrome').appendChild(bar);
 
-      // photo strip: on wide screens the Ringside photos move sideways while you scroll down
-      const grid = document.getElementById('daznShowsGrid');
-      const pinW = document.createElement('div'); pinW.className = 'strip-pin';
-      const stick = document.createElement('div'); stick.className = 'strip-stick';
-      grid.parentNode.insertBefore(pinW, grid); pinW.appendChild(stick); stick.appendChild(grid);
-      let wide = false, travel = 0;
-      const measure = () => {
-        wide = innerWidth > 900 && !CALM;
-        document.body.classList.toggle('strip-on', wide);
-        if (!wide) { pinW.style.height = ''; grid.style.transform = ''; return; }
-        travel = Math.max(0, grid.scrollWidth - stick.clientWidth);
-        pinW.style.height = (stick.offsetHeight + travel) + 'px';
-      };
-      addEventListener('resize', measure); addEventListener('load', measure); setTimeout(measure, 300);
-
-      const foot = document.querySelector('.dazn-footer'), heroT = document.getElementById('heroTrack');
+      const foot = document.querySelector('.dazn-footer'), card = document.getElementById('profile');
       const tick = () => {
         const max = document.documentElement.scrollHeight - innerHeight;
         bar.style.transform = `scaleX(${max > 0 ? (scrollY / max).toFixed(4) : 0})`;
-        const past = heroT.getBoundingClientRect().bottom < innerHeight * 0.6, atFoot = foot.getBoundingClientRect().top < innerHeight;
+        const past = card.getBoundingClientRect().bottom < innerHeight * 0.9, atFoot = foot.getBoundingClientRect().top < innerHeight;
         tk.classList.toggle('on', past && !atFoot);
-        if (wide) {
-          const r = pinW.getBoundingClientRect(), k = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - stick.offsetHeight)));
-          grid.style.transform = `translate3d(${(-k * travel).toFixed(1)}px,0,0)`;
-          grid.querySelectorAll('img').forEach((im, i) => { im.style.transform = `translate3d(${((k - i * 0.25) * -40).toFixed(1)}px,0,0) scale(1.12)`; });
-        }
       };
-      // studio: she lifts her head partway through; the Boccadasse photo drifts a little
-      const gaze = document.getElementById('gaze'), club = document.getElementById('clubMain');
-      const look = () => {
-        const r = gaze.getBoundingClientRect(), k = Math.max(0, Math.min(1, -(r.top - 66) / Math.max(1, r.height - innerHeight)));
-        gaze.classList.toggle('up', CALM || k > 0.42);
-        if (CALM) return;
-        gaze.style.setProperty('--gz', (1 + k * 0.07).toFixed(4));
-        const c = club.getBoundingClientRect(); if (c.top < innerHeight && c.bottom > 0) club.style.setProperty('--cy', ((c.top + c.height / 2 - innerHeight / 2) / innerHeight * -5).toFixed(2) + '%');
-      };
-      addEventListener('scroll', () => { tick(); look(); }, { passive: true }); tick(); look();
+      addEventListener('scroll', tick, { passive: true }); tick();
 
-      // numbers in the guide bar count up when they arrive
-      const io = new IntersectionObserver(es => es.forEach(e => {
-        if (!e.isIntersecting) return; io.unobserve(e.target);
-        const el = e.target, m = el.textContent.match(/^(\d+)(.*)$/); if (!m || CALM) return;
-        const n = +m[1], rest = m[2], t0 = performance.now();
-        const st = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + rest; if (k < 1) requestAnimationFrame(st); };
-        requestAnimationFrame(st);
-      }), { threshold: 0.6 });
-      document.querySelectorAll('.g-v').forEach(el => io.observe(el));
     })();
 
     // Phone menu sheet
@@ -2950,46 +2564,7 @@
       b.hidden = n <= 5;
       b.textContent = boutsOpen ? (currentLang === 'en' ? 'Show fewer' : 'Mostra meno') : (currentLang === 'en' ? `Show all (${n})` : `Mostra tutti (${n})`);
     }
-    // ------------------------------------------------------------------
-    // MOVEMENT: smoother wheel scrolling, blocks that rise in as you reach them
-    // ------------------------------------------------------------------
-    (() => {
-      // Wheel: glide to where the wheel points instead of jumping in steps. Touch and keyboards keep the native scroll.
-      if (!CALM && matchMedia('(pointer: fine)').matches) {
-        let goal = scrollY, gliding = false;
-        const max = () => document.documentElement.scrollHeight - innerHeight;
-        const glide = () => {
-          const d = goal - scrollY;
-          if (Math.abs(d) < 0.6) { scrollTo({ top: goal, behavior: 'instant' }); gliding = false; return; }
-          scrollTo({ top: scrollY + d * 0.11, behavior: 'instant' });
-          requestAnimationFrame(glide);
-        };
-        addEventListener('wheel', e => {
-          if (e.ctrlKey || document.body.classList.contains('gated') || document.getElementById('focusLightbox').classList.contains('open')) return;
-          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-          if (e.target.closest && e.target.closest('.table-wrap, textarea, select')) return;
-          e.preventDefault();
-          if (!gliding) goal = scrollY;
-          goal = Math.max(0, Math.min(max(), goal + e.deltaY * (e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? innerHeight : 1)));
-          if (!gliding) { gliding = true; requestAnimationFrame(glide); }
-        }, { passive: false });
-        addEventListener('scroll', () => { if (!gliding) goal = scrollY; }, { passive: true });
-      }
-      // Reveal once
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-      window.reveal = (els, step = 0.08) => { if (CALM) return; [...els].forEach((el, i) => { el.classList.remove('in'); el.classList.add('rv'); el.style.setProperty('--d', (i * step).toFixed(2) + 's'); io.observe(el); }); };
-      reveal(document.querySelectorAll('.chapter-header'), 0);
-      reveal(document.querySelectorAll('.cal-row'), 0.12);
-      reveal(document.querySelectorAll('.g-tile'), 0.05);
-      reveal(document.querySelectorAll('.show-shot'), 0.08);
-      reveal(document.querySelectorAll('.pro-pic, .bio-copy, .club-row button, .call > *'), 0.1);
-      reveal(document.querySelectorAll('.tape-table .d-row'), 0.06);
-      reveal(document.querySelectorAll('#boutBody tr'), 0.04);
-      // Partners slide past, slowly
-      const row = document.querySelector('.sponsors-row');
-      if (row && !CALM) { const t = document.createElement('div'); t.className = 'spx'; const items = [...row.children]; items.forEach(c => t.append(c)); items.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; t.append(k); }); row.append(t); row.classList.add('marquee'); }
-    })();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
+    // The game installs its own offline copy when you open it. Nothing is downloaded for it here.
   </script>
 </body>
 </html>
